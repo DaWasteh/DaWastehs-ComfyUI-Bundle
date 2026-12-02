@@ -1,17 +1,16 @@
-# DaWastehs ComfyUI-Bundle · v1.3.3
+# DaWastehs ComfyUI-Bundle · v1.3.4
 
 Kuratierte, lokal getestete ComfyUI-Workflows, Custom Nodes und RDNA4-Start-/Update-Skripte für Windows 11 mit **AMD Radeon AI PRO R9700 (32 GB)** und **AMD Radeon RX 9070 XT (16 GB)** unter PyTorch/ROCm.
 
-**Beispielgalerie (GitHub Pages):** <https://dawasteh.github.io/DaWastehs-ComfyUI-Bundle/> — Quellen im Repo unter [`examples/`](examples/README.md) (269 Workflows mit Screenshots, Eingaben, Ergebnissen, kopierbaren Prompts, Laufzeiten und RAM-/VRAM-Werten).
+**Beispielgalerie (GitHub Pages):** <https://dawasteh.github.io/DaWastehs-ComfyUI-Bundle/> — Quellen unter [`examples/`](examples/README.md) (269 Workflows mit Screenshots, Eingaben, Ergebnissen, kopierbaren Prompts, Laufzeiten und RAM-/VRAM-Werten).
 
-## Geprüfter Stand · v1.3.3
+## Geprüfter Stand · v1.3.4
 
-- **ComfyUI Core:** `0.46.0` (Commit `da8bd08e4`)
-- **Stack:** Python `3.13.13`, PyTorch `2.13.0+rocm10.1.0a20260822` (HIP `7.16.26332`), `comfy-kitchen 0.2.42`, `comfy-aimdo 0.6.0`, Frontend `1.59.11`
-- **Custom Nodes:** alle **11 eigenen Node-Packs (71 Nodes)** sowie alle 5 Laufzeit-Patches in `ComfyUI-DaWasteh-MultiGPU-Control` und `peft_compat` in `ComfyUI-DaWasteh-Qwen3TTS-LoRA` unter ComfyUI `0.46.0` ohne Ladefehler geprüft
-- **Workflows:** alle **269 Workflows in 33 Kategorien** gegen das Live-`/object_info` von ComfyUI `0.46.0` geprüft — **0 fehlende Nodes, 0 Validierungsfehler**
-- **v1.3.3-Fix:** `Comfyui-PlagueKind-Nodes` hat in v1.6.0 `MMH3UltimateUpscale` entfernt. Sowohl `Video Upscaling/MiniMax_FastH3_INT8-Video-Ultimate-Upscale.json` als auch die Ultimate-Methode in `MV 5c` (`ComfyUI-DaWasteh-H3-MusicVideo`) nutzen jetzt den Nachfolger **`MMH3SplitUpscale`** (`MMH3TemporalSplitParamsV10`, `MMH3SpatialSplitParamsV10` + `MinimaxH3LatentUpscaler3D`) aus `Comfyui_Minimax_h3_latent_Upscaler` (LBH-123-AI, bereits vom Updater mitgepflegt).
-- **Start-/Update-Skripte:** `start-MultiGPU.ps1`, `start-R9700.ps1`, `start-9070XT.ps1`, `stop-*.ps1`, `windows_comfy_launcher.py` und `update-comfyui-rdna4.ps1` gegen ComfyUI `0.46.0` geprüft (`-CheckOnly`-Preflight jetzt auch in den Solo-Startern). Details: [`docs/COMPATIBILITY_AUDIT_V133.md`](docs/COMPATIBILITY_AUDIT_V133.md).
+- **ComfyUI Core:** `0.47.0` (Commit `82994d9cb`)
+- **Stack:** Python `3.13.13`, PyTorch `2.13.0+rocm10.1.0a20260822` (HIP `7.16.26332`), `comfy-kitchen 0.2.42`, `comfy-aimdo 0.6.0`, Frontend `1.60.3`, `comfyui-manager 4.5`
+- **Custom Nodes:** alle **11 eigenen Node-Packs (71 Nodes)**, alle 5 Laufzeit-Patches in `ComfyUI-DaWasteh-MultiGPU-Control`, `h3_highres` sowie `peft_compat` unter ComfyUI `0.47.0` ohne Ladefehler geprüft
+- **Workflows:** alle **269 Workflows in 33 Kategorien** gegen das Live-`/object_info` von ComfyUI `0.47.0` geprüft — **0 fehlende Nodes, 0 Validierungsfehler**
+- **Start-/Update-Skripte (`v1.3.4`):** `update-comfyui-rdna4.ps1` nutzt jetzt `git cat-file --batch` im Sync und Validator, korrigiert NTFS-Case-Only-Renames sauber und kürzt den Migrationsbericht auf echte Restfälle; `windows_comfy_launcher.py` räumt eigene `tmp/comfyui-*`-Ordner beim Beenden auf; Solo-Starter prüfen ihre Ziel-GPU explizit. Details: [`docs/COMPATIBILITY_AUDIT.md`](docs/COMPATIBILITY_AUDIT.md).
 
 ## Start & Update (`L:\ComfyUI`)
 
@@ -35,9 +34,9 @@ L:\ComfyUI\update-comfyui-rdna4.ps1 -RestoreFrom "L:\ComfyUI\_update_backups\<Ze
 - `TORCH_BLAS_PREFER_HIPBLASLT=1`, `--use-pytorch-cross-attention` (AOTriton SDPA), `--cache-ram`, `--reserve-vram 4`
 - `--disable-dynamic-vram`, `--disable-async-offload`, `--disable-pinned-memory` (statischer Loader; schützt den 48-GB-Host vor Paging/Hängern)
 - **VRAM-Guard aktiv** (`DAWASTEH_VRAM_GUARD=1`, 3 GiB Reserve je GPU): verhindert stilles Windows/WDDM-Spilling in den Host-RAM und erzwingt sauberes `torch.OutOfMemoryError`
-- **Externer Prompt-LLM (`Qwen3.8 27B IQ4_XS`):** `start-MultiGPU.ps1` findet automatisch das neueste `b<Build>_hip_llama.cpp\build\bin\llama-server.exe` unter `L:\LAB\ai-local` und startet den Server auf `gpu:1` nur während des Schreibens (genutzt von MV 2, Ming Image und dem Bild-Prompt-Enhancer).
+- **Externer Prompt-LLM (`Qwen3.8 27B IQ4_XS`):** `start-MultiGPU.ps1` findet automatisch das neueste `b<Build>_hip_llama.cpp\build\bin\llama-server.exe` unter `L:\LAB\ai-local` (geprüft mit `b12900`) und startet den Server auf `gpu:1` nur während des Schreibens (genutzt von MV 2, Ming Image und dem Bild-Prompt-Enhancer).
 
-Vor echten Updates alle ComfyUI-Instanzen sauber beenden (`Strg+C` oder `stop-R9700.bat` / `stop-9070XT.bat`). Details zu Flags, Solo-Startern und Dual-GPU-Platzierung: [`docs/DUAL_GPU_WORKFLOWS.md`](docs/DUAL_GPU_WORKFLOWS.md) und [`docs/COMPATIBILITY_AUDIT_V133.md`](docs/COMPATIBILITY_AUDIT_V133.md).
+Vor echten Updates alle ComfyUI-Instanzen sauber beenden (`Strg+C` oder `stop-R9700.bat` / `stop-9070XT.bat`). Details zu Flags, Solo-Startern und Dual-GPU-Platzierung: [`docs/DUAL_GPU_WORKFLOWS.md`](docs/DUAL_GPU_WORKFLOWS.md) und [`docs/COMPATIBILITY_AUDIT.md`](docs/COMPATIBILITY_AUDIT.md).
 
 ## Eigene Custom Nodes (11 Pakete · 71 Nodes)
 
@@ -88,7 +87,7 @@ Vor echten Updates alle ComfyUI-Instanzen sauber beenden (`Strg+C` oder `stop-R9
 
 ## Benennung
 
-Seit v1.3.1 folgen alle Modell-Workflows dem einheitlichen Schema:
+Alle Modell-Workflows folgen dem Schema:
 
 `<Modell>[_<Variante>]_<Quant>[+<Hilfsmodell>]-<Eingabe>-to-<Ausgabe>[-<Zweck>].json`
 
@@ -119,14 +118,14 @@ Werkzeuge ohne eigenes Modell und die nummerierte Live-Avatar-Serie behalten ihr
 ## RDNA4-Leitlinien & Lokales LoRA-Training
 
 - Keine NVIDIA-/CUDA-spezifischen Pfade (kein Nunchaku, `nvfp4`, TensorRT, xformers, Triton-Pflicht, `CUDAExecutionProvider` oder hartcodiertes `cuda:0`).
-- **Bild-LoRA-Trainer (Core-Nodes, `LoRA Generation/`):** starten sicher mit 2 Schritten (`_smoke`), Rank 16, BF16, `checkpoint_depth = 2`. Auf der R9700 (32 GB VRAM / 48 GB RAM) laufen SDXL (~7,9 GiB), FLUX.2 Klein 4B (~15,5 GiB) und Z-Image Base (~16,1 GiB); FLUX.1 dev FP8 und Boogu Base sprengen 48 GB Host-RAM, enden aber dank VRAM-Guard mit lesbarem OOM statt Systemfreeze.
+- **Bild-LoRA-Trainer (`LoRA Generation/`):** starten sicher mit 2 Schritten (`_smoke`), Rank 16, BF16, `checkpoint_depth = 2`. Auf der R9700 (32 GB VRAM / 48 GB RAM) laufen SDXL (~7,9 GiB), FLUX.2 Klein 4B (~15,5 GiB) und Z-Image Base (~16,1 GiB); FLUX.1 dev FP8 und Boogu Base sprengen 48 GB Host-RAM, enden aber dank VRAM-Guard mit lesbarem OOM statt Systemfreeze.
 - **Audio-/Voice-LoRAs:** ACE-Step 1.5 XL Voice-LoRA, Qwen3-TTS 0.6B/1.7B PEFT-LoRA (`ComfyUI-DaWasteh-Qwen3TTS-LoRA`) und YuE2 3B Stil-LoRA (privat/nichtkommerziell).
 
 ## Dokumentation
 
-Alle ausführlichen Anleitungen, Messwerte und Grenzen liegen im Index [`docs/README.md`](docs/README.md):
+Vollständiger Index aller Guides und Referenzen: [`docs/README.md`](docs/README.md).
 
-- **System, Skripte & Kompatibilität:** [`docs/COMPATIBILITY_AUDIT_V133.md`](docs/COMPATIBILITY_AUDIT_V133.md) · [`docs/DUAL_GPU_WORKFLOWS.md`](docs/DUAL_GPU_WORKFLOWS.md) · [`docs/START_UPDATE_AUDIT_V117.md`](docs/START_UPDATE_AUDIT_V117.md) · [`docs/EXAMPLES_GALLERY_V131.md`](docs/EXAMPLES_GALLERY_V131.md) · [`performance/rdna4/REPORT.md`](performance/rdna4/REPORT.md)
+- **System, Skripte & Kompatibilität:** [`docs/COMPATIBILITY_AUDIT.md`](docs/COMPATIBILITY_AUDIT.md) · [`docs/DUAL_GPU_WORKFLOWS.md`](docs/DUAL_GPU_WORKFLOWS.md) · [`docs/START_UPDATE_AUDIT_V117.md`](docs/START_UPDATE_AUDIT_V117.md) · [`docs/EXAMPLES_GALLERY_V131.md`](docs/EXAMPLES_GALLERY_V131.md) · [`performance/rdna4/REPORT.md`](performance/rdna4/REPORT.md)
 - **Bild & Editing:** [`docs/ANYANGLE_LANPAINT_V132.md`](docs/ANYANGLE_LANPAINT_V132.md) · [`docs/PROMPT_ENHANCER_V130.md`](docs/PROMPT_ENHANCER_V130.md) · [`docs/MING_IMAGE_V129.md`](docs/MING_IMAGE_V129.md) · [`docs/QWEN_IMAGE21_V121.md`](docs/QWEN_IMAGE21_V121.md) · [`docs/QWEN_IMAGE21_INPAINT_V128.md`](docs/QWEN_IMAGE21_INPAINT_V128.md) · [`docs/POSE_DEPTH_V128.md`](docs/POSE_DEPTH_V128.md)
 - **Video, Musikvideo & Upscaling:** [`docs/H3_MUSIC_VIDEO_V122.md`](docs/H3_MUSIC_VIDEO_V122.md) (und V124/V125/V127) · [`docs/VIDEO_UPSCALE_V123.md`](docs/VIDEO_UPSCALE_V123.md) · [`docs/VIDEO_UPSCALE_WAN_V126.md`](docs/VIDEO_UPSCALE_WAN_V126.md) · [`docs/MINIMAX_H3_AUDIO_V113.md`](docs/MINIMAX_H3_AUDIO_V113.md)
 - **3D & Game Assets:** [`docs/MIRA_SCENE_V129.md`](docs/MIRA_SCENE_V129.md) · [`docs/PIXAL3D_GAME_ASSETS_V097.md`](docs/PIXAL3D_GAME_ASSETS_V097.md) · [`docs/GODOT_GAME_ASSET_START.md`](docs/GODOT_GAME_ASSET_START.md) · [`docs/MODEL_WORKFLOWS_V118.md`](docs/MODEL_WORKFLOWS_V118.md)

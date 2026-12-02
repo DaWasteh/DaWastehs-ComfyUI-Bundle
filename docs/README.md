@@ -6,7 +6,7 @@ Alle thematischen Guides, Kompatibilitätsprüfungen und technischen Referenzen 
 
 | Dokument | Inhalt |
 |---|---|
-| [`COMPATIBILITY_AUDIT_V133.md`](COMPATIBILITY_AUDIT_V133.md) | ComfyUI-0.46.0-Kompatibilitätsprüfung aller 11 Custom-Node-Packs, 269 Workflows und Start-/Update-Skripte (`v1.3.3`) |
+| [`COMPATIBILITY_AUDIT.md`](COMPATIBILITY_AUDIT.md) | Aktuelle Kompatibilitäts- und Skriptprüfung gegen ComfyUI `0.47.0` (`v1.3.4`): 11 Custom-Node-Packs, 269 Workflows, Starter & Updater |
 | [`DUAL_GPU_WORKFLOWS.md`](DUAL_GPU_WORKFLOWS.md) | Optionale Dual-GPU-Platzierung (`DaWMultiGPUDeviceControl`), RDNA4-Startprofil und Laufzeit-Patches |
 | [`START_UPDATE_AUDIT_V117.md`](START_UPDATE_AUDIT_V117.md) | Historisches Skript-Audit (`v1.1.7`, ComfyUI 0.35.0) – Sicherheits-/Sync-Architektur des Updaters |
 | [`EXAMPLES_GALLERY_V131.md`](EXAMPLES_GALLERY_V131.md) | Beispielgalerie, Namensschema (`v1.3.1`), behobene Workflow-Fehler und Umgebungshinweise |

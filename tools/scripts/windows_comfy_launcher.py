@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import ctypes
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -75,12 +76,17 @@ def main() -> int:
         "script = sys.argv.pop(1); sys.argv[0] = script; "
         "runpy.run_path(script, run_name='__main__')"
     )
+    launched_args = isolated_temp_args(args.comfy_args, working_directory)
+    owned_temp_root: Path | None = None
+    if len(launched_args) == len(args.comfy_args) + 2 and launched_args[-2] == "--temp-directory":
+        owned_temp_root = Path(launched_args[-1])
+
     command = [
         str(python_exe),
         "-c",
         bootstrap,
         str(working_directory / "main.py"),
-        *isolated_temp_args(args.comfy_args, working_directory),
+        *launched_args,
     ]
 
     stop_requested = threading.Event()
@@ -152,6 +158,12 @@ def main() -> int:
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
             )
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                pass
+        if owned_temp_root is not None:
+            shutil.rmtree(owned_temp_root, ignore_errors=True)
         if forced:
             print("ComfyUI musste hart beendet werden.", file=sys.stderr, flush=True)
 

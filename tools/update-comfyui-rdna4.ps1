@@ -601,7 +601,7 @@ function Install-GitTrackedDirectory {
 
     # Explicit allowlist for tools: never copy the complete tools tree to the runtime root.
     [string[]] $sourcePaths = if ($IncludeFiles.Count -gt 0) { $IncludeFiles } else { @($RelativeSource) }
-    $trackedFiles = @(& git -C $OwnRepo ls-tree -r --name-only $DeploymentCommit -- @sourcePaths)
+    $trackedFiles = @(& git -C $OwnRepo -c core.quotepath=false ls-tree -r --name-only $DeploymentCommit -- @sourcePaths)
     if ($LASTEXITCODE -ne 0) {
         throw "git ls-tree fehlgeschlagen fuer $RelativeSource bei Commit $DeploymentCommit"
     }
@@ -618,32 +618,102 @@ function Install-GitTrackedDirectory {
     $removed = 0
     $skipped = 0
 
-    foreach ($trackedFile in $trackedFiles) {
-        if (!$trackedFile.StartsWith($prefix, [StringComparison]::Ordinal)) {
-            throw "Unerwarteter git-Pfad ausserhalb von ${RelativeSource}: $trackedFile"
-        }
-        [void]$currentFiles.Add($trackedFile)
-        [void]$script:AllDeployedFiles.Add($trackedFile)
+    # Stream all committed blobs for this root through one persistent git cat-file --batch
+    # process instead of spawning two git subprocesses and a temp file per tracked file.
+    $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+    $batchInfo = [Diagnostics.ProcessStartInfo]::new()
+    $batchInfo.FileName = "git"
+    $batchInfo.Arguments = "cat-file --batch"
+    $batchInfo.WorkingDirectory = $OwnRepo
+    $batchInfo.UseShellExecute = $false
+    $batchInfo.CreateNoWindow = $true
+    $batchInfo.RedirectStandardInput = $true
+    $batchInfo.RedirectStandardOutput = $true
+    $batchInfo.RedirectStandardError = $true
 
-        $relativeFile = $trackedFile.Substring($prefix.Length).Replace('/', '\')
-        $targetFile = Resolve-SafeTargetFile -TargetRoot $Target -RelativeFile $relativeFile
-        if ((Test-Path -LiteralPath $targetFile) -and !(Test-Path -LiteralPath $targetFile -PathType Leaf)) {
-            throw "Dateiziel ist kein regulaeres File: $targetFile"
-        }
+    $batchProcess = [Diagnostics.Process]::Start($batchInfo)
+    $sha256 = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $stdinStream = $batchProcess.StandardInput.BaseStream
+        $stdoutStream = $batchProcess.StandardOutput.BaseStream
 
-        $blobId = Get-GitBlobId -TrackedFile $trackedFile
-        $temporaryBlob = [IO.Path]::GetTempFileName()
-        try {
-            Export-GitBlob -BlobId $blobId -Destination $temporaryBlob
-            $sourceHash = Get-Sha256 -Path $temporaryBlob
-            $script:DeployedHashes[$trackedFile] = $sourceHash
-            $isIdentical = $false
-            if (Test-Path -LiteralPath $targetFile -PathType Leaf) {
-                $isIdentical = ((Get-Sha256 -Path $targetFile) -eq $sourceHash)
+        foreach ($trackedFile in $trackedFiles) {
+            if (!$trackedFile.StartsWith($prefix, [StringComparison]::Ordinal)) {
+                throw "Unerwarteter git-Pfad ausserhalb von ${RelativeSource}: $trackedFile"
+            }
+            [void]$currentFiles.Add($trackedFile)
+            [void]$script:AllDeployedFiles.Add($trackedFile)
+
+            $relativeFile = $trackedFile.Substring($prefix.Length).Replace('/', '\')
+            $targetFile = Resolve-SafeTargetFile -TargetRoot $Target -RelativeFile $relativeFile
+            if ((Test-Path -LiteralPath $targetFile) -and !(Test-Path -LiteralPath $targetFile -PathType Leaf)) {
+                throw "Dateiziel ist kein regulaeres File: $targetFile"
             }
 
-            if ($isIdentical) {
+            $queryBytes = $utf8NoBom.GetBytes("${DeploymentCommit}:${trackedFile}`n")
+            $stdinStream.Write($queryBytes, 0, $queryBytes.Length)
+            $stdinStream.Flush()
+
+            $headerBytes = [System.Collections.Generic.List[byte]]::new()
+            while ($true) {
+                $b = $stdoutStream.ReadByte()
+                if ($b -lt 0) {
+                    throw "git cat-file fehlgeschlagen fuer ${trackedFile}: unerwartetes EOF"
+                }
+                if ($b -eq 10) { break }
+                if ($b -ne 13) { $headerBytes.Add([byte]$b) }
+            }
+            $headerLine = $utf8NoBom.GetString($headerBytes.ToArray())
+            $headerParts = $headerLine.Split(' ')
+            if ($headerParts.Length -lt 3 -or $headerParts[1] -ne 'blob') {
+                throw "git cat-file fehlgeschlagen fuer ${trackedFile}: $headerLine"
+            }
+            $blobSize = [int]$headerParts[2]
+            $blobBytes = [byte[]]::new($blobSize)
+            $readTotal = 0
+            while ($readTotal -lt $blobSize) {
+                $chunk = $stdoutStream.Read($blobBytes, $readTotal, $blobSize - $readTotal)
+                if ($chunk -le 0) {
+                    throw "git cat-file fehlgeschlagen fuer ${trackedFile}: unvollstaendiger Blob"
+                }
+                $readTotal += $chunk
+            }
+            $trailingLf = $stdoutStream.ReadByte()
+            if ($trailingLf -ne 10) {
+                throw "git cat-file fehlgeschlagen fuer ${trackedFile}: fehlendes Zeilenende"
+            }
+
+            $sourceHash = ([BitConverter]::ToString($sha256.ComputeHash($blobBytes))).Replace("-", "")
+            $script:DeployedHashes[$trackedFile] = $sourceHash
+            $isIdentical = $false
+            $caseMismatch = $false
+            $actualFile = $null
+            if (Test-Path -LiteralPath $targetFile -PathType Leaf) {
+                $isIdentical = ((Get-Sha256 -Path $targetFile) -eq $sourceHash)
+                $parentDir = Split-Path -Parent $targetFile
+                $expectedLeaf = Split-Path -Leaf $targetFile
+                $actualFile = [IO.Directory]::GetFiles($parentDir, $expectedLeaf) | Select-Object -First 1
+                if ($actualFile -and ([IO.Path]::GetFileName($actualFile) -cne $expectedLeaf)) {
+                    $caseMismatch = $true
+                }
+            }
+
+            if ($isIdentical -and -not $caseMismatch) {
                 $unchanged++
+                continue
+            }
+
+            if ($isIdentical -and $caseMismatch) {
+                if ($DryRun) {
+                    Write-DryRun "wuerde Gross-/Kleinschreibung anpassen: $targetFile"
+                    $changed++
+                    continue
+                }
+                $parentDir = Split-Path -Parent $targetFile
+                $caseTemp = Join-Path $parentDir (".dawasteh-case-{0}.tmp" -f ([guid]::NewGuid().ToString("N")))
+                [IO.File]::Move($actualFile, $caseTemp)
+                [IO.File]::Move($caseTemp, $targetFile)
+                $changed++
                 continue
             }
 
@@ -672,11 +742,27 @@ function Install-GitTrackedDirectory {
 
             Backup-ChangedFile -Path $targetFile -BackupGroup $BackupGroup -RelativeFile $relativeFile
             New-Item -ItemType Directory -Path (Split-Path -Parent $targetFile) -Force | Out-Null
-            Copy-Item -LiteralPath $temporaryBlob -Destination $targetFile -Force
+            if ($caseMismatch -and $actualFile) {
+                Remove-Item -LiteralPath $actualFile -Force
+            }
+            [IO.File]::WriteAllBytes($targetFile, $blobBytes)
             $changed++
         }
-        finally {
-            Remove-Item -LiteralPath $temporaryBlob -Force -ErrorAction SilentlyContinue
+
+        $batchProcess.StandardInput.Close()
+        $batchStderr = $batchProcess.StandardError.ReadToEnd()
+        $batchProcess.WaitForExit()
+        if ($batchProcess.ExitCode -ne 0) {
+            throw "git cat-file fehlgeschlagen (ExitCode $($batchProcess.ExitCode)): $batchStderr"
+        }
+    }
+    finally {
+        $sha256.Dispose()
+        if ($null -ne $batchProcess) {
+            if (!$batchProcess.HasExited) {
+                $batchProcess.Kill()
+            }
+            $batchProcess.Dispose()
         }
     }
 
@@ -1155,14 +1241,28 @@ function Restore-FromBackup {
 }
 
 function Report-WorkflowMigration {
-    <#  Meldet die Alt->Neu-Zuordnung fuer die in diesem Release abgeloesten Workflows.
-        Das eigentliche Entfernen erledigt die manifestbasierte Loeschlogik. #>
-    Write-Log "" 
-    Write-Log "Abgeloeste Workflows dieses Releases (Alt -> Neu):" -Color Cyan
+    <#  Meldet noch vorhandene abgeloeste Workflows (exakte Gross-/Kleinschreibung).
+        Das eigentliche Entfernen oder Umbenennen erledigt die Sync-Logik. #>
+    $pending = [System.Collections.Generic.List[object]]::new()
     foreach ($old in $WorkflowMigrationMap.Keys) {
         $installedOld = Join-Path $WorkflowTarget ($old -replace '/', '\')
-        $state = if (Test-Path -LiteralPath $installedOld -PathType Leaf) { "alt noch installiert, wird entfernt" } else { "alt bereits entfernt" }
-        Write-Log ("  {0}   [{2}]`n      -> {1}" -f $old, $WorkflowMigrationMap[$old], $state) -Color DarkGray
+        $parentDir = Split-Path -Parent $installedOld
+        $leafName = Split-Path -Leaf $installedOld
+        if (Test-Path -LiteralPath $parentDir -PathType Container) {
+            $match = [IO.Directory]::GetFiles($parentDir, $leafName) | Select-Object -First 1
+            if ($match -and ([IO.Path]::GetFileName($match) -ceq $leafName)) {
+                $pending.Add([pscustomobject]@{ Old = $old; New = $WorkflowMigrationMap[$old] })
+            }
+        }
+    }
+    Write-Log ""
+    if ($pending.Count -eq 0) {
+        Write-Log ("Workflow-Migration ({0} Zuordnungen): alle abgeloesten Dateien bereits bereinigt." -f $WorkflowMigrationMap.Count) -Color DarkGray
+        return
+    }
+    Write-Log ("Abgeloeste Workflows noch vorhanden ({0} von {1}):" -f $pending.Count, $WorkflowMigrationMap.Count) -Color Cyan
+    foreach ($item in $pending) {
+        Write-Log ("  {0}   [alt noch installiert]`n      -> {1}" -f $item.Old, $item.New) -Color DarkGray
     }
 }
 
@@ -1473,35 +1573,57 @@ for item in manifest_files:
 if manifest_paths != set(tracked):
     raise SystemExit("Deployment manifest does not match the Git-tracked source file set")
 
-for relative in tracked:
-    committed_bytes = subprocess.run(
-        ["git", "-C", str(source_repo), "cat-file", "blob", f"{source_commit}:{relative}"],
-        check=True,
-        capture_output=True,
-    ).stdout
-    if relative.startswith("workflows/"):
-        target = workflows / Path(relative.removeprefix("workflows/"))
-    elif relative in launcher_paths:
-        target = repo.parent / Path(relative.removeprefix("tools/"))
-    else:
-        matching_name = next(
-            (name for name in node_names if relative.startswith(f"custom_nodes/{name}/")),
-            None,
-        )
-        if matching_name is None:
-            raise SystemExit(f"Unmapped tracked deployment path: {relative}")
-        target = repo / "custom_nodes" / matching_name / Path(
-            relative.removeprefix(f"custom_nodes/{matching_name}/")
-        )
-    if not target.is_file():
-        raise SystemExit(f"Deployed file is missing: {target}")
-    target_hash = hashlib.sha256(target.read_bytes()).hexdigest().upper()
-    if relative in preserved_hashes:
-        if target_hash != preserved_hashes[relative]:
-            raise SystemExit(f"Preserved local file changed during update: {target}")
-        print(f"PRESERVED LOCAL (not synchronized to source commit): {target}")
-    elif hashlib.sha256(committed_bytes).hexdigest().upper() != target_hash:
-        raise SystemExit(f"Deployed file differs from committed Git blob {source_commit}: {target}")
+cat_proc = subprocess.Popen(
+    ["git", "-C", str(source_repo), "cat-file", "--batch"],
+    stdin=subprocess.PIPE,
+    stdout=subprocess.PIPE,
+    stderr=subprocess.PIPE,
+)
+try:
+    assert cat_proc.stdin is not None and cat_proc.stdout is not None and cat_proc.stderr is not None
+    for relative in tracked:
+        cat_proc.stdin.write(f"{source_commit}:{relative}\n".encode("utf-8"))
+        cat_proc.stdin.flush()
+        header = cat_proc.stdout.readline().decode("utf-8", errors="replace").strip()
+        parts = header.split()
+        if len(parts) < 3 or parts[1] != "blob":
+            raise SystemExit(f"Failed to read committed Git blob {source_commit}:{relative}: {header}")
+        blob_size = int(parts[2])
+        committed_bytes = cat_proc.stdout.read(blob_size)
+        if len(committed_bytes) != blob_size:
+            raise SystemExit(f"Truncated committed Git blob {source_commit}:{relative}")
+        cat_proc.stdout.read(1)  # trailing LF
+        if relative.startswith("workflows/"):
+            target = workflows / Path(relative.removeprefix("workflows/"))
+        elif relative in launcher_paths:
+            target = repo.parent / Path(relative.removeprefix("tools/"))
+        else:
+            matching_name = next(
+                (name for name in node_names if relative.startswith(f"custom_nodes/{name}/")),
+                None,
+            )
+            if matching_name is None:
+                raise SystemExit(f"Unmapped tracked deployment path: {relative}")
+            target = repo / "custom_nodes" / matching_name / Path(
+                relative.removeprefix(f"custom_nodes/{matching_name}/")
+            )
+        if not target.is_file():
+            raise SystemExit(f"Deployed file is missing: {target}")
+        target_hash = hashlib.sha256(target.read_bytes()).hexdigest().upper()
+        if relative in preserved_hashes:
+            if target_hash != preserved_hashes[relative]:
+                raise SystemExit(f"Preserved local file changed during update: {target}")
+            print(f"PRESERVED LOCAL (not synchronized to source commit): {target}")
+        elif hashlib.sha256(committed_bytes).hexdigest().upper() != target_hash:
+            raise SystemExit(f"Deployed file differs from committed Git blob {source_commit}: {target}")
+    cat_proc.stdin.close()
+    stderr_out = cat_proc.stderr.read().decode("utf-8", errors="replace")
+    if cat_proc.wait() != 0:
+        raise SystemExit(f"git cat-file --batch failed: {stderr_out}")
+finally:
+    if cat_proc.poll() is None:
+        cat_proc.kill()
+        cat_proc.wait()
 
 workflow_files = sorted(workflows.rglob("*.json"))
 if not workflow_files:

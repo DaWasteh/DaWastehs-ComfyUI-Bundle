@@ -49,6 +49,11 @@ Adapter checkpoints contain `adapter_model.safetensors`, `adapter_config.json`, 
 
 The ComfyUI node returns a complete audio clip after one queued request. It is low-latency request-based TTS, not continuous microphone-to-speaker streaming. The LivePortrait workflow can keep video in Auto Queue because unchanged audio nodes remain cached; change the text or adapter to synthesize a new line.
 
+## Compatibility Shims
+
+- `peft_compat.py`: Disables PEFT >= 0.19's `torchao` LoRA dispatcher when `torchao < 0.16` is present (e.g. `torchao 0.9.0` required by `ComfyUI-HeartMuLa`), preventing LoRA injection errors in both this pack and other PEFT trainers.
+- `qwen_tts_compat.py`: Keeps the `qwen_tts` module namespace pinned to the first loaded Qwen3-TTS pack so `qwen3-tts-comfyui` and `ComfyUI-QwenTTS` do not collide during voice saving (`PicklingError`).
+
 ## Attribution
 
 Training loss fixes, PEFT targets, speaker-embedding handling, and scale guidance are adapted from the Apache-2.0 companion project:

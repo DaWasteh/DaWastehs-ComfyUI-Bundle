@@ -303,6 +303,28 @@ class IncrementalUpdateRuntimeTests(unittest.TestCase):
             if ($protected.HasChanges -or (Get-Content $launcher -Raw) -notmatch "personal") {
                 throw "Manifested local launcher modification was overwritten"
             }
+
+            # v1.3.4: case-only rename on Windows NTFS (identical bytes, different casing) must update disk casing.
+            $PreviousManifestFiles.Clear()
+            $caseSource = Join-Path $OwnRepo "workflows\CaseRename.json"
+            Set-Content -LiteralPath $caseSource -Value "{}" -NoNewline
+            & git -C $OwnRepo add -- "workflows/CaseRename.json"
+            & git -C $OwnRepo -c user.name=UpdaterTest -c user.email=updater@test.invalid commit --quiet -m casefile
+            if ($LASTEXITCODE -ne 0) { throw "casefile commit failed" }
+            $DeploymentCommit = (& git -C $OwnRepo rev-parse HEAD).Trim()
+            Set-Content -LiteralPath (Join-Path $target "caserename.json") -Value "{}" -NoNewline
+            $caseFix = Install-GitTrackedDirectory "workflows" $target "workflows-DaWasteh"
+            if ($caseFix.Changed -ne 1) {
+                throw "Case-only rename on NTFS was not detected (Changed=$($caseFix.Changed))."
+            }
+            $diskLeaf = [IO.Path]::GetFileName(([IO.Directory]::GetFiles($target, "CaseRename.json") | Select-Object -First 1))
+            if ($diskLeaf -cne "CaseRename.json") {
+                throw "On-disk filename casing was not updated: got $diskLeaf"
+            }
+            $caseAgain = Install-GitTrackedDirectory "workflows" $target "workflows-DaWasteh"
+            if ($caseAgain.Changed -ne 0) {
+                throw "Case-only rename was not idempotent."
+            }
             "Incremental updater runtime checks passed"
             """
         )

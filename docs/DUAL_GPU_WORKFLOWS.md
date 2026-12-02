@@ -1,4 +1,4 @@
-# Optionale GPU-Platzierung & RDNA4-Startprofil · v1.3.3
+# Optionale GPU-Platzierung & RDNA4-Startprofil · v1.3.4
 
 Die GPU-Steuerung ist direkt in **allen 269 Workflows** enthalten — pro Aufgabe existiert genau ein Workflow, dessen Gerätebelegung vor dem Start angepasst werden kann.
 
@@ -21,7 +21,7 @@ Jeder Workflow besitzt genau einen Root-Node `DaW Multi-GPU Device Control`. Sei
 
 ## Laufzeit-Patches in `ComfyUI-DaWasteh-MultiGPU-Control`
 
-Beim ComfyUI-Start aktiviert das Node-Pack fünf zielgerichtete, per Umgebungsvariable abschaltbare Fixes (alle unter ComfyUI `0.46.0` geprüft):
+Beim ComfyUI-Start aktiviert das Node-Pack fünf zielgerichtete, per Umgebungsvariable abschaltbare Fixes (alle unter ComfyUI `0.47.0` geprüft):
 
 | Modul | Wirkung | Abschalten |
 |---|---|---|
@@ -41,6 +41,7 @@ Versionierte Starter: `tools/start-MultiGPU.ps1` und `tools/start-MultiGPU.bat` 
 - `--disable-dynamic-vram`, `--disable-async-offload`, `--disable-pinned-memory` (statischer Loader; schützt den 48-GB-Host vor Paging/Hängern)
 - Opt-in-Schalter im Skriptkopf: `$UseComfyKitchenAttention` (`--use-ck-attention`), `$FastFp8MatrixMult` (`--fast fp8_matrix_mult`)
 - Automatische Erkennung des neuesten `b<Build>_hip_llama.cpp\build\bin\llama-server.exe` unter `L:\LAB\ai-local` für `Qwen3.8-27B-IQ4_XS` auf `gpu:1`
+- `scripts/windows_comfy_launcher.py` isoliert `--temp-directory` je Instanz (`tmp/comfyui-<port>-<pid>`) und räumt den Ordner beim Beenden wieder auf
 
 Vor jedem Start laufen ein CLI-Preflight gegen `comfy.cli_args` und eine HIP-Reihenfolgeprüfung (`gpu:0 = R9700`, `gpu:1 = RX 9070 XT`):
 

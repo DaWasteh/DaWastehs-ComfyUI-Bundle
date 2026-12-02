@@ -1,4 +1,4 @@
-# DaWasteh MiniMax H3 – Song → Musikvideo & Video-Upscaling (v1.3.3)
+# DaWasteh MiniMax H3 – Song → Musikvideo & Video-Upscaling (v1.3.4)
 
 Seit **v1.2.2** besteht der Workflow `MiniMax_FastH3_INT8-Song+Lyrics-to-Music-Video.json` aus sichtbaren Schritten
 statt eines einzelnen Director-Nodes. Grundlage ist **FastH3** (FastVideo, 8 Schritte, VSA-Sparse-Attention).

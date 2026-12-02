@@ -39,6 +39,17 @@ class LauncherIsolationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             launcher.isolated_temp_args(["--port", "../../unsafe"], ROOT)
 
+    def test_owned_temp_root_helper_behavior(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "ComfyUI"
+            auto_args = launcher.isolated_temp_args(["--port", "8188"], root, 99)
+            self.assertEqual(auto_args[-2], "--temp-directory")
+            self.assertEqual(len(auto_args), 4)
+            custom_args = launcher.isolated_temp_args(["--port", "8188", "--temp-directory", "custom"], root, 99)
+            self.assertEqual(custom_args, ["--port", "8188", "--temp-directory", "custom"])
+            source = (ROOT / "tools/scripts/windows_comfy_launcher.py").read_text(encoding="utf-8")
+            self.assertIn("shutil.rmtree(owned_temp_root, ignore_errors=True)", source)
+
 
 class WorkflowReleaseTests(unittest.TestCase):
     def test_only_exact_v120_rebuild_is_authorized(self):
@@ -65,10 +76,11 @@ class WorkflowReleaseTests(unittest.TestCase):
         for entry in report["sources"]:
             data = (ROOT / entry["path"]).read_bytes()
             if entry["path"] in ("tools/validate_workflows.py", "tools/update-comfyui-rdna4.ps1",
-                                 "tools/build_yue2_lora_workflows.py"):
-                # v1.2.1 extends collection membership, v1.2.3 the updater's node list and v1.3.1 gives the
-                # builder the new file names (identity unchanged), not the YuE2 runtime. Preserve the
-                # historical evidence instead of rewriting its hash.
+                                 "tools/build_yue2_lora_workflows.py",
+                                 "tools/scripts/windows_comfy_launcher.py"):
+                # v1.2.1 extends collection membership, v1.2.3 the updater's node list, v1.3.1 gives the
+                # builder the new file names (identity unchanged) and v1.3.4 cleans up auto-created temp dirs
+                # in the launcher after exit — not the YuE2 runtime. Preserve the historical evidence.
                 data = subprocess.check_output([
                     "git", "show", "651044e8c61b27df5fb043237eb65c4dc9104c65:" + entry["path"],
                 ], cwd=ROOT)
