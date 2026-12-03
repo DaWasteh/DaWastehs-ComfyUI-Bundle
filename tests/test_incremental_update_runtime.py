@@ -325,6 +325,31 @@ class IncrementalUpdateRuntimeTests(unittest.TestCase):
             if ($caseAgain.Changed -ne 0) {
                 throw "Case-only rename was not idempotent."
             }
+
+            # Regression test: update-comfyui-rdna4.bat sets chcp 65001, making .NET Framework's
+            # Console.InputEncoding emit a UTF-8 BOM onto Process.StandardInput. Ensure
+            # Install-GitTrackedDirectory still streams blobs cleanly (including paths with spaces).
+            $spaceDir = Join-Path $OwnRepo "workflows\Audio to Image"
+            New-Item -ItemType Directory -Path $spaceDir -Force | Out-Null
+            Set-Content -LiteralPath (Join-Path $spaceDir "space test.json") -Value '{"ok":true}' -NoNewline
+            & git -C $OwnRepo add -- "workflows/Audio to Image/space test.json"
+            & git -C $OwnRepo -c user.name=UpdaterTest -c user.email=updater@test.invalid commit --quiet -m spacefile
+            if ($LASTEXITCODE -ne 0) { throw "spacefile commit failed" }
+            $DeploymentCommit = (& git -C $OwnRepo rev-parse HEAD).Trim()
+            $savedInputEncoding = [Console]::InputEncoding
+            try {
+                [Console]::InputEncoding = [System.Text.UTF8Encoding]::new($true)
+                $bomSync = Install-GitTrackedDirectory "workflows" $target "workflows-DaWasteh"
+                if ($bomSync.Changed -ne 1) {
+                    throw "chcp 65001 / UTF-8 BOM Console.InputEncoding sync failed (Changed=$($bomSync.Changed))."
+                }
+            }
+            finally {
+                try { [Console]::InputEncoding = $savedInputEncoding } catch { }
+            }
+            if (!(Test-Path -LiteralPath (Join-Path $target "Audio to Image\space test.json") -PathType Leaf)) {
+                throw "Workflow file in spaced directory was not deployed under UTF-8 BOM Console.InputEncoding."
+            }
             "Incremental updater runtime checks passed"
             """
         )

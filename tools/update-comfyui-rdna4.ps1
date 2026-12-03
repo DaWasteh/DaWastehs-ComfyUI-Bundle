@@ -630,8 +630,29 @@ function Install-GitTrackedDirectory {
     $batchInfo.RedirectStandardInput = $true
     $batchInfo.RedirectStandardOutput = $true
     $batchInfo.RedirectStandardError = $true
+    if ($batchInfo.PSObject.Properties["StandardInputEncoding"]) {
+        $batchInfo.StandardInputEncoding = $utf8NoBom
+    }
 
-    $batchProcess = [Diagnostics.Process]::Start($batchInfo)
+    # Under chcp 65001 in Windows PowerShell 5.1 (.NET Framework), Console.InputEncoding
+    # carries a UTF-8 BOM preamble. Process.Start wraps StandardInput in a StreamWriter
+    # with AutoFlush=true using Console.InputEncoding, immediately flushing EF BB BF into
+    # git's stdin pipe before the first query so git cat-file --batch reports the first
+    # object as missing. Temporarily switch Console.InputEncoding to UTF-8 without BOM.
+    $previousInputEncoding = $null
+    try {
+        $currentInputEncoding = [Console]::InputEncoding
+        if ($currentInputEncoding.GetPreamble().Length -gt 0) {
+            $previousInputEncoding = $currentInputEncoding
+            [Console]::InputEncoding = $utf8NoBom
+        }
+        $batchProcess = [Diagnostics.Process]::Start($batchInfo)
+    }
+    finally {
+        if ($null -ne $previousInputEncoding) {
+            try { [Console]::InputEncoding = $previousInputEncoding } catch { }
+        }
+    }
     $sha256 = [System.Security.Cryptography.SHA256]::Create()
     try {
         $stdinStream = $batchProcess.StandardInput.BaseStream
@@ -1546,7 +1567,7 @@ source_commit = manifest.get("source_commit")
 if not isinstance(source_commit, str) or not source_commit:
     raise SystemExit("Deployment manifest has no source commit")
 tracked = subprocess.run(
-    ["git", "-C", str(source_repo), "ls-tree", "-r", "--name-only", source_commit, "--", *tracked_roots],
+    ["git", "-C", str(source_repo), "-c", "core.quotepath=false", "ls-tree", "-r", "--name-only", source_commit, "--", *tracked_roots],
     check=True,
     capture_output=True,
     text=True,
