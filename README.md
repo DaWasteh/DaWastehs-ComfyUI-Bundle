@@ -1,16 +1,16 @@
-# DaWastehs ComfyUI-Bundle · v1.3.4
+# DaWastehs ComfyUI-Bundle · v1.3.5
 
 Kuratierte, lokal getestete ComfyUI-Workflows, Custom Nodes und RDNA4-Start-/Update-Skripte für Windows 11 mit **AMD Radeon AI PRO R9700 (32 GB)** und **AMD Radeon RX 9070 XT (16 GB)** unter PyTorch/ROCm.
 
 **Beispielgalerie (GitHub Pages):** <https://dawasteh.github.io/DaWastehs-ComfyUI-Bundle/> — Quellen unter [`examples/`](examples/README.md) (269 Workflows mit Screenshots, Eingaben, Ergebnissen, kopierbaren Prompts, Laufzeiten und RAM-/VRAM-Werten).
 
-## Geprüfter Stand · v1.3.4
+## Geprüfter Stand · v1.3.5
 
 - **ComfyUI Core:** `0.47.0` (Commit `82994d9cb`)
 - **Stack:** Python `3.13.13`, PyTorch `2.13.0+rocm10.1.0a20260822` (HIP `7.16.26332`), `comfy-kitchen 0.2.42`, `comfy-aimdo 0.6.0`, Frontend `1.60.3`, `comfyui-manager 4.5`
 - **Custom Nodes:** alle **11 eigenen Node-Packs (71 Nodes)**, alle 5 Laufzeit-Patches in `ComfyUI-DaWasteh-MultiGPU-Control`, `h3_highres` sowie `peft_compat` unter ComfyUI `0.47.0` ohne Ladefehler geprüft
-- **Workflows:** alle **269 Workflows in 33 Kategorien** gegen das Live-`/object_info` von ComfyUI `0.47.0` geprüft — **0 fehlende Nodes, 0 Validierungsfehler**
-- **Start-/Update-Skripte (`v1.3.4`):** `update-comfyui-rdna4.ps1` nutzt jetzt `git cat-file --batch` im Sync und Validator, korrigiert NTFS-Case-Only-Renames sauber und kürzt den Migrationsbericht auf echte Restfälle; `windows_comfy_launcher.py` räumt eigene `tmp/comfyui-*`-Ordner beim Beenden auf; Solo-Starter prüfen ihre Ziel-GPU explizit. Details: [`docs/COMPATIBILITY_AUDIT.md`](docs/COMPATIBILITY_AUDIT.md).
+- **Workflows:** alle **269 Workflows in 33 Kategorien** gegen das Live-`/object_info` von ComfyUI `0.47.0` geprüft — **0 fehlende Nodes, 0 Validierungsfehler**; alle 9 FLUX.1-Workflows sind seit `v1.3.5` konsistent auf das skalierte `T5/t5xxl_fp8_e4m3fn_scaled.safetensors` umgestellt
+- **Start-/Update-Skripte (`v1.3.5`):** `update-comfyui-rdna4.ps1` verhindert unter Windows PowerShell 5.1 + `chcp 65001` zuverlässig eine UTF-8-BOM auf `git cat-file --batch` `stdin` (inkl. Regressionstest) und nutzt `-c core.quotepath=false` auch im Python-Validator; das statische RDNA4-Profil (`--disable-dynamic-vram`) wurde per A/B-Test gegen `comfy-aimdo 0.6.0` bestätigt. Details: [`docs/COMPATIBILITY_AUDIT.md`](docs/COMPATIBILITY_AUDIT.md).
 
 ## Start & Update (`L:\ComfyUI`)
 

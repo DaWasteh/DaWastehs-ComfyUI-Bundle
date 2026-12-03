@@ -1,6 +1,6 @@
-# Kompatibilitäts- und Skript-Audit · v1.3.4
+# Kompatibilitäts- und Skript-Audit · v1.3.5
 
-**Prüfdatum:** 2. Dezember 2026  
+**Prüfdatum:** 3. Dezember 2026  
 **Zielsystem:** Windows 11 · Intel Core Ultra 9 285K (24 Threads) · 48 GB RAM · `gpu:0` AMD Radeon AI PRO R9700 (32 GB, `gfx1201`) · `gpu:1` AMD Radeon RX 9070 XT (16 GB, `gfx1201`)
 
 ## Geprüfter Softwarestand (`L:\ComfyUI`)
@@ -56,4 +56,8 @@ Alle 11 eigenen Custom-Node-Packs wurden gegen eine isolierte ComfyUI-`0.47.0`-I
 | `scripts/windows_comfy_launcher.py` | Isoliertes `--temp-directory` und `SIGBREAK`-Bootstrap intakt | räumt den selbst angelegten `tmp/comfyui-<port>-<pid>`-Ordner beim Beenden automatisch auf (verhindert das Ansammeln leerer Temp-Ordner) |
 | `update-comfyui-rdna4.ps1` / `.bat` | `pip check` zeigt nur die zwei dokumentierten Absichts-Pins (`onnxruntime-directml` statt `onnxruntime`, `protobuf 5.29.6` für `insightface`/`onnx`) | 1) NTFS-Case-Only-Renames (z. B. 7 kleingeschriebene `FLUX*`-Dateien) werden jetzt per Zwei-Schritt-Rename exakt umbenannt; 2) `git cat-file --batch` im Sync und Validator statt ~1 200 einzelner `git`-Prozesse; 3) Migrationsbericht prüft exakt case-sensitiv und loggt nur tatsächlich noch vorhandene Altdateien statt 422 Zeilen Log-Spam |
 
-Hinweis zu `--disable-dynamic-vram`: ComfyUI `0.47.0` akzeptiert das Flag weiterhin mit einer Deprecation-Warnung. Es bleibt bis zu einem eigenen A/B-Test von `comfy-aimdo 0.6.0` bewusst aktiv; der CLI-Preflight in allen drei Startern bricht sauber vor dem Serverstart ab, falls Upstream das Flag künftig entfernt.
+Hinweis zu `--disable-dynamic-vram` und A/B-Messung (`v1.3.5`, 3. Dezember 2026): Der A/B-Test gegen `comfy-aimdo 0.6.0` (inkl. Auto-`fast_disk=True`) unter ComfyUI `0.47.0` bestätigt das statische Profil `v0.9.8` klar: DynamicVRAM verliert bei Z-Image Turbo kalt (`42,1 s -> 116,0–121,8 s`, davon `62–70 s` in `Model Initializing`) und ACE-Step warm (`40,6 s -> 146,7 s`) massiv und läuft mit Pinned Memory + `--async-offload 2` bei ACE-Step/WAN 2.2 in Timeouts. Natives `MultiGPU CFG Split` (`MultiGPU_WorkUnits`, 2 GPUs mit `multigpu-rdna4-samplers.patch`) funktioniert stabil und beschleunigt kompakte CFG>1-Workflows (SDXL warm `8,44 s -> 6,98 s`, −17,3 %).
+
+### Änderungen in `v1.3.5`
+- **`tools/update-comfyui-rdna4.ps1`:** Behebt einen .NET-Framework-/PowerShell-5.1-Bug unter `chcp 65001` (gesetzt durch `update-comfyui-rdna4.bat`), bei dem `Process.Start` über `Console.InputEncoding` eine UTF-8-BOM (`EF BB BF`) in `git cat-file --batch` schrieb und das erste Objekt als `missing` fehlschlagen ließ (inkl. Regressionstest in `tests/test_incremental_update_runtime.py`). Ergänzt außerdem `-c core.quotepath=false` beim `git ls-tree` im Python-Validator.
+- **FLUX.1-Workflows (9 Dateien + `examples/` + Builder):** Konsistent von unskaliertem `T5/t5xxl_fp8_e4m3fn.safetensors` auf das skalierte `T5/t5xxl_fp8_e4m3fn_scaled.safetensors` umgestellt.

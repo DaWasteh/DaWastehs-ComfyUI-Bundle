@@ -1,4 +1,4 @@
-# Optionale GPU-Platzierung & RDNA4-Startprofil · v1.3.4
+# Optionale GPU-Platzierung & RDNA4-Startprofil · v1.3.5
 
 Die GPU-Steuerung ist direkt in **allen 269 Workflows** enthalten — pro Aufgabe existiert genau ein Workflow, dessen Gerätebelegung vor dem Start angepasst werden kann.
 

@@ -16,12 +16,12 @@
 #   processes (AutoTuner llama-server, 31 GB commit) share the 48 GB host.
 # - AOTriton flash/efficient SDPA works on both GPUs without extra env vars;
 #   ComfyUI enables it automatically for gfx1201 on ROCm >= 7.0.
-# - DynamicVRAM (comfy-aimdo 0.5.2) is the ComfyUI default on ROCm >= 7.14 and
-#   `--disable-dynamic-vram` is scheduled for removal. On this host it stalled
-#   for more than eight minutes in "Model Initializing" with 0 % GPU load on
-#   Z-Image Turbo (27 GB VRAM were usable); the same graph finished in 84 s
-#   with the static loader. Re-test after every ComfyUI/comfy-aimdo update
-#   before switching $EnableDynamicVram on.
+# - DynamicVRAM (comfy-aimdo 0.5.2 / 0.6.0) is the ComfyUI default on ROCm >= 7.14
+#   and `--disable-dynamic-vram` is scheduled for removal. Re-tested on ComfyUI
+#   0.47.0 + comfy-aimdo 0.6.0 (2026-12-03): Z-Image Turbo cold 42.1 s -> 116-122 s
+#   (62-70 s in "Model Initializing"), ACE-Step warm 40.6 s -> 146.7 s, and ACE/WAN
+#   time out with pinned+async. Re-test after future aimdo/ROCm updates before
+#   switching $EnableDynamicVram on.
 # ============================================================
 
 [CmdletBinding()]
@@ -171,7 +171,7 @@ if ((Test-Path -LiteralPath $PromptLlmGguf) -and (Test-Path -LiteralPath $LlamaS
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor DarkCyan
-Write-Host "ComfyUI Dual-GPU Launcher v1.3.4 (performance profile v0.9.8)" -ForegroundColor Cyan
+Write-Host "ComfyUI Dual-GPU Launcher v1.3.5 (performance profile v0.9.8)" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor DarkCyan
 Write-Host "ComfyUI: $ComfyPath"
 Write-Host "Port:    $Port"
