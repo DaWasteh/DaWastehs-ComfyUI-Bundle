@@ -202,7 +202,7 @@
       },
       "widgets_values": [
         "clip_l.safetensors",
-        "T5\\t5xxl_fp8_e4m3fn.safetensors",
+        "T5\\t5xxl_fp8_e4m3fn_scaled.safetensors",
         "flux",
         "default"
       ]
@@ -734,7 +734,7 @@
         "ver": "0.3.68"
       },
       "widgets_values": [
-        "**UltraReal FineTune v4 (FLUX.1-dev-Finetune, FP8)**\n\n- checkpoints: `SDXL/ultrarealFineTune_v4.safetensors` (liegt im SDXL-Ordner, ist aber FLUX.1 dev)\n- clip: `clip_l.safetensors` + `T5/t5xxl_fp8_e4m3fn.safetensors`\n- vae: `FLUX/ae.safetensors`"
+        "**UltraReal FineTune v4 (FLUX.1-dev-Finetune, FP8)**\n\n- checkpoints: `SDXL/ultrarealFineTune_v4.safetensors` (liegt im SDXL-Ordner, ist aber FLUX.1 dev)\n- clip: `clip_l.safetensors` + `T5/t5xxl_fp8_e4m3fn_scaled.safetensors`\n- vae: `FLUX/ae.safetensors`"
       ],
       "color": "#222",
       "bgcolor": "#111"
@@ -856,7 +856,7 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · DualCLIP (clip_l + t5xxl) · Node 3\n\n**Zweck:** Recipes: ↵ sdxl: clip-l, clip-g ↵ sd3: clip-l, clip-g / clip-l, t5 / clip-g, t5 ↵ flux: clip-l, t5 ↵ hidream: at least one of t5 or llama, recommended t5 and llama ↵ hunyuan_image: qwen2.5vl 7b and byt5 small ↵ newbie: gemma-3-4b-it, jina clip v2\n\n**Einstellbare Werte**\n- `clip_name1` = `clip_l.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `clip_name2` = `T5\\t5xxl_fp8_e4m3fn.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `type` = `flux` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `device` = `default` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `clip_name1` (COMBO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `clip_name2` (COMBO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `type` (COMBO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `CLIP` (CLIP, 2 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · DualCLIP (clip_l + t5xxl) · Node 3\n\n**Zweck:** Recipes: ↵ sdxl: clip-l, clip-g ↵ sd3: clip-l, clip-g / clip-l, t5 / clip-g, t5 ↵ flux: clip-l, t5 ↵ hidream: at least one of t5 or llama, recommended t5 and llama ↵ hunyuan_image: qwen2.5vl 7b and byt5 small ↵ newbie: gemma-3-4b-it, jina clip v2\n\n**Einstellbare Werte**\n- `clip_name1` = `clip_l.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `clip_name2` = `T5\\t5xxl_fp8_e4m3fn_scaled.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `type` = `flux` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `device` = `default` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `clip_name1` (COMBO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `clip_name2` (COMBO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `type` (COMBO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `CLIP` (CLIP, 2 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
@@ -1749,7 +1749,7 @@
         40
       ],
       "stage_gap": 120,
-      "topology_sha256": "3976fb27686cfd46d2e892583c28c10d721ed4c62f858455534be4a09a5647ea",
+      "topology_sha256": "9d9471b8fe8712125920b2cbee985ffdd30ff4307afc346fcb185790d9ed3715",
       "exceptions": []
     },
     "dawasteh_rdna4_v111": {

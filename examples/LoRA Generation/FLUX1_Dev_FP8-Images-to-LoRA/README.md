@@ -17,7 +17,7 @@ Interaktiv mit Zoom, Vergleichen und Kopier-Buttons: <https://dawasteh.github.io
 |---|---|---|---:|
 | Diffusionsmodell | `flux1-dev-fp8.safetensors` | FP8 | 11,5 GiB |
 | Text-Encoder | `clip_l.safetensors` | FP16 | 0,2 GiB |
-| Text-Encoder | `t5xxl_fp8_e4m3fn.safetensors` | FP8 | 4,6 GiB |
+| Text-Encoder | `t5xxl_fp8_e4m3fn_scaled.safetensors` | FP8 | 4,6 GiB |
 | VAE | `ae.safetensors` | FP32 | 0,3 GiB |
 
 ## Workflow in ComfyUI

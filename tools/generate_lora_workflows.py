@@ -8,7 +8,7 @@ OUT = Path("workflows/LoRA Generation")
 CONFIGS = [
  ("ZImage_Base_BF16-Images-to-LoRA.json", "zimage-base", "Z-Image Base", "Z-Image\\z_image_bf16.safetensors", ("CLIPLoader", ["Qwen\\qwen_3_4b.safetensors", "lumina2", "default"]), "FLUX\\ae.safetensors", False),
  ("Boogu_Image_Base_BF16-Images-to-LoRA.json", "boogu-image-base", "Boogu Image Base", "Boogu\\boogu_image_base_bf16.safetensors", ("CLIPLoader", ["Qwen\\qwen3vl_8b_fp8_scaled.safetensors", "boogu", "default"]), "FLUX\\flux1_vae_bf16.safetensors", False),
- ("FLUX1_Dev_FP8-Images-to-LoRA.json", "flux1-dev", "FLUX.1 Dev (experimentell)", "FLUX\\flux1-dev-fp8.safetensors", ("DualCLIPLoader", ["clip_l.safetensors", "T5\\t5xxl_fp8_e4m3fn.safetensors", "flux", "default"]), "FLUX\\ae.safetensors", True),
+ ("FLUX1_Dev_FP8-Images-to-LoRA.json", "flux1-dev", "FLUX.1 Dev (experimentell)", "FLUX\\flux1-dev-fp8.safetensors", ("DualCLIPLoader", ["clip_l.safetensors", "T5\\t5xxl_fp8_e4m3fn_scaled.safetensors", "flux", "default"]), "FLUX\\ae.safetensors", True),
  ("FLUX2_Klein_Base_4B_BF16-Images-to-LoRA.json", "flux2-klein-4b-base", "FLUX.2 Klein 4B Base", "FLUX\\flux-2-klein-base-4b.safetensors", ("CLIPLoader", ["Qwen\\qwen_3_4b.safetensors", "flux2", "default"]), "FLUX2\\flux2-vae.safetensors", False),
 ]
 

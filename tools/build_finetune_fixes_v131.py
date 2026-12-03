@@ -55,7 +55,7 @@ FIXES = [
         "models": (
             "**UltraReal FineTune v4 (FLUX.1-dev-Finetune, FP8)**\n\n"
             "- checkpoints: `SDXL/ultrarealFineTune_v4.safetensors` (liegt im SDXL-Ordner, ist aber FLUX.1 dev)\n"
-            "- clip: `clip_l.safetensors` + `T5/t5xxl_fp8_e4m3fn.safetensors`\n"
+            "- clip: `clip_l.safetensors` + `T5/t5xxl_fp8_e4m3fn_scaled.safetensors`\n"
             "- vae: `FLUX/ae.safetensors`"),
     },
 ]
@@ -120,6 +120,14 @@ def build(fix: dict, base: dict | None = None, old: dict | None = None) -> dict:
         if node["type"] in ("Note", "MarkdownNote") and "Speichern" in (node.get("title") or ""):
             text = node["widgets_values"][0]
             node["widgets_values"] = [text.replace(json.loads(json.dumps(base_prefix(base))), fix["prefix"])]
+    for node in wf["nodes"]:
+        wv = node.get("widgets_values")
+        if isinstance(wv, list):
+            node["widgets_values"] = [
+                v.replace("t5xxl_fp8_e4m3fn.safetensors", "t5xxl_fp8_e4m3fn_scaled.safetensors")
+                if isinstance(v, str) else v
+                for v in wv
+            ]
     refresh_topology_hashes(wf)  # the RODENT marker pins the loader and the note texts
     return wf
 
