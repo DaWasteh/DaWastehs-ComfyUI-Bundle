@@ -152,6 +152,22 @@ class PromptWriterTests(unittest.TestCase):
         self.assertEqual(self.h.canvas_note(1280, 720), "\n\nCanvas: 1280 × 720 px, aspect ratio 16:9.")
         self.assertEqual(self.h.canvas_note(1664, 928), "\n\nCanvas: 1664 × 928 px, aspect ratio 1.79:1.")
 
+    def test_ming_02_bbox_specs_bypass_llm_and_infer_count(self):
+        bbox_text = "Layer 1: [0.10, 0.15, 0.45, 0.50]\nLayer 2: [0.50, 0.20, 0.90, 0.85]\nLayer 3: [0.0, 0.0, 1.0, 1.0]"
+        self.assertTrue(self.h.is_bbox_layer_spec(bbox_text))
+        self.assertFalse(self.h.is_bbox_layer_spec("Layer 1: red ribbon\nLayer 2: background"))
+        prompt, count = self.resolve("layers", bbox_text, enhance=True, layers=6, answer="should not be called", has_image=True)
+        self.assertEqual((prompt, count, self.calls), (bbox_text, 3, []))
+
+    def test_ming_02_rigging_task_adds_character_part_guidance(self):
+        answer = "Number of layers: 4\nLayer 1: hair front\nLayer 2: head\nLayer 3: torso\nLayer 4: background"
+        prompt, count = self.resolve("rigging", "anime knight", enhance=True, layers=4, answer=answer, has_image=True)
+        self.assertEqual((prompt, count), (answer, 4))
+        self.assertIn("2D character-rigging decomposition", self.calls[0][0])
+        prompt_no_llm, count_no_llm = self.resolve("rigging", "", enhance=False, layers=5)
+        self.assertEqual(count_no_llm, 5)
+        self.assertIn("2D character-rigging decomposition", prompt_no_llm)
+
 
 class LayerOutputTests(unittest.TestCase):
     def setUp(self):

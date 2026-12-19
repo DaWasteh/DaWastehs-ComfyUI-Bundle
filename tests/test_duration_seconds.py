@@ -32,17 +32,19 @@ class DurationSecondsTests(unittest.TestCase):
             self.assertEqual(marker.get("version"), DURATION_VERSION, path.name)
             self.assertEqual(marker.get("unit"), "seconds", path.name)
             modes[marker["mode"]] = modes.get(marker["mode"], 0) + 1
-        # v1.1.9 adds native YuE2 LoRA music with derived latent duration.
-        self.assertEqual(checked, 61)
+        # v1.4.0: 23 active music & video generation workflows after consolidation + ACE Music V1 Flash.
+        self.assertEqual(checked, 23)
         self.assertEqual(modes, {
-            "native-seconds": 35,
-            "explicit-seconds-to-model-valid-frames": 16,
+            "native-seconds": 14,
+            "explicit-seconds-to-model-valid-frames": 3,
             "explicit-seconds-dynamic-source-fps": 1,
-            "source-media-duration": 9,
+            "source-media-duration": 5,
         })
 
     def test_explicit_controls_drive_every_manifested_frame_input(self):
         for key, spec in SPECS.items():
+            if not (WORKFLOWS / key).is_file():
+                continue
             workflow = json.loads((WORKFLOWS / key).read_text(encoding="utf-8"))
             nodes = {node.get("id"): node for node in workflow["nodes"]}
             links = {link[0]: link for link in workflow["links"]}
@@ -82,6 +84,8 @@ class DurationSecondsTests(unittest.TestCase):
 
     def test_source_driven_workflows_are_documented_without_fake_frame_controls(self):
         for key in SOURCE_DURATION_PATHS:
+            if not (WORKFLOWS / key).is_file():
+                continue
             workflow = json.loads((WORKFLOWS / key).read_text(encoding="utf-8"))
             marker = workflow["extra"][DURATION_KEY]
             self.assertEqual(marker["mode"], "source-media-duration", key)

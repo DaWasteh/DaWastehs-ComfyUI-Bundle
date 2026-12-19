@@ -5,6 +5,7 @@ import json
 import unittest
 from pathlib import Path
 
+from tests._v135_compat import read_release_json
 from tools.migrate_workflows_v092 import ADDITIONS, build_addition, migrate_workflow
 from tools.upgrade_v097 import (
     CREATURE_PATH,
@@ -24,7 +25,7 @@ TEMPLATES = ROOT / "tools" / "workflow_templates"
 
 
 def load(path_key: str) -> dict:
-    return json.loads((WORKFLOWS / Path(path_key)).read_text(encoding="utf-8"))
+    return read_release_json(path_key)
 
 
 def links(workflow: dict) -> dict[int, list]:

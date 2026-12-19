@@ -159,14 +159,14 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            39
+            50
           ]
         },
         {
           "name": "CLIP",
           "type": "CLIP",
           "links": [
-            40
+            51
           ]
         },
         {
@@ -578,7 +578,8 @@
           "name": "floor",
           "type": "MASK",
           "links": [
-            34
+            34,
+            41
           ]
         },
         {
@@ -757,7 +758,8 @@
           "name": "moge_geometry",
           "type": "MOGE_GEOMETRY",
           "links": [
-            33
+            33,
+            40
           ]
         }
       ],
@@ -889,7 +891,8 @@
           "name": "mira_ccm",
           "type": "MIRA_CCM",
           "links": [
-            32
+            32,
+            39
           ]
         },
         {
@@ -1002,7 +1005,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            41
+            52
           ]
         }
       ],
@@ -1195,7 +1198,7 @@
           "name": "VAE",
           "type": "VAE",
           "links": [
-            42
+            53
           ]
         }
       ],
@@ -1236,7 +1239,7 @@
           "name": "VAE",
           "type": "VAE",
           "links": [
-            43
+            54
           ]
         }
       ],
@@ -1402,8 +1405,8 @@
       "type": "PreviewImage",
       "title": "KONTROLLE · Objekt-Ausschnitte (Eingabe für TRELLIS.2)",
       "pos": [
-        4260.0,
-        80.0
+        3760.0,
+        1880.0
       ],
       "size": [
         420,
@@ -1507,14 +1510,14 @@
           "name": "model_3d",
           "type": "FILE_3D_GLB",
           "links": [
-            36
+            44
           ]
         },
         {
           "name": "report",
           "type": "STRING",
           "links": [
-            37
+            48
           ]
         }
       ],
@@ -1535,7 +1538,7 @@
       "title": "3 · SPEICHERN · Szene als GLB (Y oben, Boden bei 0, Fotokamera)",
       "pos": [
         4260.0,
-        980.0
+        1340.0
       ],
       "size": [
         720,
@@ -1548,7 +1551,7 @@
         {
           "name": "model_3d",
           "type": "FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D",
-          "link": 36
+          "link": 45
         },
         {
           "name": "filename_prefix",
@@ -1638,7 +1641,7 @@
       "title": "BERICHT · Größe, aufrecht, Auflage je Objekt (Meter)",
       "pos": [
         4260.0,
-        1780.0
+        2140.0
       ],
       "size": [
         420,
@@ -1651,7 +1654,7 @@
         {
           "name": "source",
           "type": "*",
-          "link": 37
+          "link": 49
         }
       ],
       "outputs": [
@@ -1669,7 +1672,7 @@
     {
       "id": 27,
       "type": "SaveGLB",
-      "title": "SPEICHERN · jedes Objekt einzeln als GLB (kanonisch, 1 Einheit Würfel)",
+      "title": "OPTIONAL · EINZELOBJEKTE ALS GLB SPEICHERN · AUS · Strg+M schaltet ein",
       "pos": [
         4260.0,
         680.0
@@ -1680,7 +1683,7 @@
       ],
       "flags": {},
       "order": 27,
-      "mode": 0,
+      "mode": 2,
       "inputs": [
         {
           "name": "mesh",
@@ -1706,15 +1709,261 @@
     },
     {
       "id": 28,
+      "type": "DaWMiraAssembleScene",
+      "title": "LAYOUT-PREVIEW · Schnelle 3D-Raumvorschau (ohne TRELLIS2)",
+      "pos": [
+        4260.0,
+        80.0
+      ],
+      "size": [
+        420,
+        260
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mira_ccm",
+          "type": "MIRA_CCM",
+          "link": 39
+        },
+        {
+          "name": "moge_geometry",
+          "type": "MOGE_GEOMETRY",
+          "link": 40
+        },
+        {
+          "name": "upright",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "upright"
+          }
+        },
+        {
+          "name": "snap_to_support",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "snap_to_support"
+          }
+        },
+        {
+          "name": "add_floor",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "add_floor"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "floor",
+          "type": "MASK",
+          "link": 41,
+          "shape": 7
+        },
+        {
+          "name": "meshes",
+          "type": "MESH",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D_GLB",
+          "links": [
+            43
+          ]
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [
+            47
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DaWMiraAssembleScene"
+      },
+      "widgets_values": [
+        "auto",
+        true,
+        true,
+        42,
+        "fixed"
+      ]
+    },
+    {
+      "id": 29,
+      "type": "PrimitiveBoolean",
+      "title": "SCHALTER · 3D-SZENE · True = Komplette TRELLIS2-Objekte | False = Nur schnelle Layout-Vorschau",
+      "pos": [
+        880.0,
+        1740.0
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            42,
+            46
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        true
+      ]
+    },
+    {
+      "id": 30,
+      "type": "ComfySwitchNode",
+      "title": "WEICHE · Layout-Preview / Volle TRELLIS2-Szene",
+      "pos": [
+        4260.0,
+        980.0
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "link": 42,
+          "widget": {
+            "name": "switch"
+          }
+        },
+        {
+          "name": "on_false",
+          "type": "FILE_3D_GLB",
+          "link": 43,
+          "shape": 7
+        },
+        {
+          "name": "on_true",
+          "type": "FILE_3D_GLB",
+          "link": 44,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "FILE_3D_GLB",
+          "links": [
+            45
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 31,
+      "type": "ComfySwitchNode",
+      "title": "WEICHE · Szenen-Report",
+      "pos": [
+        4260.0,
+        1160.0
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "link": 46,
+          "widget": {
+            "name": "switch"
+          }
+        },
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 47,
+          "shape": 7
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 48,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            49
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 32,
       "type": "MarkdownNote",
-      "title": "START HIER · Mira-Scene · Foto → 3D-Szene · v1.2.9",
+      "title": "START HIER · Mira Scene + TRELLIS 2 INT8 · 3D-Szene & Layout-Preview (Kombi)",
       "pos": [
         40.0,
         80.0
       ],
       "size": [
         680,
-        1216
+        320
       ],
       "flags": {},
       "order": 0,
@@ -1725,46 +1974,22 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "# Mira-Scene · aus einem Foto eine bearbeitbare 3D-Szene\n\nJedes erkannte Objekt wird ein eigenes, texturiertes 3D-Modell (TRELLIS.2) und an seiner Stelle im Raum platziert.\n\n1. **FOTO** (Knoten 1) wählen.\n2. **OBJEKTE** (Knoten 2): was rekonstruiert werden soll, z. B. `sofa, coffee table, lamp:2, potted plant:3`.\n3. **Queue**. Ergebnis: **output/Mira_Scene/scene_*.glb** (alle Objekte + Boden + Fotokamera, Y oben, Boden bei y = 0,\n   Meter) und **output/Mira_Scene/objects/object_*.glb** (jedes Objekt einzeln). BERICHT listet Größe und Auflage je Objekt.\n\nTipp: erst den Workflow **Mira_Scene-Image-to-3D-Layout-Preview** laufen lassen (ca. 1–2 min): Er zeigt, ob Objekte und Boden\nrichtig erkannt und platziert werden, bevor TRELLIS.2 minutenlang rechnet.\n\n**So arbeitet der Graph (wie Mira-Scene, auf ComfyUIs eigenen Modellen):** SAM 3.1 findet die Objekte aus der\nListe und den Boden, der Masken-Knoten macht daraus überlappungsfreie Instanzen. MoGe-2 schätzt für jeden Pixel einen\nPunkt im Raum (metrisch). Miras CCM-Modell sagt für jedes Objekt voraus, **welcher Punkt des Objekts** in jedem Pixel zu\nsehen ist (kanonische Koordinaten) und wie das ganze Objekt als 64³-Voxel aussieht, auch verdeckte Teile. Aus Koordinaten\nund Tiefe folgt je Objekt Größe, Drehung und Position (RANSAC); die Bodenebene gibt die Schwerkraft vor, aufrechte Objekte\nwerden senkrecht gestellt und auf Boden oder Unterlage gesetzt.\n\n**Objektliste:** englische Begriffe, kommagetrennt; `plant:3` erlaubt bis zu 3 Pflanzen (ohne Zahl: die sicherste eine).\nNur was in der Liste steht, wird rekonstruiert. KONTROLLE zeigt die gefundenen Objekte farbig: fehlt etwas, Begriff\nändern (z. B. `couch` statt `sofa`) oder am Objekt-Knoten `threshold` senken. Höchstens 12 Objekte (`max_objects`).\n**Bild:** Innenräume und Außenszenen mit sichtbarem Boden; Mira nutzt das **mittige Quadrat** des Fotos.\nOhne Boden (`floor` nicht gefunden) gilt die Kamera-Hochachse, Objekte stehen dann auf dem tiefsten Punkt.\n\n**TRELLIS.2** erzeugt jedes Objekt auf Miras Voxelform (statt TRELLIS' eigener erster Stufe), nacheinander statt im\nBatch: Ein Batch polstert alle Objekte auf das größte auf (Wohnzimmer mit Sofa: 92 s statt 16 s pro Schritt).\n`detail` 1024 = Miras Kaskade, 512 = schneller und gröber. Verdeckte Teile ergänzt TRELLIS nach Bild und Voxelform;\nMiras eigene Gemini-Nachzeichnung der Objekte (Cloud) ist nicht enthalten.\nBedienung und Messwerte: `docs/MIRA_SCENE_V129.md`.\n"
+        "### Kombiworkflow: Schnelle 3D-Layout-Vorschau & volle TRELLIS 2 3D-Szene\n- **SCHALTER (`False`)**: Erzeugt blitzschnell die 3D-Raum-Layout-Vorschau (TRELLIS 2 wird gar nicht geladen).\n- **SCHALTER (`True`)**: Generiert alle segmentierten Objekte voll in 3D via **TRELLIS 2 INT8**.\n- **Einzelobjekt-Export (`SaveGLB`)**: Optional per `Strg+M` aktivierbar."
       ]
     },
     {
-      "id": 29,
-      "type": "MarkdownNote",
-      "title": "DOWNLOADS · Modelle / Code / Zielordner",
-      "pos": [
-        40.0,
-        1340.0
-      ],
-      "size": [
-        680,
-        1172
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "properties": {
-        "Node name for S&R": "MarkdownNote"
-      },
-      "widgets_values": [
-        "# Benötigte Dateien\n\n- Mira-Scene CCM-Pipeline ([Yang-Tian/Mira-Scene](https://huggingface.co/Yang-Tian/Mira-Scene/tree/9dd7ecdc5dcc793f00bf33a90be96a753213fe64/pipeline), Ordner `pipeline/`, 9 Dateien, 5.97 GiB) → `ComfyUI/models/diffusers/Mira-Scene/pipeline/` (mit `model_index.json`, `transformer/`, `vae/`, `image_encoder/`, `scheduler/`, `feature_extractor/`)\n\n- [sam3.1_multiplex_fp16.safetensors](https://huggingface.co/Comfy-Org/sam3.1/resolve/7bb8374780a725b4353ed31f3a9395c9742b5621/checkpoints/sam3.1_multiplex_fp16.safetensors) → `ComfyUI/models/checkpoints/SAM3/sam3.1_multiplex_fp16.safetensors` (1.63 GiB)\n\n- [moge_2_vitl_normal_fp16.safetensors](https://huggingface.co/Comfy-Org/MoGe/resolve/14cbe5bcaaab2fcabaccac085b24a82af2669b14/geometry_estimation/moge_2_vitl_normal_fp16.safetensors) → `ComfyUI/models/geometry_estimation/moge_2_vitl_normal_fp16.safetensors` (0.62 GiB)\n\n- [trellis_2_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/463441b1c32829ee876e4f297dcfff533cb357a7/diffusion_models/trellis_2_int8_convrot.safetensors) → `ComfyUI/models/diffusion_models/trellis_2_int8_convrot.safetensors` (4.89 GiB)\n\n- [dino_v3_vit_l.safetensors](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/463441b1c32829ee876e4f297dcfff533cb357a7/clip_vision/dino_v3_vit_l.safetensors) → `ComfyUI/models/clip_vision/dino_v3_vit_l.safetensors` (1.13 GiB)\n\n- [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/b35ffffa61fa02a86c377d94b755d9fe65d185d9/vae/trellis_2_shape_vae_bf16.safetensors) → `ComfyUI/models/vae/trellis_2_shape_vae_bf16.safetensors` (1.02 GiB)\n\n- [trellis_2_texture_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/b35ffffa61fa02a86c377d94b755d9fe65d185d9/vae/trellis_2_texture_vae_bf16.safetensors) → `ComfyUI/models/vae/trellis_2_texture_vae_bf16.safetensors` (0.88 GiB)\n\n- [modern_living_room.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/aeaa7691578f5e0e0a37f149eab79ba5f87d8fb0/input/modern_living_room.png) → `ComfyUI/input/modern_living_room.png` (Beispiel)\n\n**Mira-Scene-Code:** der Bundle-Updater legt `https://github.com/VAST-AI-Research/Mira-Scene` auf Commit `18f42656f3b6` unter `L:\\ComfyUI\\third_party\\Mira-Scene` ab (git). Das Repository hat noch **keine Lizenzdatei** (Issue #4): nur privat nutzen; im Bundle ist davon nichts kopiert. Knoten: ComfyUI-DaWasteh-MiraScene (Bundle-Updater).\n"
-      ]
-    },
-    {
-      "id": 30,
+      "id": 33,
       "type": "PixaromaRunTimer",
       "pos": [
         40.0,
-        2560.0
+        440.0
       ],
       "size": [
         226,
         136
       ],
       "flags": {},
-      "order": 28,
+      "order": 32,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -1786,18 +2011,18 @@
       "bgcolor": "#2a2a2a"
     },
     {
-      "id": 31,
+      "id": 68,
       "type": "MarkdownNote",
       "pos": [
         5140.0,
         80.0
       ],
       "size": [
-        680,
-        620
+        390,
+        328
       ],
       "flags": {},
-      "order": 29,
+      "order": 33,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -1815,18 +2040,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 32,
+      "id": 69,
       "type": "MarkdownNote",
       "pos": [
         5140.0,
-        740.0
+        440.0
       ],
       "size": [
-        680,
-        620
+        390,
+        328
       ],
       "flags": {},
-      "order": 30,
+      "order": 34,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -1838,24 +2063,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SAM 3.1 · Objekte per Text finden · Node 3\n\n**Zweck:** Loads a diffusion model checkpoint, diffusion models are used to denoise latents.\n\n**Einstellbare Werte**\n- `ckpt_name` = `SAM3\\sam3.1_multiplex_fp16.safetensors` — The name of the checkpoint (model) to load. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- `ckpt_name` (COMBO, nicht verbunden): The name of the checkpoint (model) to load.\n\n**Ausgänge**\n- `MODEL` (MODEL, 2 Verbindung(en)): The model used for denoising latents.\n- `CLIP` (CLIP, 2 Verbindung(en)): The CLIP model used for encoding text prompts.\n- `VAE` (VAE, nicht verbunden): The VAE model used for encoding and decoding images to and from latent space."
+        "# Erklärung · SAM 3.1 · Objekte per Text finden · Node 3\n\n**Zweck:** Loads a diffusion model checkpoint, diffusion models are used to denoise latents.\n\n**Einstellbare Werte**\n- `ckpt_name` = `SAM3\\sam3.1_multiplex_fp16.safetensors` — The name of the checkpoint (model) to load. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- `ckpt_name` (COMBO, nicht verbunden): The name of the checkpoint (model) to load.\n\n**Ausgänge**\n- `MODEL` (MODEL, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `CLIP` (CLIP, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `VAE` (VAE, nicht verbunden): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 33,
+      "id": 70,
       "type": "MarkdownNote",
       "pos": [
         5140.0,
-        1400.0
+        800.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 31,
+      "order": 35,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -1867,24 +2092,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SAM3 · Objektliste · Node 5\n\n**Zweck:** Encodes a text prompt using a CLIP model into an embedding that can be used to guide the diffusion model towards generating specific images.\n\n**Einstellbare Werte**\n- `text` = `` — The text to be encoded. Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n\n**Eingänge**\n- `text` (STRING, Link 3): The text to be encoded.\n- `clip` (CLIP, Link 2): The CLIP model used for encoding the text.\n\n**Ausgänge**\n- `CONDITIONING` (CONDITIONING, 1 Verbindung(en)): A conditioning containing the embedded text used to guide the diffusion model."
+        "# Erklärung · SAM3 · Objektliste · Node 5\n\n**Zweck:** Encodes a text prompt using a CLIP model into an embedding that can be used to guide the diffusion model towards generating specific images.\n\n**Einstellbare Werte**\n- `text` = `` — The text to be encoded. Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n\n**Eingänge**\n- `text` (STRING, Link 3): The text to be encoded.\n- `clip` (CLIP, Link 2): The CLIP model used for encoding the text.\n\n**Ausgänge**\n- `CONDITIONING` (CONDITIONING, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 34,
+      "id": 71,
       "type": "MarkdownNote",
       "pos": [
         5140.0,
-        2060.0
+        1160.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 32,
+      "order": 36,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -1896,24 +2121,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SAM3 · Boden · Node 6\n\n**Zweck:** Encodes a text prompt using a CLIP model into an embedding that can be used to guide the diffusion model towards generating specific images.\n\n**Einstellbare Werte**\n- `text` = `floor` — The text to be encoded. Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n\n**Eingänge**\n- `text` (STRING, nicht verbunden): The text to be encoded.\n- `clip` (CLIP, Link 4): The CLIP model used for encoding the text.\n\n**Ausgänge**\n- `CONDITIONING` (CONDITIONING, 1 Verbindung(en)): A conditioning containing the embedded text used to guide the diffusion model."
+        "# Erklärung · SAM3 · Boden · Node 6\n\n**Zweck:** Encodes a text prompt using a CLIP model into an embedding that can be used to guide the diffusion model towards generating specific images.\n\n**Einstellbare Werte**\n- `text` = `floor` — The text to be encoded. Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n\n**Eingänge**\n- `text` (STRING, nicht verbunden): The text to be encoded.\n- `clip` (CLIP, Link 4): The CLIP model used for encoding the text.\n\n**Ausgänge**\n- `CONDITIONING` (CONDITIONING, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 35,
+      "id": 72,
       "type": "MarkdownNote",
       "pos": [
         5140.0,
-        2720.0
+        1520.0
       ],
       "size": [
-        680,
-        908
+        390,
+        481
       ],
       "flags": {},
-      "order": 33,
+      "order": 37,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -1931,18 +2156,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 36,
+      "id": 73,
       "type": "MarkdownNote",
       "pos": [
         5140.0,
-        3660.0
+        2040.0
       ],
       "size": [
-        680,
-        908
+        390,
+        481
       ],
       "flags": {},
-      "order": 34,
+      "order": 38,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -1960,18 +2185,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 37,
+      "id": 74,
       "type": "MarkdownNote",
       "pos": [
         5140.0,
-        4600.0
+        2560.0
       ],
       "size": [
-        680,
-        820
+        390,
+        430
       ],
       "flags": {},
-      "order": 35,
+      "order": 39,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -1983,24 +2208,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · MASKEN · Dubletten, Überlappungen, Mini-Masken bereinigen · Node 9\n\n**Zweck:** Turns SAM3 detections into Mira's disjoint instance masks: duplicates (IoU > 0.7) removed, overlaps given to the smaller object, tiny masks dropped, at most max_objects. The floor keeps only pixels no object claims. Stops with a clear message when no object is left.\n\n**Einstellbare Werte**\n- `min_area` = `0.002` — Smallest object as share of the image (0.002 = 0.2 %). Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `max_objects` = `12` — Steuert diesen Parameter. Höher erlaubt mehr Objekte/Bilder und erhöht Rechenaufwand; niedriger begrenzt die Verarbeitung.\n\n**Eingänge**\n- `scene` (IMAGE, Link 11): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `masks` (MASK, Link 12): SAM3 Detect with individual_masks on (one mask per object).\n- `min_area` (FLOAT, nicht verbunden): Smallest object as share of the image (0.002 = 0.2 %).\n- `max_objects` (INT, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `floor` (MASK, Link 13): SAM3 'floor' mask; used for gravity and the floor plane.\n\n**Ausgänge**\n- `masks` (MASK, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `floor` (MASK, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `count` (INT, nicht verbunden): Ergebnis dieses Nodes\n- `preview` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · MASKEN · Dubletten, Überlappungen, Mini-Masken bereinigen · Node 9\n\n**Zweck:** Turns SAM3 detections into Mira's disjoint instance masks: duplicates (IoU > 0.7) removed, overlaps given to the smaller object, tiny masks dropped, at most max_objects. The floor keeps only pixels no object claims. Stops with a clear message when no object is left.\n\n**Einstellbare Werte**\n- `min_area` = `0.002` — Smallest object as share of the image (0.002 = 0.2 %). Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `max_objects` = `12` — Steuert diesen Parameter. Höher erlaubt mehr Objekte/Bilder und erhöht Rechenaufwand; niedriger begrenzt die Verarbeitung.\n\n**Eingänge**\n- `scene` (IMAGE, Link 11): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `masks` (MASK, Link 12): SAM3 Detect with individual_masks on (one mask per object).\n- `min_area` (FLOAT, nicht verbunden): Smallest object as share of the image (0.002 = 0.2 %).\n- `max_objects` (INT, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `floor` (MASK, Link 13): SAM3 'floor' mask; used for gravity and the floor plane.\n\n**Ausgänge**\n- `masks` (MASK, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `floor` (MASK, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `count` (INT, nicht verbunden): Ergebnis dieses Nodes\n- `preview` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 38,
+      "id": 75,
       "type": "MarkdownNote",
       "pos": [
         5140.0,
-        5460.0
+        3040.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 36,
+      "order": 40,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2018,18 +2243,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 39,
+      "id": 76,
       "type": "MarkdownNote",
       "pos": [
-        5900.0,
-        80.0
+        5140.0,
+        3380.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 37,
+      "order": 41,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2047,18 +2272,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 40,
+      "id": 77,
       "type": "MarkdownNote",
       "pos": [
-        5900.0,
-        740.0
+        5600.0,
+        80.0
       ],
       "size": [
-        680,
-        1216
+        390,
+        498
       ],
       "flags": {},
-      "order": 38,
+      "order": 42,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2070,24 +2295,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · TIEFE · Kamerapunkte der 518-px-Szene · Node 12\n\n**Zweck:** Run MoGe on a single image to estimate depth and geometry.\n\n**Einstellbare Werte**\n- `resolution_level` = `9` — 0 = fastest, 9 = most detail. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `fov_x_degrees` = `0.0` — Horizontal field of view of the source camera. Sets the focal length used to unproject the depth map into 3D. 0 = auto-recover from the predicted points. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `batch_size` = `4` — Images per inference call. Lower if you OOM on a long video / image set. Höher verarbeitet mehr Beispiele parallel und braucht mehr VRAM; niedriger spart Speicher.\n- `force_projection` = `True` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `apply_mask` = `True` — Set masked-out (sky / invalid) pixels to inf in points and depth so meshing culls them. Disable to keep the raw predicted geometry everywhere; the mask is still returned separatel… AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `refine_steps` = `3` — MoGe-3 only: sparse volumetric refinement passes over the predicted depth. More passes sharpen fine detail and edges at a roughly linear cost. 0 disables refinement. Ignored by Mo… Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n\n**Eingänge**\n- `moge_model` (MOGE_MODEL, Link 15): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `image` (IMAGE, Link 16): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `resolution_level` (INT, nicht verbunden): 0 = fastest, 9 = most detail.\n- `fov_x_degrees` (FLOAT, nicht verbunden): Horizontal field of view of the source camera. Sets the focal length used to unproject the depth map into 3D. 0 = auto-recover from the predicted poi…\n- `batch_size` (INT, nicht verbunden): Images per inference call. Lower if you OOM on a long video / image set.\n- `force_projection` (BOOLEAN, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `apply_mask` (BOOLEAN, nicht verbunden): Set masked-out (sky / invalid) pixels to inf in points and depth so meshing culls them. Disable to keep the raw predicted geometry everywhere; the ma…\n- `refine_steps` (INT, nicht verbunden): MoGe-3 only: sparse volumetric refinement passes over the predicted depth. More passes sharpen fine detail and edges at a roughly linear cost. 0 disa…\n\n**Ausgänge**\n- `moge_geometry` (MOGE_GEOMETRY, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · TIEFE · Kamerapunkte der 518-px-Szene · Node 12\n\n**Zweck:** Run MoGe on a single image to estimate depth and geometry.\n\n**Einstellbare Werte**\n- `resolution_level` = `9` — 0 = fastest, 9 = most detail. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `fov_x_degrees` = `0.0` — Horizontal field of view of the source camera. Sets the focal length used to unproject the depth map into 3D. 0 = auto-recover from the predicted points. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `batch_size` = `4` — Images per inference call. Lower if you OOM on a long video / image set. Höher verarbeitet mehr Beispiele parallel und braucht mehr VRAM; niedriger spart Speicher.\n- `force_projection` = `True` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `apply_mask` = `True` — Set masked-out (sky / invalid) pixels to inf in points and depth so meshing culls them. Disable to keep the raw predicted geometry everywhere; the mask is still returned separatel… AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `refine_steps` = `3` — MoGe-3 only: sparse volumetric refinement passes over the predicted depth. More passes sharpen fine detail and edges at a roughly linear cost. 0 disables refinement. Ignored by Mo… Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n\n**Eingänge**\n- `moge_model` (MOGE_MODEL, Link 15): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `image` (IMAGE, Link 16): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `resolution_level` (INT, nicht verbunden): 0 = fastest, 9 = most detail.\n- `fov_x_degrees` (FLOAT, nicht verbunden): Horizontal field of view of the source camera. Sets the focal length used to unproject the depth map into 3D. 0 = auto-recover from the predicted poi…\n- `batch_size` (INT, nicht verbunden): Images per inference call. Lower if you OOM on a long video / image set.\n- `force_projection` (BOOLEAN, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `apply_mask` (BOOLEAN, nicht verbunden): Set masked-out (sky / invalid) pixels to inf in points and depth so meshing culls them. Disable to keep the raw predicted geometry everywhere; the ma…\n- `refine_steps` (INT, nicht verbunden): MoGe-3 only: sparse volumetric refinement passes over the predicted depth. More passes sharpen fine detail and edges at a roughly linear cost. 0 disa…\n\n**Ausgänge**\n- `moge_geometry` (MOGE_GEOMETRY, 2 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 41,
+      "id": 78,
       "type": "MarkdownNote",
       "pos": [
-        5900.0,
-        2000.0
+        5600.0,
+        620.0
       ],
       "size": [
-        680,
-        620
+        390,
+        328
       ],
       "flags": {},
-      "order": 39,
+      "order": 43,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2105,18 +2330,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 42,
+      "id": 79,
       "type": "MarkdownNote",
       "pos": [
-        5900.0,
-        2660.0
+        5600.0,
+        980.0
       ],
       "size": [
-        680,
-        1040
+        390,
+        515
       ],
       "flags": {},
-      "order": 40,
+      "order": 44,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2128,24 +2353,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · MIRA · Koordinaten + Voxel je Objekt (30 Schritte, Guidance 3) · Node 14\n\n**Zweck:** Mira-Scene's CCM stage for every object at once: pixel-aligned canonical coordinate maps (where each pixel sits on its object) and the object's 64^3 occupancy. Outputs the voxel structure for TRELLIS.2 (32^3, like Mira's trellis2 backend), 1024 px object crops for the TRELLIS.2 conditioning and a preview (canonical x/…\n\n**Einstellbare Werte**\n- `seed` = `42` — Steuert diesen Parameter. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `seed_control_after_generate` = `fixed` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n- `steps` = `30` — Steuert diesen Parameter. Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n- `guidance` = `3.0` — Steuert diesen Parameter. Höher folgt der Vorgabe stärker, kann unnatürlich/übersättigt wirken; niedriger lässt mehr Freiheit.\n\n**Eingänge**\n- `mira_model` (MIRA_CCM_MODEL, Link 17): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `scene` (IMAGE, Link 18): 518x518 scene from DaW Mira Prepare Image.\n- `masks` (MASK, Link 19): Clean instance masks from DaW Mira Clean Masks.\n- `hires` (IMAGE, Link 20): High-resolution square from DaW Mira Prepare Image (object crops).\n- `seed` (INT, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `steps` (INT, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `guidance` (FLOAT, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `mira_ccm` (MIRA_CCM, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `voxel` (VOXEL, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `objects` (IMAGE, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `preview` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `count` (INT, nicht verbunden): Ergebnis dieses Nodes"
+        "# Erklärung · MIRA · Koordinaten + Voxel je Objekt (30 Schritte, Guidance 3) · Node 14\n\n**Zweck:** Mira-Scene's CCM stage for every object at once: pixel-aligned canonical coordinate maps (where each pixel sits on its object) and the object's 64^3 occupancy. Outputs the voxel structure for TRELLIS.2 (32^3, like Mira's trellis2 backend), 1024 px object crops for the TRELLIS.2 conditioning and a preview (canonical x/…\n\n**Einstellbare Werte**\n- `seed` = `42` — Steuert diesen Parameter. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `seed_control_after_generate` = `fixed` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n- `steps` = `30` — Steuert diesen Parameter. Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n- `guidance` = `3.0` — Steuert diesen Parameter. Höher folgt der Vorgabe stärker, kann unnatürlich/übersättigt wirken; niedriger lässt mehr Freiheit.\n\n**Eingänge**\n- `mira_model` (MIRA_CCM_MODEL, Link 17): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `scene` (IMAGE, Link 18): 518x518 scene from DaW Mira Prepare Image.\n- `masks` (MASK, Link 19): Clean instance masks from DaW Mira Clean Masks.\n- `hires` (IMAGE, Link 20): High-resolution square from DaW Mira Prepare Image (object crops).\n- `seed` (INT, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `steps` (INT, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `guidance` (FLOAT, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `mira_ccm` (MIRA_CCM, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `voxel` (VOXEL, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `objects` (IMAGE, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `preview` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `count` (INT, nicht verbunden): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 43,
+      "id": 80,
       "type": "MarkdownNote",
       "pos": [
-        5900.0,
-        3740.0
+        5600.0,
+        1540.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 41,
+      "order": 45,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2163,18 +2388,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 44,
+      "id": 81,
       "type": "MarkdownNote",
       "pos": [
-        5900.0,
-        4400.0
+        5600.0,
+        1880.0
       ],
       "size": [
-        680,
-        620
+        390,
+        328
       ],
       "flags": {},
-      "order": 42,
+      "order": 46,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2192,18 +2417,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 45,
+      "id": 82,
       "type": "MarkdownNote",
       "pos": [
-        5900.0,
-        5060.0
+        5600.0,
+        2240.0
       ],
       "size": [
-        680,
-        732
+        390,
+        379
       ],
       "flags": {},
-      "order": 43,
+      "order": 47,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2221,18 +2446,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 46,
+      "id": 83,
       "type": "MarkdownNote",
       "pos": [
-        5900.0,
-        5840.0
+        5600.0,
+        2660.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 44,
+      "order": 48,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2250,18 +2475,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 47,
+      "id": 84,
       "type": "MarkdownNote",
       "pos": [
-        6660.0,
-        80.0
+        5600.0,
+        3020.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 45,
+      "order": 49,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2279,18 +2504,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 48,
+      "id": 85,
       "type": "MarkdownNote",
       "pos": [
-        6660.0,
-        740.0
+        5600.0,
+        3360.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 46,
+      "order": 50,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2308,18 +2533,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 49,
+      "id": 86,
       "type": "MarkdownNote",
       "pos": [
-        6660.0,
-        1400.0
+        6080.0,
+        80.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 47,
+      "order": 51,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2337,18 +2562,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 50,
+      "id": 87,
       "type": "MarkdownNote",
       "pos": [
-        6660.0,
-        2060.0
+        6080.0,
+        420.0
       ],
       "size": [
-        680,
-        1656
+        390,
+        540
       ],
       "flags": {},
-      "order": 48,
+      "order": 52,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2366,18 +2591,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 51,
+      "id": 88,
       "type": "MarkdownNote",
       "pos": [
-        6660.0,
-        3760.0
+        6080.0,
+        1000.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 49,
+      "order": 53,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2395,18 +2620,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 52,
+      "id": 89,
       "type": "MarkdownNote",
       "pos": [
-        6660.0,
-        4420.0
+        6080.0,
+        1340.0
       ],
       "size": [
-        680,
-        1062
+        390,
+        498
       ],
       "flags": {},
-      "order": 50,
+      "order": 54,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2424,18 +2649,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 53,
+      "id": 90,
       "type": "MarkdownNote",
       "pos": [
-        6660.0,
-        5520.0
+        6080.0,
+        1880.0
       ],
       "size": [
-        680,
-        1018
+        390,
+        498
       ],
       "flags": {},
-      "order": 51,
+      "order": 55,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2447,24 +2672,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · 3 · SPEICHERN · Szene als GLB (Y oben, Boden bei 0, Fotokamera) · Node 25\n\n**Zweck:** Speichert das erzeugte Ergebnis mit den gewählten Ausgabeparametern.\n\n**Einstellbare Werte**\n- `filename_prefix` = `Mira_Scene/scene` — Steuert diesen Parameter. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n- `width` = `` — Render width of the viewport in pixels. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `height` = `1024` — Render height of the viewport in pixels. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n\n**Eingänge**\n- `model_3d` (FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D, Link 36): 3D model file from an upstream 3D node.\n- `filename_prefix` (STRING, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `viewport_state` (LOAD_3D, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `width` (INT, nicht verbunden): Render width of the viewport in pixels.\n- `height` (INT, nicht verbunden): Render height of the viewport in pixels.\n- `model_3d_info` (LOAD3D_MODEL_INFO, nicht verbunden): Placement of each model in the scene: position, rotation, and scale (Y-up world space).\n- `camera_info` (LOAD3D_CAMERA, nicht verbunden): Viewport camera information: position, look-at target, zoom, and type.\n\n**Ausgänge**\n- `model_3d` (FILE_3D, nicht verbunden): 3D model file (glb/obj/stl/etc.) from an upstream 3D node.\n- `model_3d_info` (LOAD3D_MODEL_INFO, nicht verbunden): Placement of each model in the scene: position, rotation, and scale (Y-up world space).\n- `camera_info` (LOAD3D_CAMERA, nicht verbunden): Viewport camera information: position, look-at target, zoom, and type.\n- `width` (INT, nicht verbunden): Render width of the viewport in pixels.\n- `height` (INT, nicht verbunden): Render height of the viewport in pixels."
+        "# Erklärung · 3 · SPEICHERN · Szene als GLB (Y oben, Boden bei 0, Fotokamera) · Node 25\n\n**Zweck:** Speichert das erzeugte Ergebnis mit den gewählten Ausgabeparametern.\n\n**Einstellbare Werte**\n- `filename_prefix` = `Mira_Scene/scene` — Steuert diesen Parameter. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n- `width` = `` — Render width of the viewport in pixels. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `height` = `1024` — Render height of the viewport in pixels. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n\n**Eingänge**\n- `model_3d` (FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D, Link 45): 3D model file from an upstream 3D node.\n- `filename_prefix` (STRING, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `viewport_state` (LOAD_3D, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `width` (INT, nicht verbunden): Render width of the viewport in pixels.\n- `height` (INT, nicht verbunden): Render height of the viewport in pixels.\n- `model_3d_info` (LOAD3D_MODEL_INFO, nicht verbunden): Placement of each model in the scene: position, rotation, and scale (Y-up world space).\n- `camera_info` (LOAD3D_CAMERA, nicht verbunden): Viewport camera information: position, look-at target, zoom, and type.\n\n**Ausgänge**\n- `model_3d` (FILE_3D, nicht verbunden): 3D model file (glb/obj/stl/etc.) from an upstream 3D node.\n- `model_3d_info` (LOAD3D_MODEL_INFO, nicht verbunden): Placement of each model in the scene: position, rotation, and scale (Y-up world space).\n- `camera_info` (LOAD3D_CAMERA, nicht verbunden): Viewport camera information: position, look-at target, zoom, and type.\n- `width` (INT, nicht verbunden): Render width of the viewport in pixels.\n- `height` (INT, nicht verbunden): Render height of the viewport in pixels."
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 54,
+      "id": 91,
       "type": "MarkdownNote",
       "pos": [
-        6660.0,
-        6580.0
+        6080.0,
+        2420.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 52,
+      "order": 56,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2476,28 +2701,28 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · BERICHT · Größe, aufrecht, Auflage je Objekt (Meter) · Node 26\n\n**Zweck:** Preview any input value as text.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `source` (*, Link 37): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `STRING` (STRING, nicht verbunden): Ergebnis dieses Nodes"
+        "# Erklärung · BERICHT · Größe, aufrecht, Auflage je Objekt (Meter) · Node 26\n\n**Zweck:** Preview any input value as text.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `source` (*, Link 49): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `STRING` (STRING, nicht verbunden): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 55,
+      "id": 92,
       "type": "MarkdownNote",
       "pos": [
-        7420.0,
-        80.0
+        6080.0,
+        2760.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 53,
+      "order": 57,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · SPEICHERN · jedes Objekt einzeln als GLB (kanonisch, 1 Einheit Würfel) · Node 27",
+      "title": "Erklärung · OPTIONAL · EINZELOBJEKTE ALS GLB SPEICHERN · AUS · Strg+M schaltet ein · Node 27",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
@@ -2505,13 +2730,129 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SPEICHERN · jedes Objekt einzeln als GLB (kanonisch, 1 Einheit Würfel) · Node 27\n\n**Zweck:** Speichert das erzeugte Ergebnis mit den gewählten Ausgabeparametern.\n\n**Einstellbare Werte**\n- `filename_prefix` = `Mira_Scene/objects/object` — Steuert diesen Parameter. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n\n**Eingänge**\n- `mesh` (MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D_STL,FILE_3D_USDZ,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT,FILE_3D_SPLAT_ANY,FILE_3D_POINT_CLOUD_ANY,FILE_3D, Link 38): Mesh or 3D file to save\n- `filename_prefix` (STRING, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- Keine Ausgänge."
+        "# Erklärung · OPTIONAL · EINZELOBJEKTE ALS GLB SPEICHERN · AUS · Strg+M schaltet ein · Node 27\n\n**Zweck:** Speichert das erzeugte Ergebnis mit den gewählten Ausgabeparametern.\n\n**Einstellbare Werte**\n- `filename_prefix` = `Mira_Scene/objects/object` — Steuert diesen Parameter. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n\n**Eingänge**\n- `mesh` (MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D_STL,FILE_3D_USDZ,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT,FILE_3D_SPLAT_ANY,FILE_3D_POINT_CLOUD_ANY,FILE_3D, Link 38): Mesh or 3D file to save\n- `filename_prefix` (STRING, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- Keine Ausgänge."
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 56,
+      "id": 93,
+      "type": "MarkdownNote",
+      "pos": [
+        6080.0,
+        3120.0
+      ],
+      "size": [
+        390,
+        498
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · LAYOUT-PREVIEW · Schnelle 3D-Raumvorschau (ohne TRELLIS2) · Node 28",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 28,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · LAYOUT-PREVIEW · Schnelle 3D-Raumvorschau (ohne TRELLIS2) · Node 28\n\n**Zweck:** Places every object in 3D like Mira's construct_scene: similarity transform from the object's canonical coordinates to the MoGe camera points (RANSAC), the floor plane from the floor mask sets gravity, upright objects get the hard gravity constraint, objects are set onto the floor or onto the object below them. Withou…\n\n**Einstellbare Werte**\n- `upright` = `auto` — auto: objects standing within 30 degrees of vertical are snapped upright. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `snap_to_support` = `True` — Set objects onto the floor / the object below. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `add_floor` = `True` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `seed` = `42` — Steuert diesen Parameter. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `seed_control_after_generate` = `fixed` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n\n**Eingänge**\n- `mira_ccm` (MIRA_CCM, Link 39): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `moge_geometry` (MOGE_GEOMETRY, Link 40): MoGe Inference on the 518 px scene.\n- `upright` (COMBO, nicht verbunden): auto: objects standing within 30 degrees of vertical are snapped upright.\n- `snap_to_support` (BOOLEAN, nicht verbunden): Set objects onto the floor / the object below.\n- `add_floor` (BOOLEAN, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `seed` (INT, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `floor` (MASK, Link 41): Floor mask from DaW Mira Clean Masks.\n- `meshes` (MESH, nicht verbunden): TRELLIS.2 meshes, one per object in mask order.\n\n**Ausgänge**\n- `model_3d` (FILE_3D_GLB, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `report` (STRING, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 94,
+      "type": "MarkdownNote",
+      "pos": [
+        6080.0,
+        3660.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SCHALTER · 3D-SZENE · True = Komplette TRELLIS2-Objekte | False = Nur schnelle Layout-Vorschau · Node 29",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 29,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SCHALTER · 3D-SZENE · True = Komplette TRELLIS2-Objekte | False = Nur schnelle Layout-Vorschau · Node 29\n\n**Zweck:** Stellt einen direkt einstellbaren Wert für verbundene Nodes bereit.\n\n**Einstellbare Werte**\n- `value` = `True` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `value` (BOOLEAN, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `BOOLEAN` (BOOLEAN, 2 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 95,
+      "type": "MarkdownNote",
+      "pos": [
+        6560.0,
+        80.0
+      ],
+      "size": [
+        390,
+        328
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · WEICHE · Layout-Preview / Volle TRELLIS2-Szene · Node 30",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 30,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · WEICHE · Layout-Preview / Volle TRELLIS2-Szene · Node 30\n\n**Zweck:** Wählt abhängig von der Einstellung einen von mehreren Daten- oder Verarbeitungspfaden aus.\n\n**Einstellbare Werte**\n- `switch` = `False` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `switch` (BOOLEAN, Link 42): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `on_false` (FILE_3D_GLB, Link 43): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `on_true` (FILE_3D_GLB, Link 44): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `output` (FILE_3D_GLB, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 96,
+      "type": "MarkdownNote",
+      "pos": [
+        6560.0,
+        440.0
+      ],
+      "size": [
+        390,
+        328
+      ],
+      "flags": {},
+      "order": 61,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · WEICHE · Szenen-Report · Node 31",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 31,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · WEICHE · Szenen-Report · Node 31\n\n**Zweck:** Wählt abhängig von der Einstellung einen von mehreren Daten- oder Verarbeitungspfaden aus.\n\n**Einstellbare Werte**\n- `switch` = `False` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `switch` (BOOLEAN, Link 46): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `on_false` (STRING, Link 47): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `on_true` (STRING, Link 48): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `output` (STRING, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 97,
       "type": "SelectModelDevice",
       "pos": [
         1520.0,
@@ -2522,14 +2863,14 @@
         82
       ],
       "flags": {},
-      "order": 54,
+      "order": 62,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 39
+          "link": 50
         },
         {
           "localized_name": "device",
@@ -2538,7 +2879,7 @@
           "widget": {
             "name": "device"
           },
-          "link": 44
+          "link": 55
         }
       ],
       "outputs": [
@@ -2565,7 +2906,7 @@
       "bgcolor": "#1d4968"
     },
     {
-      "id": 57,
+      "id": 98,
       "type": "SelectCLIPDevice",
       "pos": [
         2020.0,
@@ -2576,14 +2917,14 @@
         82
       ],
       "flags": {},
-      "order": 55,
+      "order": 63,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
-          "link": 40
+          "link": 51
         },
         {
           "localized_name": "device",
@@ -2592,7 +2933,7 @@
           "widget": {
             "name": "device"
           },
-          "link": 45
+          "link": 56
         }
       ],
       "outputs": [
@@ -2619,7 +2960,7 @@
       "bgcolor": "#5a4322"
     },
     {
-      "id": 58,
+      "id": 99,
       "type": "SelectModelDevice",
       "pos": [
         2020.0,
@@ -2630,14 +2971,14 @@
         82
       ],
       "flags": {},
-      "order": 56,
+      "order": 64,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 41
+          "link": 52
         },
         {
           "localized_name": "device",
@@ -2646,7 +2987,7 @@
           "widget": {
             "name": "device"
           },
-          "link": 46
+          "link": 57
         }
       ],
       "outputs": [
@@ -2673,7 +3014,7 @@
       "bgcolor": "#1d4968"
     },
     {
-      "id": 59,
+      "id": 100,
       "type": "SelectVAEDevice",
       "pos": [
         2020.0,
@@ -2684,14 +3025,14 @@
         82
       ],
       "flags": {},
-      "order": 57,
+      "order": 65,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
-          "link": 42
+          "link": 53
         },
         {
           "localized_name": "device",
@@ -2700,7 +3041,7 @@
           "widget": {
             "name": "device"
           },
-          "link": 47
+          "link": 58
         }
       ],
       "outputs": [
@@ -2726,7 +3067,7 @@
       "bgcolor": "#5a4322"
     },
     {
-      "id": 60,
+      "id": 101,
       "type": "SelectVAEDevice",
       "pos": [
         2020.0,
@@ -2737,14 +3078,14 @@
         82
       ],
       "flags": {},
-      "order": 58,
+      "order": 66,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
-          "link": 43
+          "link": 54
         },
         {
           "localized_name": "device",
@@ -2753,7 +3094,7 @@
           "widget": {
             "name": "device"
           },
-          "link": 48
+          "link": 59
         }
       ],
       "outputs": [
@@ -2779,18 +3120,18 @@
       "bgcolor": "#5a4322"
     },
     {
-      "id": 61,
+      "id": 102,
       "type": "DaWMultiGPUDeviceControl",
       "pos": [
         40.0,
-        2740.0
+        620.0
       ],
       "size": [
         380,
         170
       ],
       "flags": {},
-      "order": 59,
+      "order": 67,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -2800,8 +3141,8 @@
           "type": "COMBO",
           "slot_index": 0,
           "links": [
-            44,
-            46
+            55,
+            57
           ]
         },
         {
@@ -2810,7 +3151,7 @@
           "type": "COMBO",
           "slot_index": 1,
           "links": [
-            45
+            56
           ]
         },
         {
@@ -2819,8 +3160,8 @@
           "type": "COMBO",
           "slot_index": 2,
           "links": [
-            47,
-            48
+            58,
+            59
           ]
         }
       ],
@@ -2837,175 +3178,175 @@
       "bgcolor": "#205845"
     },
     {
-      "id": 62,
+      "id": 103,
       "type": "MarkdownNote",
       "pos": [
-        7420.0,
-        740.0
+        6560.0,
+        800.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 60,
+      "order": 68,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · SelectModelDevice · central control · Node 56",
+      "title": "Erklärung · SelectVAEDevice · central control · Node 100",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 56,
+        "dawasteh_note_for": 100,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SelectModelDevice · central control · Node 56\n\n**Zweck:** Place the diffusion model on a specific device (default / cpu / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader (even after a ↵   prior Select Model Device call). ↵ - \"cpu\" pins both the load and offload device to CPU. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   devic…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `model` (MODEL, Link 39): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 44): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `MODEL` (MODEL, 2 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · SelectVAEDevice · central control · Node 100\n\n**Zweck:** Place the VAE on a specific device (default / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   device is set to the standard VAE offload device. ↵  ↵ CPU is intentionally not exposed in the UI for the VAE; if a workflow ↵ su…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `vae` (VAE, Link 53): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 58): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `VAE` (VAE, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 63,
+      "id": 104,
       "type": "MarkdownNote",
       "pos": [
-        7420.0,
-        1400.0
+        6560.0,
+        1160.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 61,
+      "order": 69,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · SelectCLIPDevice · central control · Node 57",
+      "title": "Erklärung · SelectVAEDevice · central control · Node 101",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 57,
+        "dawasteh_note_for": 101,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SelectCLIPDevice · central control · Node 57\n\n**Zweck:** Place the CLIP text encoder on a specific device (default / cpu / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"cpu\" pins both the load and offload device to CPU. ↵ - \"gpu:N\" pins the load device to the Nth available GPU. ↵  ↵ When the selected device does not exist on the current machine ↵…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `clip` (CLIP, Link 40): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 45): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `CLIP` (CLIP, 2 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · SelectVAEDevice · central control · Node 101\n\n**Zweck:** Place the VAE on a specific device (default / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   device is set to the standard VAE offload device. ↵  ↵ CPU is intentionally not exposed in the UI for the VAE; if a workflow ↵ su…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `vae` (VAE, Link 54): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 59): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `VAE` (VAE, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 64,
+      "id": 105,
       "type": "MarkdownNote",
       "pos": [
-        7420.0,
-        2060.0
+        6560.0,
+        1520.0
       ],
       "size": [
-        680,
-        620
+        390,
+        362
       ],
       "flags": {},
-      "order": 62,
+      "order": 70,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · SelectModelDevice · central control · Node 58",
+      "title": "Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 102",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 58,
+        "dawasteh_note_for": 102,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SelectModelDevice · central control · Node 58\n\n**Zweck:** Place the diffusion model on a specific device (default / cpu / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader (even after a ↵   prior Select Model Device call). ↵ - \"cpu\" pins both the load and offload device to CPU. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   devic…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `model` (MODEL, Link 41): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 46): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `MODEL` (MODEL, 2 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 102\n\n**Zweck:** Provide one central set of dropdowns for MODEL, CLIP, and every VAE selector. ↵  ↵ Connect these COMBO outputs to the ``device`` input of ComfyUI's official ↵ Select Model Device, Select CLIP Device, and Select VAE Device nodes. The ↵ node chooses labels only; the official selectors remain responsible for ↵ validating…\n\n**Einstellbare Werte**\n- `model_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `clip_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `vae_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `model_device` (COMBO, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `clip_device` (COMBO, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `vae_device` (COMBO, 2 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 65,
+      "id": 106,
       "type": "MarkdownNote",
       "pos": [
-        7420.0,
-        2720.0
+        6560.0,
+        1920.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 63,
+      "order": 71,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · SelectVAEDevice · central control · Node 59",
+      "title": "Erklärung · SelectModelDevice · central control · Node 97",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 59,
+        "dawasteh_note_for": 97,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SelectVAEDevice · central control · Node 59\n\n**Zweck:** Place the VAE on a specific device (default / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   device is set to the standard VAE offload device. ↵  ↵ CPU is intentionally not exposed in the UI for the VAE; if a workflow ↵ su…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `vae` (VAE, Link 42): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 47): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `VAE` (VAE, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · SelectModelDevice · central control · Node 97\n\n**Zweck:** Place the diffusion model on a specific device (default / cpu / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader (even after a ↵   prior Select Model Device call). ↵ - \"cpu\" pins both the load and offload device to CPU. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   devic…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `model` (MODEL, Link 50): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 55): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `MODEL` (MODEL, 2 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 66,
+      "id": 107,
       "type": "MarkdownNote",
       "pos": [
-        7420.0,
-        3380.0
+        6560.0,
+        2280.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 64,
+      "order": 72,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · SelectVAEDevice · central control · Node 60",
+      "title": "Erklärung · SelectCLIPDevice · central control · Node 98",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 60,
+        "dawasteh_note_for": 98,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SelectVAEDevice · central control · Node 60\n\n**Zweck:** Place the VAE on a specific device (default / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   device is set to the standard VAE offload device. ↵  ↵ CPU is intentionally not exposed in the UI for the VAE; if a workflow ↵ su…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `vae` (VAE, Link 43): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 48): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `VAE` (VAE, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · SelectCLIPDevice · central control · Node 98\n\n**Zweck:** Place the CLIP text encoder on a specific device (default / cpu / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"cpu\" pins both the load and offload device to CPU. ↵ - \"gpu:N\" pins the load device to the Nth available GPU. ↵  ↵ When the selected device does not exist on the current machine ↵…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `clip` (CLIP, Link 51): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 56): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `CLIP` (CLIP, 2 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 67,
+      "id": 108,
       "type": "MarkdownNote",
       "pos": [
-        7420.0,
-        4040.0
+        6560.0,
+        2640.0
       ],
       "size": [
-        680,
-        666
+        390,
+        311
       ],
       "flags": {},
-      "order": 65,
+      "order": 73,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 61",
+      "title": "Erklärung · SelectModelDevice · central control · Node 99",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 61,
+        "dawasteh_note_for": 99,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 61\n\n**Zweck:** Provide one central set of dropdowns for MODEL, CLIP, and every VAE selector. ↵  ↵ Connect these COMBO outputs to the ``device`` input of ComfyUI's official ↵ Select Model Device, Select CLIP Device, and Select VAE Device nodes. The ↵ node chooses labels only; the official selectors remain responsible for ↵ validating…\n\n**Einstellbare Werte**\n- `model_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `clip_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `vae_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `model_device` (COMBO, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `clip_device` (COMBO, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `vae_device` (COMBO, 2 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · SelectModelDevice · central control · Node 99\n\n**Zweck:** Place the diffusion model on a specific device (default / cpu / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader (even after a ↵   prior Select Model Device call). ↵ - \"cpu\" pins both the load and offload device to CPU. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   devic…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `model` (MODEL, Link 52): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 57): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `MODEL` (MODEL, 2 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
@@ -3022,7 +3363,7 @@
     ],
     [
       2,
-      57,
+      98,
       0,
       5,
       1,
@@ -3038,7 +3379,7 @@
     ],
     [
       4,
-      57,
+      98,
       0,
       6,
       1,
@@ -3046,7 +3387,7 @@
     ],
     [
       5,
-      56,
+      97,
       0,
       7,
       0,
@@ -3070,7 +3411,7 @@
     ],
     [
       8,
-      56,
+      97,
       0,
       8,
       0,
@@ -3182,7 +3523,7 @@
     ],
     [
       22,
-      58,
+      99,
       0,
       17,
       0,
@@ -3206,7 +3547,7 @@
     ],
     [
       25,
-      58,
+      99,
       0,
       22,
       1,
@@ -3222,7 +3563,7 @@
     ],
     [
       27,
-      59,
+      100,
       0,
       22,
       3,
@@ -3230,7 +3571,7 @@
     ],
     [
       28,
-      60,
+      101,
       0,
       22,
       4,
@@ -3293,22 +3634,6 @@
       "MESH"
     ],
     [
-      36,
-      24,
-      0,
-      25,
-      0,
-      "FILE_3D_GLB"
-    ],
-    [
-      37,
-      24,
-      1,
-      26,
-      0,
-      "STRING"
-    ],
-    [
       38,
       22,
       0,
@@ -3318,81 +3643,169 @@
     ],
     [
       39,
+      14,
+      0,
+      28,
+      0,
+      "MIRA_CCM"
+    ],
+    [
+      40,
+      12,
+      0,
+      28,
+      1,
+      "MOGE_GEOMETRY"
+    ],
+    [
+      41,
+      9,
+      1,
+      28,
+      6,
+      "MASK"
+    ],
+    [
+      42,
+      29,
+      0,
+      30,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      43,
+      28,
+      0,
+      30,
+      1,
+      "FILE_3D_GLB"
+    ],
+    [
+      44,
+      24,
+      0,
+      30,
+      2,
+      "FILE_3D_GLB"
+    ],
+    [
+      45,
+      30,
+      0,
+      25,
+      0,
+      "FILE_3D_GLB"
+    ],
+    [
+      46,
+      29,
+      0,
+      31,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      47,
+      28,
+      1,
+      31,
+      1,
+      "STRING"
+    ],
+    [
+      48,
+      24,
+      1,
+      31,
+      2,
+      "STRING"
+    ],
+    [
+      49,
+      31,
+      0,
+      26,
+      0,
+      "STRING"
+    ],
+    [
+      50,
       3,
       0,
-      56,
+      97,
       0,
       "MODEL"
     ],
     [
-      40,
+      51,
       3,
       1,
-      57,
+      98,
       0,
       "CLIP"
     ],
     [
-      41,
+      52,
       16,
       0,
-      58,
+      99,
       0,
       "MODEL"
     ],
     [
-      42,
+      53,
       20,
       0,
-      59,
+      100,
       0,
       "VAE"
     ],
     [
-      43,
+      54,
       21,
       0,
-      60,
+      101,
       0,
       "VAE"
     ],
     [
-      44,
-      61,
+      55,
+      102,
       0,
+      97,
+      1,
+      "COMBO"
+    ],
+    [
       56,
+      102,
+      1,
+      98,
       1,
       "COMBO"
     ],
     [
-      45,
-      61,
-      1,
       57,
-      1,
-      "COMBO"
-    ],
-    [
-      46,
-      61,
+      102,
       0,
+      99,
+      1,
+      "COMBO"
+    ],
+    [
       58,
+      102,
+      2,
+      100,
       1,
       "COMBO"
     ],
     [
-      47,
-      61,
-      2,
       59,
-      1,
-      "COMBO"
-    ],
-    [
-      48,
-      61,
+      102,
       2,
-      60,
+      101,
       1,
       "COMBO"
     ]
@@ -3405,7 +3818,7 @@
         0.0,
         0.0,
         760.0,
-        2960.0
+        840.0
       ],
       "color": "#5B6472",
       "font_size": 24,
@@ -3418,7 +3831,7 @@
         840.0,
         0.0,
         560.0,
-        1740.0
+        1920.0
       ],
       "color": "#7C5CC4",
       "font_size": 24,
@@ -3470,7 +3883,7 @@
         3720.0,
         0.0,
         1300.0,
-        2080.0
+        2440.0
       ],
       "color": "#3F9E6D",
       "font_size": 24,
@@ -3482,8 +3895,8 @@
       "bounding": [
         5100.0,
         0.0,
-        3040.0,
-        7240.0
+        1900.0,
+        4000.0
       ],
       "color": "#5B6472",
       "font_size": 24,
@@ -3492,16 +3905,15 @@
   ],
   "config": {},
   "extra": {
-    "dawasteh_mira_scene_v129": {
+    "dawasteh_v140": {
       "version": 1,
-      "kind": "scene",
-      "code_manifest": "tools/workflow_templates/v129/mira-code.json",
-      "model_manifest": "tools/workflow_templates/v129/mira-models.json",
-      "validation_report": "performance/rdna4/mira-scene-v129-validation.json"
+      "release": "v1.4.0",
+      "workflow": "Image to 3D-Mesh/Mira_Scene+TRELLIS2_INT8-Image-to-3D-Scene.json",
+      "consolidated": true
     },
     "dawasteh_workflow_refinement": {
       "version": 1,
-      "generated_notes": 31,
+      "generated_notes": 35,
       "x_scale": 1.0,
       "y_scale": 1.0,
       "gap": 40.0,
@@ -3553,13 +3965,13 @@
         40
       ],
       "stage_gap": 120,
-      "topology_sha256": "1627dd618cc695aec9594a166caece6d56d43610bc671a4cf4c0eb141ae098ea",
+      "topology_sha256": "f5f633cab9d721ee948446ddd53417006209f8e30101637175dfae96a5070b8c",
       "exceptions": []
     }
   },
   "version": 0.4,
-  "last_node_id": 67,
-  "last_link_id": 48,
-  "id": "9167dd3e-88fd-5597-ab30-49b5039b2f6c",
+  "last_node_id": 108,
+  "last_link_id": 59,
+  "id": "13be69fd-4383-5d6b-b4c3-78b359356128",
   "revision": 0
 }

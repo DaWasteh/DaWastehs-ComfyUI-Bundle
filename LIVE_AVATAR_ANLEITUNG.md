@@ -13,14 +13,15 @@ Anleitung für die lokalen Live-Avatar-, Face-Swap- und VRM-Workflows auf Window
 | Transparentes 2D-Bild mit LivePortrait-Gesichtsanimation | **02** → **03** | Spout2 `ComfyLiveAvatar` |
 | Schnellerer experimenteller LivePortrait-Dauermodus (nur Gesicht) | **05** | Spout2 `ComfyLiveAvatarFast` |
 | Gepufferter KI-Webcam-Charaktertausch (SD1.5-LCM) | **07** / **11** (schneller) | Spout2 `ComfyAICharacterSwapExperimental` |
-| Realistische 2D-Referenzbilder erzeugen | **10** | keine Live-Ausgabe |
 | Externer DirectML-Face-Swap-Precheck / Bake-off | **12-I** | externer Sender |
 | Hochwertigeres LivePortrait-Reenactment mit Metriken | **12-II** | Spout2 `ComfyLiveAvatarQuality` |
 | Zuverlässiger geriggter Modus (wie 06) | **12-III** | Chrome-Fensteraufnahme |
-| Full-Body-/Turnaround-Referenzansichten erzeugen | **13** | keine Live-Ausgabe |
+| Full-Body-/Turnaround-Referenzansichten erzeugen (`Qwen Edit 2511 INT8`, ab v1.4.0) | **13** | keine Live-Ausgabe |
 | Aus 4 Ansichten / A-Pose lokale 3D-Geometrie (GLB) erzeugen | **14** / **15** | statisches GLB (`output/LiveAvatar/`) |
 | **Echtes Kamerabild mit getauschtem Gesicht (Live, DirectML)** | **16** | Spout2 `ComfyLiveFaceSwap` |
 | **Getauschtes Gesicht + Körper auf Clean Plate + RVC-Stimme** | **17** | Spout2 `ComfyLivePersonSwap` |
+
+> **Hinweis ab v1.4.0:** Die veralteten SDXL-Referenzworkflows **01** und **10** wurden im Zuge der Modell-Entmüllung entfernt (für neue 2D-Avatar-Porträts stattdessen **Qwen Image 2.1**, **Ideogram 4.6** oder **FLUX.2 Klein 9B** verwenden). **Workflow 13** nutzt seit v1.4.0 das kompakte `Qwen\qwen_image_edit_2511_int8_convrot.safetensors` (~20,5 GB statt 41 GB BF16).
 
 ## Voraussetzungen
 

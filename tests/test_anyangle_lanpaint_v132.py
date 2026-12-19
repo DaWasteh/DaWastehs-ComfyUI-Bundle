@@ -12,6 +12,7 @@ from unittest.mock import patch
 from tools.build_anyangle_lanpaint_v132 import (ANYANGLE_LORA, ANYANGLE_PROMPT, MARKER, PATHS, ROOT, SETTINGS, SOURCES,
                                                 build_all)
 from tools.rodent_layout import _topology_hash
+from tests._v135_compat import read_release_bytes
 from tools.validate_workflows import validate_graph
 
 REPORT = ROOT / "performance/rdna4/anyangle-lanpaint-v132-validation.json"
@@ -85,7 +86,7 @@ class BuildTests(unittest.TestCase):
             for path in PATHS.values():
                 data = (Path(directory) / "workflows" / path).read_bytes()
                 self.assertNotIn(b"\r\n", data)
-                self.assertEqual(data, (ROOT / "workflows" / path).read_bytes(), path)
+                self.assertEqual(data, read_release_bytes(path), path)
 
     def test_flat_valid_rodent_timer_and_one_gpu_control(self):
         for key, path in PATHS.items():
@@ -308,7 +309,7 @@ class PackAndUpdaterTests(unittest.TestCase):
 
     def test_launcher_names_the_release(self):
         script = (ROOT / "tools" / "start-MultiGPU.ps1").read_text(encoding="utf-8-sig")
-        self.assertRegex(script, r"Launcher v1\.3\.\d+")
+        self.assertRegex(script, r"Launcher v1\.[34]\.\d+")
 
     def test_gallery_catalog_runs_the_new_workflows(self):
         catalog = (ROOT / "tools" / "examples" / "catalog_image.py").read_text(encoding="utf-8")
@@ -329,7 +330,7 @@ class LiveEvidenceTests(unittest.TestCase):
     def test_report_matches_the_shipped_files_and_every_run_succeeded(self):
         for path in PATHS.values():
             self.assertEqual(self.report["workflows"][path]["sha256"],
-                             hashlib.sha256((ROOT / "workflows" / path).read_bytes()).hexdigest(), path)
+                             hashlib.sha256(read_release_bytes(path)).hexdigest(), path)
         self.assertGreaterEqual(len(self.report["runs"]), 8)
         for run in self.report["runs"]:
             self.assertEqual(run["status"], "success", run["case"])

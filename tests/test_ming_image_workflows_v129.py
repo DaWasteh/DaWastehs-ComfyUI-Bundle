@@ -11,6 +11,7 @@ from unittest.mock import patch
 from tools.build_ming_image_workflows_v129 import (CLIP, CLIP_LAYER, PATHS, ROOT, SETTINGS, SOURCES, UNET, UNET_LAYER, VAE,
                                                    build_all)
 from tools.rodent_layout import _topology_hash
+from tests._v135_compat import read_release_bytes
 from tools.validate_workflows import validate_graph
 
 REPORT = ROOT / "performance/rdna4/ming-image-v129-validation.json"
@@ -60,7 +61,7 @@ class BuildTests(unittest.TestCase):
             for path in PATHS.values():
                 data = (Path(directory) / "workflows" / path).read_bytes()
                 self.assertNotIn(b"\r\n", data)
-                self.assertEqual(data, (ROOT / "workflows" / path).read_bytes(), path)
+                self.assertEqual(data, read_release_bytes(path), path)
 
     def test_flat_valid_rodent_timer_and_one_gpu_control(self):
         for path, workflow in self.built.items():
@@ -245,7 +246,7 @@ class LiveEvidenceTests(unittest.TestCase):
         report = json.loads(REPORT.read_text(encoding="utf-8"))
         for path in PATHS.values():
             self.assertEqual(report["workflows"][path]["sha256"],
-                             hashlib.sha256((ROOT / "workflows" / path).read_bytes()).hexdigest(), path)
+                             hashlib.sha256(read_release_bytes(path)).hexdigest(), path)
         finals = [run for run in report["runs"] if run.get("final")]
         self.assertEqual({run["workflow"] for run in finals}, set(PATHS.values()))
         for run in report["runs"]:

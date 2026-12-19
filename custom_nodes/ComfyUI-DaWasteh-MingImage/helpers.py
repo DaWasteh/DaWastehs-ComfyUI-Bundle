@@ -61,6 +61,15 @@ LAYER_COUNT_PATTERNS = (
     re.compile(r"Decompose this image into\s+(\d+)\s+layers", re.I),
 )
 MAX_LAYERS = 12
+BBOX_XYXY_RE = re.compile(
+    r"\[\s*(?:0(?:\.\d+)?|1(?:\.0+)?)\s*,\s*(?:0(?:\.\d+)?|1(?:\.0+)?)\s*,\s*"
+    r"(?:0(?:\.\d+)?|1(?:\.0+)?)\s*,\s*(?:0(?:\.\d+)?|1(?:\.0+)?)\s*\]"
+)
+RIGGING_HINT = (
+    "2D character-rigging decomposition: separate the character into semantic, occlusion-ordered body and garment "
+    "parts front-to-back (for example hair front, head/face, torso, front arm, back arm, legs, accessories, "
+    "background) so each part is cleanly editable and animatable."
+)
 
 
 def bucket_size(height: int, width: int, bucket: int) -> tuple[int, int]:
@@ -150,16 +159,43 @@ def first_accepted(generate, accept, seed: int):
     return None, rejected
 
 
+def is_bbox_layer_spec(text: str) -> bool:
+    """True when text specifies Ming 0.2 normalized xyxy bounding boxes (passed verbatim without LLM rewriting)."""
+    body = (text or "").strip()
+    if not body:
+        return False
+    return bool(BBOX_XYXY_RE.search(body))
+
+
+def bbox_layer_count(text: str) -> int | None:
+    """Infer layer count from normalized xyxy bounding boxes (explicit header wins, else count of xyxy boxes)."""
+    explicit = parse_layer_count(text)
+    if explicit is not None:
+        return explicit
+    matches = BBOX_XYXY_RE.findall(text or "")
+    return len(matches) if matches else None
+
+
 def resolve_prompt(task: str, text: str, enhance: bool, layers: int, *, t2i_system: str, layer_template: str,
                    rewrite=None, has_image: bool = False, width: int = 0, height: int = 0) -> tuple[str, int]:
     """Final (prompt, layer count) of the prompt writer.
 
     rewrite(user, system, accept) -> accepted answer or None (None also when no LLM is configured); only called with
     enhance on. design/transparent: the official rewriter's JSON caption (transparent adds the official RGBA prefix).
-    layers: the official guided prompt with the rough plan; the layer count comes from the final specification.
+    layers/rigging: the official guided prompt with the rough plan (rigging adds 2D character-rigging guidance);
+    Ming 0.2 normalized xyxy bounding-box specs bypass LLM rewriting verbatim.
     """
-    if task == "layers":
-        spec = layer_spec(text, layers)
+    if task in ("layers", "rigging"):
+        raw = (text or "").strip()
+        if is_bbox_layer_spec(raw):
+            count = bbox_layer_count(raw) or int(layers)
+            if not 1 <= count <= MAX_LAYERS:
+                raise ValueError(f"Ebenenzahl {count} außerhalb 1..{MAX_LAYERS}")
+            return raw, count
+        plan = raw
+        if task == "rigging":
+            plan = f"{RIGGING_HINT}\n{raw}" if raw else RIGGING_HINT
+        spec = layer_spec(plan, layers)
         prompt = spec
         if enhance and has_image and rewrite is not None:
             answer = rewrite(layer_template.replace("{spec}", spec), None, valid_layer_answer)

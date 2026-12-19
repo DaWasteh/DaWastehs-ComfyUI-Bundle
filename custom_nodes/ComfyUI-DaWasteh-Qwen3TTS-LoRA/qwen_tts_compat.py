@@ -121,6 +121,10 @@ def install() -> bool:
                 logging.warning("[DaWasteh qwen_tts_compat] not applied: %s", exc)
         return json_data
 
-    PromptServer.instance.add_on_prompt_handler(on_prompt)
+    instance = getattr(PromptServer, "instance", None)
+    if instance is None or not hasattr(instance, "add_on_prompt_handler"):
+        return False
+
+    instance.add_on_prompt_handler(on_prompt)
     _STATE["installed"] = True
     return True

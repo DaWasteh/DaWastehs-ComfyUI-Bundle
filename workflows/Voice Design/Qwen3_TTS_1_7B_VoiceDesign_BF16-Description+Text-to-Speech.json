@@ -1,247 +1,375 @@
 {
-  "id": "d15f1c46-be16-4a13-9423-d92a25a9a18f",
+  "id": "cd5eb160-3259-5fcb-bc1d-23ff9acf03ec",
   "revision": 0,
-  "last_node_id": 12,
-  "last_link_id": 3,
+  "last_node_id": 34,
+  "last_link_id": 15,
   "nodes": [
     {
-      "id": 2,
-      "type": "AILab_Qwen3TTSVoiceDesign",
+      "id": 5,
+      "type": "easy positive",
       "pos": [
-        1240.0,
+        880.0,
         80.0
       ],
       "size": [
-        430,
-        360
+        337.2578657935387,
+        232.47394905954621
       ],
       "flags": {},
       "order": 0,
       "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "text",
-          "name": "text",
-          "type": "STRING",
-          "widget": {
-            "name": "text"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "instruct",
-          "name": "instruct",
-          "type": "STRING",
-          "widget": {
-            "name": "instruct"
-          },
-          "link": 3
-        },
-        {
-          "localized_name": "model_size",
-          "name": "model_size",
-          "type": "COMBO",
-          "widget": {
-            "name": "model_size"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "language",
-          "name": "language",
-          "type": "COMBO",
-          "widget": {
-            "name": "language"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "unload_models",
-          "name": "unload_models",
-          "shape": 7,
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "unload_models"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "seed",
-          "name": "seed",
-          "shape": 7,
-          "type": "INT",
-          "widget": {
-            "name": "seed"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "audio",
-          "name": "audio",
-          "type": "AUDIO",
-          "slot_index": 0,
+          "name": "positive",
+          "type": "STRING",
           "links": [
-            2
+            7,
+            12,
+            13
           ]
         }
       ],
-      "title": "VoiceDesign Generieren",
+      "title": "1. Speech Text",
       "properties": {
-        "Node name for S&R": "AILab_Qwen3TTSVoiceDesign",
-        "cnr_id": "ComfyUI-QwenTTS",
-        "ver": "0.3.68"
+        "cnr_id": "comfyui-easy-use",
+        "ver": "81c510c06e18dffd4f43518644fc35964c9168ca",
+        "Node name for S&R": "easy positive"
       },
       "widgets_values": [
-        "Welcome to the future of local voice synthesis.",
-        "",
-        "1.7B",
-        "English",
-        true,
-        0,
-        "randomize"
+        "What’s up, I’m Pixaroma. In this workflow we design a custom voice. Instead of picking a preset speaker, you describe it."
       ],
-      "color": "#151c19",
-      "bgcolor": "#3e5249"
+      "color": "#232",
+      "bgcolor": "#353"
     },
     {
-      "id": 3,
-      "type": "SaveAudio",
+      "id": 14,
+      "type": "FB_Qwen3TTSVoiceClonePrompt",
       "pos": [
-        1240.0,
-        480.0
+        880.0,
+        560.0
       ],
       "size": [
-        340,
-        136
+        400,
+        232
       ],
       "flags": {},
       "order": 4,
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "audio",
-          "name": "audio",
+          "name": "ref_audio",
           "type": "AUDIO",
-          "link": 2
+          "link": 10
         },
         {
-          "localized_name": "filename_prefix",
-          "name": "filename_prefix",
+          "name": "ref_text",
           "type": "STRING",
           "widget": {
-            "name": "filename_prefix"
+            "name": "ref_text"
           },
-          "link": null
-        },
-        {
-          "localized_name": "audioUI",
-          "name": "audioUI",
-          "type": "AUDIO_UI",
-          "widget": {
-            "name": "audioUI"
-          },
-          "link": null
+          "link": 12
         }
       ],
       "outputs": [
         {
-          "localized_name": "audio",
-          "name": "audio",
-          "type": "AUDIO",
-          "links": null
+          "name": "voice_clone_prompt",
+          "type": "VOICE_CLONE_PROMPT",
+          "links": [
+            9
+          ]
         }
       ],
-      "title": "Audio speichern",
       "properties": {
-        "Node name for S&R": "SaveAudio",
-        "cnr_id": "comfy-core",
-        "ver": "0.3.68"
+        "cnr_id": "qwen3-tts-comfyui",
+        "ver": "17207f8b9d1e2e92cb5cf0e487222656757bedf5",
+        "Node name for S&R": "FB_Qwen3TTSVoiceClonePrompt",
+        "aux_id": "flybirdxx/ComfyUI-Qwen-TTS"
       },
       "widgets_values": [
-        "audio/QwenTTS_design"
+        "",
+        "1.7B",
+        "auto",
+        "bf16",
+        "sdpa",
+        false,
+        false
       ]
     },
     {
-      "id": 4,
-      "type": "Note",
+      "id": 6,
+      "type": "easy positive",
       "pos": [
-        40.0,
-        80.0
+        880.0,
+        360.0
       ],
       "size": [
-        420,
-        460
+        337.2578657935387,
+        162.01161311099474
       ],
       "flags": {},
       "order": 1,
       "mode": 0,
       "inputs": [],
-      "outputs": [],
-      "title": "⚙️ Einstellungen",
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "STRING",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "2. Voice Direction",
       "properties": {
-        "Node name for S&R": "Note",
-        "cnr_id": "comfy-core",
-        "ver": "0.3.68"
+        "cnr_id": "comfyui-easy-use",
+        "ver": "81c510c06e18dffd4f43518644fc35964c9168ca",
+        "Node name for S&R": "easy positive"
       },
       "widgets_values": [
-        "=== Qwen3-TTS VoiceDesign ===\n\nErzeugt NEUE Stimmen aus einer Text-Beschreibung\n(z.B. 'deep male voice with British accent').\n\nZwei Textfelder:\n1) der zu sprechende Text\n2) die Stimmen-Beschreibung (English am zuverlaessigsten)\n\nSettings:\n- model_size: 1.7B (nur diese Groesse fuer VoiceDesign)\n- unload_models: True\n- seed: -1 = zufaellig\n\nFILES (HF-Ordner):\nmodels/qwen-tts/Qwen3-TTS-12Hz-1.7B-VoiceDesign/\nmodels/qwen-tts/Qwen3-TTS-Tokenizer-12Hz/\n\nCustom Nodes: ComfyUI-QwenTTS (1038lab).\nMehr Flexibilitaet als CustomVoice, etwas weniger konstant."
+        "Male voice. Deep, modern YouTuber narrator. Confident and friendly. Medium pace, clear pronunciation. Slight smile. Close-mic studio sound, clean and crisp. Natural pauses."
       ],
-      "color": "#653",
-      "bgcolor": "#432"
+      "color": "#232",
+      "bgcolor": "#353"
     },
     {
-      "id": 5,
-      "type": "MarkdownNote",
+      "id": 13,
+      "type": "FB_Qwen3TTSSaveVoice",
+      "pos": [
+        1440.0,
+        760.0
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "voice_clone_prompt",
+          "type": "VOICE_CLONE_PROMPT",
+          "link": 9
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 11
+        },
+        {
+          "name": "ref_text",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "ref_text"
+          },
+          "link": 13
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "qwen3-tts-comfyui",
+        "ver": "17207f8b9d1e2e92cb5cf0e487222656757bedf5",
+        "Node name for S&R": "FB_Qwen3TTSSaveVoice",
+        "aux_id": "flybirdxx/ComfyUI-Qwen-TTS"
+      },
+      "widgets_values": [
+        "my_custom_voice2",
+        ""
+      ],
+      "title": "OPTIONAL · DESIGNTE STIMME SPEICHERN · AUS · Strg+M schaltet ein"
+    },
+    {
+      "id": 4,
+      "type": "FB_Qwen3TTSVoiceDesign",
+      "pos": [
+        1440.0,
+        80.0
+      ],
+      "size": [
+        337.2578657935387,
+        454
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "config",
+          "shape": 7,
+          "type": "TTS_CONFIG",
+          "link": null
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 7
+        },
+        {
+          "name": "instruct",
+          "type": "STRING",
+          "widget": {
+            "name": "instruct"
+          },
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            10,
+            11,
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "qwen3-tts-comfyui",
+        "ver": "17207f8b9d1e2e92cb5cf0e487222656757bedf5",
+        "Node name for S&R": "FB_Qwen3TTSVoiceDesign",
+        "aux_id": "flybirdxx/ComfyUI-Qwen-TTS"
+      },
+      "widgets_values": [
+        "",
+        "",
+        "1.7B",
+        "auto",
+        "bf16",
+        "English",
+        502134660711936,
+        "randomize",
+        2048,
+        0.8,
+        20,
+        1,
+        1.05,
+        "sdpa",
+        false
+      ]
+    },
+    {
+      "id": 15,
+      "type": "LayerUtility: PurgeVRAM V2",
       "pos": [
         40.0,
+        840.0
+      ],
+      "size": [
+        288.4146484375,
+        82
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "any",
+          "type": "*",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_layerstyle",
+        "ver": "d94bef1ee5ed3656f5ff1bb2830a4ffd94f40935",
+        "Node name for S&R": "LayerUtility: PurgeVRAM V2"
+      },
+      "widgets_values": [
+        true,
+        true
+      ],
+      "color": "rgba(38, 73, 116, 0.7)"
+    },
+    {
+      "id": 8,
+      "type": "SaveAudioMP3",
+      "pos": [
+        1440.0,
         580.0
       ],
       "size": [
-        360,
-        260
+        270,
+        136
       ],
       "flags": {},
-      "order": 2,
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 14
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.15.1",
+        "Node name for S&R": "SaveAudioMP3"
+      },
+      "widgets_values": [
+        "audio/voice",
+        "V0"
+      ]
+    },
+    {
+      "id": 16,
+      "type": "MarkdownNote",
+      "title": "START HIER · Qwen3-TTS 1.7B VoiceDesign · Beschreibung zu Sprache & Stimmprofil (Kombi)",
+      "pos": [
+        40.0,
+        80.0
+      ],
+      "size": [
+        680,
+        320
+      ],
+      "flags": {},
+      "order": 0,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "📥 Modelle & Downloads",
       "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "ver": "0.3.68"
+        "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "**Qwen3-TTS VoiceDesign**\n\n`models/qwen-tts/Qwen3-TTS-12Hz-1.7B-VoiceDesign/`\n`models/qwen-tts/Qwen3-TTS-Tokenizer-12Hz/`\n\nCustom Nodes: **ComfyUI-QwenTTS** (1038lab).\n\nStimme via Prompt designen → beliebigen Text sprechen lassen."
-      ],
-      "color": "#222",
-      "bgcolor": "#111"
+        "### Kombiworkflow: Qwen3-TTS 1.7B VoiceDesign\n- **Standard**: Generiert eine neue Stimme rein aus Textbeschreibung und spricht deinen Text als MP3.\n- **Stimme dauerhaft speichern**: Den optionalen Node `FB_Qwen3TTSSaveVoice` per `Strg+M` einschalten."
+      ]
     },
     {
-      "id": 7,
+      "id": 17,
       "type": "PixaromaRunTimer",
       "pos": [
         40.0,
-        880.0
+        440.0
       ],
       "size": [
         226,
-        14
+        136
       ],
-      "flags": {
-        "no_title": true
-      },
-      "order": 3,
+      "flags": {},
+      "order": 8,
       "mode": 0,
       "inputs": [],
       "outputs": [],
       "properties": {
         "Node name for S&R": "PixaromaRunTimer",
-        "cnr_id": "ComfyUI-Pixaroma",
-        "ver": "ffcf2f56aa448f2df763b09b70857632792b7805",
-        "runTimerLastMs": 199715
+        "cnr_id": "ComfyUI-Pixaroma"
       },
       "widgets_values": [
         {
@@ -257,39 +385,10 @@
       "bgcolor": "#2a2a2a"
     },
     {
-      "id": 8,
+      "id": 26,
       "type": "MarkdownNote",
       "pos": [
-        1840.0,
-        80.0
-      ],
-      "size": [
-        390,
-        481
-      ],
-      "flags": {},
-      "order": 5,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · VoiceDesign Generieren · Node 2",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 2,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · VoiceDesign Generieren · Node 2\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `AILab_Qwen3TTSVoiceDesign` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- `text` = `Welcome to the future of local voice synthesis.` — Text to synthesize Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n- `instruct` = `A deep, warm male voice with a calm British accent, speaking slowly and clearly like a documentary narrator.` — Voice description Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n- `model_size` = `1.7B` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `language` = `English` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `unload_models` = `True` — Unload cached models after generation AN gibt Modell-/VRAM-Speicher nach dem Lauf frei, macht den nächsten Lauf aber langsamer; AUS hält das Modell für Wiederholungen im Cache.\n- `seed` = `0` — Steuert diesen Parameter. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `seed_control_after_generate` = `randomize` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n\n**Eingänge**\n- `text` (STRING, nicht verbunden): Text to synthesize\n- `instruct` (STRING, nicht verbunden): Voice description\n- `model_size` (COMBO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `language` (COMBO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `unload_models` (BOOLEAN, nicht verbunden): Unload cached models after generation\n- `seed` (INT, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `audio` (AUDIO, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 9,
-      "type": "MarkdownNote",
-      "pos": [
-        2320.0,
+        2000.0,
         80.0
       ],
       "size": [
@@ -297,94 +396,210 @@
         328
       ],
       "flags": {},
-      "order": 6,
+      "order": 9,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · Audio speichern · Node 3",
+      "title": "Erklärung · FB_Qwen3TTSVoiceDesign · Node 4",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 3,
+        "dawasteh_note_for": 4,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Audio speichern · Node 3\n\n**Zweck:** Speichert das erzeugte Ergebnis mit den gewählten Ausgabeparametern.\n\n**Einstellbare Werte**\n- `filename_prefix` = `audio/QwenTTS_design` — Steuert diesen Parameter. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n\n**Eingänge**\n- `audio` (AUDIO, Link 2): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `filename_prefix` (STRING, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `audioUI` (AUDIO_UI, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `audio` (AUDIO, nicht verbunden): Ergebnis dieses Nodes"
+        "# Erklärung · FB_Qwen3TTSVoiceDesign · Node 4\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `FB_Qwen3TTSVoiceDesign` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- `value` = `` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- `config` (TTS_CONFIG, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `text` (STRING, Link 7): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `instruct` (STRING, Link 8): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `audio` (AUDIO, 3 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 10,
-      "type": "PixaromaPrompt",
-      "title": "Prompt Pixaroma",
+      "id": 27,
+      "type": "MarkdownNote",
       "pos": [
-        620.0,
+        2000.0,
+        440.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · 1. Speech Text · Node 5",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 5,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · 1. Speech Text · Node 5\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `easy positive` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- `value` = `What’s up, I’m Pixaroma. In this workflow we design a custom voice. Instead of picking a preset speaker, you …` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `positive` (STRING, 3 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 28,
+      "type": "MarkdownNote",
+      "pos": [
+        2480.0,
         80.0
       ],
       "size": [
-        470,
-        230
+        390,
+        294
       ],
       "flags": {},
-      "order": 0,
+      "order": 11,
       "mode": 0,
-      "inputs": [
-        {
-          "label": "text",
-          "name": "text_in",
-          "shape": 7,
-          "type": "STRING",
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "text",
-          "type": "STRING",
-          "links": [
-            3
-          ]
-        }
-      ],
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · 2. Voice Direction · Node 6",
       "properties": {
-        "cnr_id": "ComfyUI-Pixaroma",
-        "ver": "fc17bd2b58ef0089cc62a40502669cf71ae86db7",
-        "Node name for S&R": "PixaromaPrompt",
-        "promptState": {
-          "text": "A deep, warm male voice with a calm British accent, speaking slowly and clearly like a documentary narrator.",
-          "order": "mine",
-          "sep": ", ",
-          "accent": null,
-          "showExpanded": true
-        },
-        "dawasteh_pixaroma_prompt_integration": {
-          "kind": "prompt",
-          "target": [
-            2,
-            "instruct"
-          ]
-        }
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 6,
+        "dawasteh_generated_note": true
       },
       "widgets_values": [
-        ""
+        "# Erklärung · 2. Voice Direction · Node 6\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `easy positive` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- `value` = `Male voice. Deep, modern YouTuber narrator. Confident and friendly. Medium pace, clear pronunciation. Slight …` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `positive` (STRING, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
-      "color": "#1e3323",
-      "bgcolor": "#36543d"
+      "color": "#1b2638",
+      "bgcolor": "#101722"
     },
     {
-      "id": 11,
+      "id": 29,
+      "type": "MarkdownNote",
+      "pos": [
+        2480.0,
+        420.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · Save Audio (MP3) (DEPRECATED) · Node 8",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 8,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · Save Audio (MP3) (DEPRECATED) · Node 8\n\n**Zweck:** Speichert das erzeugte Ergebnis mit den gewählten Ausgabeparametern.\n\n**Einstellbare Werte**\n- `filename_prefix` = `audio/voice` — Steuert diesen Parameter. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n- `quality` = `V0` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- `audio` (AUDIO, Link 14): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- Keine Ausgänge."
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 30,
+      "type": "MarkdownNote",
+      "pos": [
+        2960.0,
+        80.0
+      ],
+      "size": [
+        390,
+        328
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · OPTIONAL · DESIGNTE STIMME SPEICHERN · AUS · Strg+M schaltet ein · Node 13",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 13,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · OPTIONAL · DESIGNTE STIMME SPEICHERN · AUS · Strg+M schaltet ein · Node 13\n\n**Zweck:** Speichert das erzeugte Ergebnis mit den gewählten Ausgabeparametern.\n\n**Einstellbare Werte**\n- `value` = `my_custom_voice2` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- `voice_clone_prompt` (VOICE_CLONE_PROMPT, Link 9): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `audio` (AUDIO, Link 11): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `ref_text` (STRING, Link 13): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- Keine Ausgänge."
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 31,
+      "type": "MarkdownNote",
+      "pos": [
+        2960.0,
+        440.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · FB_Qwen3TTSVoiceClonePrompt · Node 14",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 14,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · FB_Qwen3TTSVoiceClonePrompt · Node 14\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `FB_Qwen3TTSVoiceClonePrompt` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- `value` = `` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- `ref_audio` (AUDIO, Link 10): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `ref_text` (STRING, Link 12): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `voice_clone_prompt` (VOICE_CLONE_PROMPT, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 32,
+      "type": "MarkdownNote",
+      "pos": [
+        3440.0,
+        80.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · LayerUtility: PurgeVRAM V2 · Node 15",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 15,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · LayerUtility: PurgeVRAM V2 · Node 15\n\n**Zweck:** Gibt zwischengespeicherte Modelle und VRAM frei, damit nachfolgende große Schritte mehr Speicher erhalten.\n\n**Einstellbare Werte**\n- `value` = `True` — Direkter Primitive-Wert für verbundene Nodes. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `anything` (*, Link 15): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `any` (*, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 33,
       "type": "DaWMultiGPUDeviceControl",
       "pos": [
         40.0,
-        960.0
+        620.0
       ],
       "size": [
         380,
         170
       ],
       "flags": {},
-      "order": 7,
+      "order": 16,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -423,30 +638,30 @@
       "bgcolor": "#205845"
     },
     {
-      "id": 12,
+      "id": 34,
       "type": "MarkdownNote",
       "pos": [
-        2800.0,
-        80.0
+        3440.0,
+        420.0
       ],
       "size": [
         390,
         362
       ],
       "flags": {},
-      "order": 8,
+      "order": 17,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 11",
+      "title": "Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 33",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 11,
+        "dawasteh_note_for": 33,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 11\n\n**Zweck:** Zentrale Dropdowns für die MODEL-, CLIP- und VAE-Geräte aller verbundenen offiziellen Selector-Nodes.\n\n**Einstellbare Werte**\n- `model_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `clip_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `vae_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `model_device` (COMBO, nicht verbunden): Ergebnis dieses Nodes\n- `clip_device` (COMBO, nicht verbunden): Ergebnis dieses Nodes\n- `vae_device` (COMBO, nicht verbunden): Ergebnis dieses Nodes"
+        "# Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 33\n\n**Zweck:** Provide one central set of dropdowns for MODEL, CLIP, and every VAE selector. ↵  ↵ Connect these COMBO outputs to the ``device`` input of ComfyUI's official ↵ Select Model Device, Select CLIP Device, and Select VAE Device nodes. The ↵ node chooses labels only; the official selectors remain responsible for ↵ validating…\n\n**Einstellbare Werte**\n- `model_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `clip_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `vae_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `model_device` (COMBO, nicht verbunden): Ergebnis dieses Nodes\n- `clip_device` (COMBO, nicht verbunden): Ergebnis dieses Nodes\n- `vae_device` (COMBO, nicht verbunden): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
@@ -454,20 +669,76 @@
   ],
   "links": [
     [
-      2,
-      2,
+      7,
+      5,
       0,
-      3,
+      4,
+      1,
+      "STRING"
+    ],
+    [
+      8,
+      6,
+      0,
+      4,
+      2,
+      "STRING"
+    ],
+    [
+      9,
+      14,
+      0,
+      13,
+      0,
+      "VOICE_CLONE_PROMPT"
+    ],
+    [
+      10,
+      4,
+      0,
+      14,
       0,
       "AUDIO"
     ],
     [
-      3,
-      10,
+      11,
+      4,
       0,
-      2,
+      13,
+      1,
+      "AUDIO"
+    ],
+    [
+      12,
+      5,
+      0,
+      14,
       1,
       "STRING"
+    ],
+    [
+      13,
+      5,
+      0,
+      13,
+      2,
+      "STRING"
+    ],
+    [
+      14,
+      15,
+      0,
+      8,
+      0,
+      "AUDIO"
+    ],
+    [
+      15,
+      4,
+      0,
+      15,
+      0,
+      "AUDIO"
     ]
   ],
   "groups": [
@@ -477,8 +748,8 @@
       "bounding": [
         0.0,
         0.0,
-        500.0,
-        1160.0
+        760.0,
+        960.0
       ],
       "color": "#5B6472",
       "font_size": 24,
@@ -488,10 +759,10 @@
       "id": 2,
       "title": "O1 · ORIGIN INPUTS",
       "bounding": [
-        580.0,
+        840.0,
         0.0,
-        540.0,
-        360.0
+        480.0,
+        840.0
       ],
       "color": "#7C5CC4",
       "font_size": 24,
@@ -501,10 +772,10 @@
       "id": 3,
       "title": "T1 · TRANSFORM & TERMINAL",
       "bounding": [
-        1200.0,
+        1400.0,
         0.0,
-        520.0,
-        660.0
+        480.0,
+        1000.0
       ],
       "color": "#3F9E6D",
       "font_size": 24,
@@ -514,10 +785,10 @@
       "id": 4,
       "title": "R9 · PARAMETER REFERENCE",
       "bounding": [
-        1800.0,
+        1960.0,
         0.0,
-        1440.0,
-        600.0
+        1920.0,
+        820.0
       ],
       "color": "#5B6472",
       "font_size": 24,
@@ -526,16 +797,28 @@
   ],
   "config": {},
   "extra": {
+    "workflowRendererVersion": "LG",
     "ds": {
-      "scale": 1.6505633837000016,
+      "scale": 1.0880528869047668,
       "offset": [
-        368.14573329129587,
-        212.41269016041832
+        1791.036965226611,
+        651.6932061469257
       ]
+    },
+    "frontendVersion": "1.39.19",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true,
+    "dawasteh_v140": {
+      "version": 1,
+      "release": "v1.4.0",
+      "workflow": "Voice Design/Qwen3_TTS_1_7B_VoiceDesign_BF16-Description+Text-to-Speech.json",
+      "consolidated": true
     },
     "dawasteh_workflow_refinement": {
       "version": 1,
-      "generated_notes": 3,
+      "generated_notes": 8,
       "x_scale": 1.0,
       "y_scale": 1.0,
       "gap": 40.0,
@@ -583,7 +866,7 @@
         40
       ],
       "stage_gap": 120,
-      "topology_sha256": "fa0fa47c5bc7c4c02a54b92639b827a985ac85d61c0c83846c964474c49a3067",
+      "topology_sha256": "ceda29cde4a89595b4ae2533b06af925c6f77a6988e567f0dbee926ce4b36347",
       "exceptions": []
     }
   },

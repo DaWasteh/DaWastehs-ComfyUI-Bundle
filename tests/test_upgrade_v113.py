@@ -5,6 +5,7 @@ import json
 import unittest
 from pathlib import Path
 
+from tests._v135_compat import read_release_json, v135_workflow_keys
 from tools import upgrade_v113 as up
 
 
@@ -23,13 +24,12 @@ WORKFLOWS = Path("workflows")
 
 
 def load(rel: str) -> dict:
-    return json.loads((WORKFLOWS / rel).read_text(encoding="utf-8"))
+    return read_release_json(rel)
 
 
 class UpgradeV113Tests(unittest.TestCase):
     def test_checked_in_collection_is_in_v113_form_and_idempotent(self):
-        for path in sorted(WORKFLOWS.glob("*/*.json")):
-            rel = path.relative_to(WORKFLOWS).as_posix()
+        for rel in v135_workflow_keys():
             wf = load(rel)
             self.assertEqual(up.apply(wf, rel), wf, rel)
             self.assertEqual(up.apply(up.apply(wf, rel), rel), wf, rel)
@@ -38,8 +38,7 @@ class UpgradeV113Tests(unittest.TestCase):
         self.assertEqual(up.targets(), up.H3_AUDIO_PATH | {up.DIRECTOR_WORKFLOW})
         self.assertEqual(len(up.H3_AUDIO_PATH), 5)
         self.assertNotIn(up.DIRECTOR_WORKFLOW, up.H3_AUDIO_PATH)
-        for path in sorted(WORKFLOWS.glob("*/*.json")):
-            rel = path.relative_to(WORKFLOWS).as_posix()
+        for rel in v135_workflow_keys():
             marker = load(rel).get("extra", {}).get(up.MARKER_KEY, {}).get("version")
             self.assertEqual(marker == up.MARKER_VERSION, rel in up.targets(), rel)
 

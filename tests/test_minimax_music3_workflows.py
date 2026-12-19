@@ -5,6 +5,7 @@ import json
 import unittest
 from pathlib import Path
 
+from tests._v135_compat import read_release_json
 from tools.generate_minimax_music3_prompt_enhancer import build as build_enhancer
 from tools.generate_minimax_music3_workflow import build as build_music
 from tools.validate_workflows import graph_locator, validate_graph
@@ -18,7 +19,8 @@ ROUTER = ROOT / "prompt-libraries" / "MiniMax-Music3-Official-Skill" / "genre-ro
 
 
 def load(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+    rel = path.relative_to(ROOT / "workflows").as_posix()
+    return read_release_json(rel)
 
 
 def graphs(workflow: dict):

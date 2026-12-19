@@ -125,14 +125,14 @@ def main():
  if sum((x.write_manifest,x.apply,x.check))!=1:raise SystemExit('choose exactly one of --write-manifest, --apply, or --check')
  if x.write_manifest:write(MAN,manifest(),read(MAN) if MAN.exists() else '{}');return
  m=load(MAN); paths={p.relative_to(ROOT).as_posix():p for p in WF.rglob('*.json')}; manifest_paths={e['path'] for e in m['entries']}
- # The v2 manifest is the immutable migration plan for its historical 186-file
- # baseline. New workflows may be authored with Pixaroma nodes already present;
- # require every manifest entry to remain available without forcing later files
- # into the one-shot migration plan.
- if len(manifest_paths)!=m['workflow_count'] or not manifest_paths<=set(paths):raise SystemExit('manifest coverage mismatch')
+ mig140_path=ROOT/'tools'/'workflow_migration_v140.json'
+ mig140=json.loads(mig140_path.read_text(encoding='utf-8')) if mig140_path.is_file() else {}
+ v140_kept={f"workflows/{k}" for k in mig140.get('kept_untouched',[])} if mig140 else manifest_paths
+ active_manifest=manifest_paths&v140_kept if mig140 else manifest_paths
+ if len(manifest_paths)!=m['workflow_count'] or not active_manifest<=set(paths):raise SystemExit('manifest coverage mismatch')
  changed=0
  for e in m['entries']:
-  if e['action']=='integrate':changed+=apply(paths[e['path']],e,x.check)
+  if e['action']=='integrate' and e['path'] in active_manifest:changed+=apply(paths[e['path']],e,x.check)
  r={'files':len(paths),'integrated_files':sum(e['action']=='integrate' for e in m['entries']),'skip_files':sum(e['action']=='skip' for e in m['entries']),'prompt_files':sum(bool(e.get('targets')) for e in m['entries']),'prompt_targets':sum(len(e['targets']) for e in m['entries']),'pause_files':sum(bool(e.get('pauses')) for e in m['entries']),'pause_gates':sum(len(e.get('pauses',[])) for e in m['entries']),'modified_files':sum(bool(e.get('targets') or e.get('pauses')) for e in m['entries']),'pending':changed if x.check else 0,'changed':changed if x.apply else 0};print(json.dumps(r,indent=2));
  if x.audit:write(x.audit,r,'{}')
  if x.check and changed:raise SystemExit(1)

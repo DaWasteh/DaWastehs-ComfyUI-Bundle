@@ -244,6 +244,13 @@ def _curated_profiles() -> dict[str, tuple[str, dict[str, str], bool]]:
     # guarded 12.8 GiB of the RX 9070 XT (OOM) but fits on the R9700. No Director remains in the graph.
     v122_path = "Reference to Video/MiniMax_FastH3_INT8-Song+Lyrics-to-Music-Video.json"
     profiles[v122_path] = ("MiniMax FastH3 Music Video", {"MODEL": "gpu:0", "CLIP": "gpu:0", "VAE": "gpu:0"}, False)
+    # v1.4.0: lightweight 4B/8B CLIP encoders fit safely on RX 9070 XT (16 GB) alongside R9700 (32 GB) UNET/VAE.
+    for v140_path, fam_name in (
+        ("Image Utilities/BiRefNet_V2+RMBG3_INT8-Background-Remover.json", "BiRefNet v2 + RMBG 3.0"),
+        ("Text to Image/Ideogram_4_6_INT8-Text-to-Image.json", "Ideogram 4.6 Dev"),
+        ("Image Editing/Ideogram_4_6_INT8-Image-Edit.json", "Ideogram 4.6 Dev Edit"),
+    ):
+        profiles[v140_path] = (fam_name, {"MODEL": "gpu:0", "CLIP": "gpu:1", "VAE": "gpu:0"}, False)
     return profiles
 
 

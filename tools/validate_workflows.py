@@ -144,6 +144,24 @@ AUTHORIZED_WIDGET_VALUE_HASHES: dict[str, dict[int, dict[int, str]]] = {
 }
 
 
+_V140_BUILD_CACHE: dict[str, dict[str, Any]] | None = None
+
+
+def _v140_built() -> dict[str, dict[str, Any]]:
+    global _V140_BUILD_CACHE
+    if _V140_BUILD_CACHE is None:
+        try:
+            from tools.build_v140_workflows import build_all as build_v140
+        except ModuleNotFoundError:
+            from build_v140_workflows import build_all as build_v140
+        _V140_BUILD_CACHE = build_v140()
+    return _V140_BUILD_CACHE
+
+
+def _v140_migration() -> dict[str, Any]:
+    return json.loads((Path(__file__).with_name("workflow_migration_v140.json")).read_text(encoding="utf-8"))
+
+
 def _widget_value_hash(value: Any) -> str:
     payload = json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
@@ -700,6 +718,16 @@ def compare_head(path: Path, current: dict[str, Any], errors: list[str], head_pa
             sum(len(graph.get("nodes", [])) for _, graph in graph_locator(head_raw)),
             sum(len(graph.get("links", {}) or []) for _, graph in graph_locator(head_raw)),
         )
+    # v1.4.0: new model workflows, consolidated RODENT Kombiworkflows, and LiveAvatar-13 INT8 upgrade.
+    v140_key = _path_key(path).removeprefix("workflows/")
+    v140_map = _v140_built()
+    if v140_key in v140_map:
+        if v140_map[v140_key] != current:
+            errors.append(f"{path}: differs from deterministic v1.4.0 workflow build")
+        return (
+            sum(len(graph.get("nodes", [])) for _, graph in graph_locator(head_raw)),
+            sum(len(graph.get("links", {}) or []) for _, graph in graph_locator(head_raw)),
+        )
     # v1.1.1 (RDNA4 performance pass): files carrying the v111 marker are compared against the
     # deterministic, idempotent v111 form of the baseline (see tools/upgrade_v111.py).
     v111_key = _path_key(path).removeprefix("workflows/")
@@ -874,9 +902,11 @@ def main() -> int:
     v129_additions = {}
     v130_additions = {}
     v132_additions = {}
+    v140_additions = {}
     if args.against_head:
         # Import lazily so historical validators and pure graph tests do not
         # acquire a generator dependency unless checking collection migration.
+        v140_additions = _v140_built()
         try:
             from tools.build_workflows_v118 import build_all as build_v118, SCHEMAS as V118_SCHEMAS
         except ModuleNotFoundError:
@@ -955,6 +985,13 @@ def main() -> int:
         expected_paths = {f"workflows/{v131_fixes.new_key(key.removeprefix('workflows/'))}" for key in expected_paths}
         # v1.3.2 additions already carry names of the v1.3.1 scheme
         expected_paths.update(f"workflows/{key}" for key in v132_additions)
+        # v1.4.0 retirement, consolidation, and 6 new 2026 model suites (269 -> 114 workflows)
+        mig140 = _v140_migration()
+        v140_removed = {f"workflows/{key}" for key in mig140["retired"]} | {
+            f"workflows/{src}" for src, dst in mig140["consolidated"].items() if src != dst
+        }
+        expected_paths -= v140_removed
+        expected_paths.update(f"workflows/{key}" for key in v140_additions)
         current_paths = {_path_key(path) for path in paths}
         if current_paths != expected_paths:
             errors.append(
@@ -1011,7 +1048,10 @@ def main() -> int:
                 key = _path_key(path).removeprefix("workflows/")
                 addition = next((item for item in ADDITIONS if item.path == key), None)
                 autosongwriter = next((item for item in V093_TARGET_WORKFLOWS if item.path == key), None)
-                if key in v132_additions:
+                if key in v140_additions:
+                    if v140_additions[key] != workflow:
+                        errors.append(f"{path}: differs from deterministic v1.4.0 workflow build")
+                elif key in v132_additions:
                     if v132_additions[key] != workflow:
                         errors.append(f"{path}: differs from deterministic v1.3.2 LanPaint / AnyAngle workflow")
                 elif key in v130_additions:
@@ -1110,7 +1150,11 @@ def main() -> int:
     # +4 timers.
     # v1.3.3 migrates MiniMax_FastH3_INT8-Video-Ultimate-Upscale from PlagueKind's removed MMH3UltimateUpscale to
     # LBH-123-AI's MinimaxH3LatentUpscaler3D + MMH3SplitUpscale: +10 nodes, +5 notes, +6 links.
-    expected = {"files": 269, "graphs": 322, "nodes": 12153, "notes": 5501, "links": 8446, "timers": 250}
+    # v1.4.0 retires legacy/superseded model eras (SDXL/SD2.1/FLUX.1/FLUX.2-Dev/LTX-2.3/YuE1/etc. + Pixaroma Demos),
+    # consolidates same-family workflows into lazy-switched RODENT Kombiworkflows, upgrades LiveAvatar-13 to INT8, and
+    # adds 6 new 2026 model suites (ACE Music V1 Flash, RelayVSR 2x/4x, BiRefNet v2 + RMBG 3.0, Ideogram 4.6, Ming 0.2,
+    # Comfy Tatami): 114 workflows across 28 categories (97 with PixaromaRunTimer, 17 timer-free Live Avatar roots).
+    expected = {"files": 114, "graphs": 135, "nodes": 6443, "notes": 2961, "links": 4643, "timers": 97}
     actual = {"files": len(paths), **{k: totals[k] for k in ("graphs", "nodes", "notes", "links", "timers")}}
     if not args.skip_collection_totals:
         for key, value in expected.items():

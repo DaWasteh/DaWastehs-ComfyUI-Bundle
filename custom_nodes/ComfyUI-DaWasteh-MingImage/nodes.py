@@ -1,5 +1,6 @@
-"""v1.2.9 Ming Image nodes: official reference buckets, the official prompt rewriters through the local Qwen3.8 GGUF,
-and layer-decomposition output handling. Sampling itself runs on ComfyUI's native Ming Image support."""
+"""v1.4.0 Ming Image 0.2 nodes: official reference buckets, the official prompt rewriters through the local Qwen3.8 GGUF,
+2D character-rigging & normalized xyxy bounding-box support, and layer-decomposition output handling.
+Sampling itself runs on ComfyUI's native Ming Image support."""
 from __future__ import annotations
 
 import importlib.util
@@ -21,7 +22,7 @@ CATEGORY = "DaWasteh/ming image"
 TAG = "[DaWasteh Ming]"
 PROMPTS = Path(__file__).resolve().parent / "prompts"
 BACKEND = Path(__file__).resolve().parent.parent / "ComfyUI-DaWasteh-H3-MusicVideo" / "llm_backend.py"
-TASKS = ["design", "transparent", "layers"]
+TASKS = ["design", "transparent", "layers", "rigging"]
 
 
 def _backend():
@@ -96,16 +97,18 @@ class DaWMingPromptWriter(io.ComfyNode):
             display_name="DaW Ming Prompt Writer (Qwen3.8 GGUF)",
             category=CATEGORY,
             description="design / transparent: the official text-to-image rewriter turns a short request into the "
-                        "Figma-style JSON caption Ming Image was trained on (transparent adds the official RGBA "
-                        "prefix). layers: the official guided prompt turns a rough plan plus the image into the "
-                        "per-layer specification; 'layers' outputs the count the latent needs. The GGUF runs through "
-                        "llama.cpp from the start profile (same as the MV 2 prompt writer) and is stopped afterwards. "
-                        "enhance off, or no GGUF configured: the text is used as it is.",
+                        "Figma-style JSON caption Ming Image 0.2 was trained on (transparent adds the official RGBA "
+                        "prefix). layers / rigging: turns a rough plan plus the image into the per-layer "
+                        "specification (rigging guides 2D character-part separation); normalized xyxy bounding-box "
+                        "specs pass through verbatim without rewriting. 'layers' outputs the count the latent needs. "
+                        "The GGUF runs through llama.cpp from the start profile (same as the MV 2 prompt writer) and "
+                        "is stopped afterwards. enhance off, or no GGUF configured: the text is used as it is.",
             inputs=[
                 io.Combo.Input("task", options=TASKS, default="design"),
                 io.String.Input("text", multiline=True, default="",
-                                tooltip="design/transparent: what to create. layers: optional rough plan (one line per "
-                                        "layer, front-most first); empty = only the layer count."),
+                                tooltip="design/transparent: what to create. layers/rigging: optional rough plan "
+                                        "(one line per layer, front-most first) or Ming 0.2 normalized xyxy boxes "
+                                        "([x1, y1, x2, y2]); empty = only the layer count."),
                 io.Boolean.Input("enhance", default=True, tooltip="Let Qwen3.8 27B write the prompt (official pipeline)."),
                 io.Int.Input("layers", default=4, min=1, max=MAX_LAYERS,
                              tooltip="layers: number of layers when the plan does not state one."),
@@ -121,11 +124,11 @@ class DaWMingPromptWriter(io.ComfyNode):
 
     @classmethod
     def execute(cls, task, text, enhance, layers, seed, max_tokens, image=None, width=0, height=0) -> io.NodeOutput:
-        if task == "layers" and enhance and image is None:
-            logging.warning("%s layers: no image connected, the plan is used without the enhancer", TAG)
+        if task in ("layers", "rigging") and enhance and image is None:
+            logging.warning("%s %s: no image connected, the plan is used without the enhancer", TAG, task)
 
         def rewrite(user, system, accept):
-            return cls._rewrite(user, system, image if task == "layers" else None, seed, max_tokens, accept)
+            return cls._rewrite(user, system, image if task in ("layers", "rigging") else None, seed, max_tokens, accept)
 
         prompt, count = resolve_prompt(
             task, text, enhance, layers, rewrite=rewrite, has_image=image is not None, width=width, height=height,

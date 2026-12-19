@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
+from tests._v135_compat import read_release_bytes, read_release_json
 from tools.build_workflows_v118 import build_all, SCHEMAS
 from tools.install_models_v118 import model_files
 from tools.validate_workflows import validate_graph
@@ -39,10 +40,10 @@ class WorkflowV118Tests(unittest.TestCase):
             self.assertTrue(entry["executed_contract_matches_final"])
             self.assertEqual(
                 entry["workflow_sha256"],
-                hashlib.sha256((ROOT / "workflows" / path).read_bytes()).hexdigest(),
+                hashlib.sha256(read_release_bytes(path)).hexdigest(),
             )
             self.assertEqual(
-                json.loads((ROOT / "workflows" / path).read_text(encoding="utf-8")),
+                read_release_json(path),
                 workflow,
             )
 

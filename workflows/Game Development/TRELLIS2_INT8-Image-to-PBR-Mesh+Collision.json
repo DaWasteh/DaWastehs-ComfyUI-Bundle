@@ -1,8 +1,8 @@
 {
-  "id": "417dc985-5a58-58ed-888a-b53e187556af",
+  "id": "fc4c7405-05ab-5efa-8fc2-89da2684b2b7",
   "revision": 0,
-  "last_node_id": 391,
-  "last_link_id": 1322,
+  "last_node_id": 447,
+  "last_link_id": 1326,
   "nodes": [
     {
       "id": 91,
@@ -67,117 +67,6 @@
       }
     },
     {
-      "id": 207,
-      "type": "PreviewImage",
-      "pos": [
-        5120.0,
-        80.0
-      ],
-      "size": [
-        230,
-        270
-      ],
-      "flags": {},
-      "order": 56,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "link": 940
-        }
-      ],
-      "outputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "links": [
-            1271
-          ]
-        }
-      ],
-      "title": "Metallic",
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0",
-        "Node name for S&R": "PreviewImage"
-      }
-    },
-    {
-      "id": 208,
-      "type": "PreviewImage",
-      "pos": [
-        5120.0,
-        400.0
-      ],
-      "size": [
-        230,
-        270
-      ],
-      "flags": {},
-      "order": 57,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "link": 941
-        }
-      ],
-      "outputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "links": [
-            1272
-          ]
-        }
-      ],
-      "title": "Roughness",
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0",
-        "Node name for S&R": "PreviewImage"
-      }
-    },
-    {
-      "id": 164,
-      "type": "PreviewImage",
-      "pos": [
-        4620.0,
-        1780.0
-      ],
-      "size": [
-        230,
-        270
-      ],
-      "flags": {},
-      "order": 55,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "link": 923
-        }
-      ],
-      "outputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "links": [
-            1270
-          ]
-        }
-      ],
-      "title": "Base Color",
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0",
-        "Node name for S&R": "PreviewImage"
-      }
-    },
-    {
       "id": 118,
       "type": "VAELoader",
       "pos": [
@@ -197,7 +86,7 @@
           "name": "VAE",
           "type": "VAE",
           "links": [
-            1317
+            1321
           ]
         }
       ],
@@ -227,7 +116,7 @@
       "type": "VaeDecodeTextureTrellis",
       "pos": [
         4120.0,
-        360.0
+        480.0
       ],
       "size": [
         230,
@@ -318,7 +207,7 @@
       "type": "GetMeshInfo",
       "pos": [
         4120.0,
-        200.0
+        320.0
       ],
       "size": [
         250,
@@ -427,8 +316,8 @@
       "id": 210,
       "type": "ApplyTextureToMesh",
       "pos": [
-        5120.0,
-        1360.0
+        5100.0,
+        80.0
       ],
       "size": [
         250,
@@ -446,31 +335,31 @@
         {
           "name": "base_color",
           "type": "IMAGE",
-          "link": 1270
+          "link": null
         },
         {
           "name": "metallic",
           "shape": 7,
           "type": "IMAGE",
-          "link": 1271
+          "link": null
         },
         {
           "name": "roughness",
           "shape": 7,
           "type": "IMAGE",
-          "link": 1272
+          "link": null
         },
         {
           "name": "occlusion",
           "shape": 7,
           "type": "IMAGE",
-          "link": 1268
+          "link": null
         },
         {
           "name": "normal_map",
           "shape": 7,
           "type": "IMAGE",
-          "link": 1269
+          "link": null
         }
       ],
       "outputs": [
@@ -492,8 +381,8 @@
       "id": 147,
       "type": "BakeTextureFromVoxel",
       "pos": [
-        4620.0,
-        1220.0
+        4600.0,
+        1660.0
       ],
       "size": [
         230,
@@ -532,23 +421,17 @@
         {
           "name": "base_color",
           "type": "IMAGE",
-          "links": [
-            923
-          ]
+          "links": []
         },
         {
           "name": "metallic",
           "type": "IMAGE",
-          "links": [
-            940
-          ]
+          "links": []
         },
         {
           "name": "roughness",
           "type": "IMAGE",
-          "links": [
-            941
-          ]
+          "links": []
         }
       ],
       "properties": {
@@ -607,8 +490,8 @@
       "id": 238,
       "type": "MeshSmoothNormals",
       "pos": [
-        4120.0,
-        1420.0
+        4600.0,
+        380.0
       ],
       "size": [
         270,
@@ -935,8 +818,8 @@
       "id": 119,
       "type": "VaeDecodeStructureTrellis2",
       "pos": [
-        3720.0,
-        1280.0
+        4120.0,
+        80.0
       ],
       "size": [
         260,
@@ -1255,8 +1138,8 @@
       "id": 233,
       "type": "BakeAmbientOcclusion",
       "pos": [
-        4620.0,
-        1540.0
+        5100.0,
+        460.0
       ],
       "size": [
         230,
@@ -1281,9 +1164,7 @@
         {
           "name": "occlusion",
           "type": "IMAGE",
-          "links": [
-            1044
-          ]
+          "links": []
         }
       ],
       "properties": {
@@ -1310,8 +1191,8 @@
       "id": 224,
       "type": "BakeNormalMapFromMesh",
       "pos": [
-        4620.0,
-        1360.0
+        5100.0,
+        280.0
       ],
       "size": [
         240,
@@ -1336,9 +1217,7 @@
         {
           "name": "normal_map",
           "type": "IMAGE",
-          "links": [
-            1017
-          ]
+          "links": []
         }
       ],
       "properties": {
@@ -1358,85 +1237,11 @@
       }
     },
     {
-      "id": 226,
-      "type": "PreviewImage",
-      "pos": [
-        5120.0,
-        720.0
-      ],
-      "size": [
-        230,
-        270
-      ],
-      "flags": {},
-      "order": 58,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "link": 1017
-        }
-      ],
-      "outputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "links": [
-            1269
-          ]
-        }
-      ],
-      "title": "Normal",
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0",
-        "Node name for S&R": "PreviewImage"
-      }
-    },
-    {
-      "id": 235,
-      "type": "PreviewImage",
-      "pos": [
-        5120.0,
-        1040.0
-      ],
-      "size": [
-        230,
-        270
-      ],
-      "flags": {},
-      "order": 59,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "link": 1044
-        }
-      ],
-      "outputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "links": [
-            1268
-          ]
-        }
-      ],
-      "title": "Ambiant Occlusion",
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0",
-        "Node name for S&R": "PreviewImage"
-      }
-    },
-    {
       "id": 241,
       "type": "RemeshMesh",
       "pos": [
         4120.0,
-        500.0
+        620.0
       ],
       "size": [
         390,
@@ -1501,7 +1306,7 @@
       "type": "DecimateMesh",
       "pos": [
         4120.0,
-        840.0
+        960.0
       ],
       "size": [
         390,
@@ -1554,8 +1359,8 @@
       "id": 196,
       "type": "UnwrapMesh",
       "pos": [
-        4620.0,
-        680.0
+        4600.0,
+        1100.0
       ],
       "size": [
         260,
@@ -1587,7 +1392,8 @@
             900,
             935,
             1066,
-            1069
+            1069,
+            1318
           ]
         }
       ],
@@ -1629,7 +1435,7 @@
           "name": "VAE",
           "type": "VAE",
           "links": [
-            1318
+            1322
           ]
         }
       ],
@@ -1704,7 +1510,7 @@
       "type": "VaeDecodeShapeTrellis",
       "pos": [
         4120.0,
-        80.0
+        200.0
       ],
       "size": [
         270,
@@ -1812,8 +1618,8 @@
       "id": 260,
       "type": "MeshSmoothNormals",
       "pos": [
-        5120.0,
-        1560.0
+        5100.0,
+        700.0
       ],
       "size": [
         270,
@@ -1834,7 +1640,7 @@
           "name": "mesh",
           "type": "MESH",
           "links": [
-            1176
+            1319
           ]
         }
       ],
@@ -1855,8 +1661,8 @@
       "id": 285,
       "type": "MeshToFile3D",
       "pos": [
-        5120.0,
-        1680.0
+        5100.0,
+        1000.0
       ],
       "size": [
         230,
@@ -1869,7 +1675,7 @@
         {
           "name": "mesh",
           "type": "MESH",
-          "link": 1176
+          "link": 1320
         }
       ],
       "outputs": [
@@ -2115,7 +1921,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            1319
+            1323
           ]
         }
       ],
@@ -2147,8 +1953,8 @@
       "id": 322,
       "type": "Save3DAdvanced",
       "pos": [
-        5120.0,
-        1760.0
+        5100.0,
+        1080.0
       ],
       "size": [
         1660,
@@ -2208,7 +2014,7 @@
         "ver": "0.33.0"
       },
       "widgets_values": [
-        "GameDev/TRELLIS2/PBR-Collision/asset",
+        "TRELLIS2/pbr_asset",
         "",
         1024,
         1024
@@ -2265,7 +2071,7 @@
       "type": "GetMeshInfo",
       "pos": [
         4120.0,
-        960.0
+        1080.0
       ],
       "size": [
         250,
@@ -2357,8 +2163,8 @@
       "type": "DaWCollisionProxy",
       "title": "ECHTE COLLISION · CPU / Godot 4",
       "pos": [
-        4120.0,
-        1120.0
+        4600.0,
+        80.0
       ],
       "size": [
         420,
@@ -2455,8 +2261,8 @@
       "type": "PreviewAny",
       "title": "COLLISION REPORT · Pfad / Dreiecke / Fallback",
       "pos": [
-        4620.0,
-        80.0
+        4600.0,
+        500.0
       ],
       "size": [
         420,
@@ -2489,8 +2295,8 @@
       "type": "MeshToFile3D",
       "title": "Collision→GLB",
       "pos": [
-        4620.0,
-        380.0
+        4600.0,
+        800.0
       ],
       "size": [
         420,
@@ -2525,8 +2331,8 @@
       "type": "Save3DAdvanced",
       "title": "COLLISION-MESH · separat vom Sichtmesh",
       "pos": [
-        4620.0,
-        920.0
+        4600.0,
+        1360.0
       ],
       "size": [
         420,
@@ -2625,15 +2431,109 @@
     },
     {
       "id": 331,
+      "type": "PrimitiveBoolean",
+      "title": "SCHALTER · PBR-TEXTUREN · True = Komplettes PBR-Mesh (Albedo/Normal/Rough/AO) | False = Nur Basis-Mesh (schnell)",
+      "pos": [
+        880.0,
+        1360.0
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 331,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            1317
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        true
+      ]
+    },
+    {
+      "id": 332,
+      "type": "ComfySwitchNode",
+      "title": "WEICHE · Basis-Mesh / PBR-Mesh",
+      "pos": [
+        5100.0,
+        820.0
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 332,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "link": 1317,
+          "widget": {
+            "name": "switch"
+          }
+        },
+        {
+          "name": "on_false",
+          "type": "MESH",
+          "link": 1318,
+          "shape": 7
+        },
+        {
+          "name": "on_true",
+          "type": "MESH",
+          "link": 1319,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "MESH",
+          "links": [
+            1320
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 333,
       "type": "MarkdownNote",
-      "title": "START HIER · TRELLIS2 / PBR-Collision",
+      "title": "START HIER · TRELLIS 2 INT8 · Basis-Mesh & PBR-Mesh + Collision (Kombi)",
       "pos": [
         40.0,
         80.0
       ],
       "size": [
         680,
-        798
+        320
       ],
       "flags": {},
       "order": 0,
@@ -2644,22 +2544,22 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "Ein statisches Asset pro Lauf. Shape erzeugt untexturierte Geometrie; PBR zusätzlich Base Color, Metallic/Roughness, Normal und AO. 1024³ statt ungeprüftem 1536³; AMD-sicherer 256³-UDF-Remesh, QEF AUS, midpoint, maximal 12.000 Sichtmesh-Dreiecke. Textur 1024px. Frei einstellbar, aber höhere Budgets erst separat testen.\n\nBild: vollständiges einzelnes Objekt, ruhiges Licht, keine Nachbarobjekte. Vorhandene Alpha-Maske: Background-Switch ausschalten; sonst BiRefNet. MultiView: eigener MultiView-Checkpoint, Front/links/hinten/rechts in 90°-Abständen, gleiche Skala, schwarzer Hintergrund, FOV 20° für kalibrierte Render. Unbenötigte Ansichten am Conditioning-Eingang TRENNEN. Das sind Anforderungen an deine Eingabebilder, keine automatisch geprüften Kamera-/Skalengarantien. Kein beliebiges Fotobatch, keine erfundene Mehransicht!\n\nCollision: separates CPU-Convex-Hull oder Box, max. 128 Vertices; zu komplexe Hüllen fallen ausdrücklich auf eine konservative Box zurück. Ergebnis enthält GLB plus echte Godot-4-.tscn mit CollisionShape3D und StaticBody3D/RigidBody3D. Das Sichtmesh selbst bleibt ohne Rig.\n\nEine konvexe Hülle verschließt Türen/Innenräume und Zwischenräume von Beinen. Nur für massive Props, nicht begehbare Gebäude oder artikulierte Figuren. Solche Assets brauchen manuelle Compound-Collider. Keine automatische Physiksimulation aus einem Foto. Achsen/Einheiten bleiben erhalten; Maßstab und Sichtmesh-Ausrichtung vor Nutzung prüfen. RigidBody-Masse ist manuell, nicht aus dem Bild geschätzt.\n\nRODENT: Nerdy Rodent; DaWasteh-Touch: zentrale GPU-Wahl, Timer, Parameterreferenz, klare Eingaben und getrennte Spielausgaben. Pixaroma-Vorlagen geprüft; neuraler Graph und AMD-Remesh stammen aus dem gepinnten offiziellen Core-Template/v0.9.7. MIT-Gewichte; DINOv3 unter Meta-Lizenz. GPU0 R9700, keine Gaming-GPU nötig."
+        "### Kombiworkflow: TRELLIS 2 Basis-Mesh · PBR-Texturierung · Collision Proxy\n- **SCHALTER · PBR-TEXTUREN (`True`/`False`)**: `True` = komplettes PBR-GLB; `False` = schnelles un-texturiertes Basis-Mesh + Collision-Proxy.\n- Bei `False` wird die komplette TRELLIS2-Texture-Stage faul übersprungen."
       ]
     },
     {
-      "id": 332,
+      "id": 334,
       "type": "PixaromaRunTimer",
       "pos": [
         40.0,
-        920.0
+        440.0
       ],
       "size": [
         226,
         136
       ],
       "flags": {},
-      "order": 331,
+      "order": 333,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2681,18 +2581,18 @@
       "bgcolor": "#2a2a2a"
     },
     {
-      "id": 333,
+      "id": 392,
       "type": "MarkdownNote",
       "pos": [
-        6940.0,
+        6920.0,
         80.0
       ],
       "size": [
-        680,
-        1040
+        390,
+        447
       ],
       "flags": {},
-      "order": 332,
+      "order": 334,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2704,24 +2604,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · KSampler · Node 3\n\n**Zweck:** Uses the provided model, positive and negative conditioning to denoise the latent image.\n\n**Einstellbare Werte**\n- `seed` = `56` — The random seed used for creating the noise. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `seed_control_after_generate` = `fixed` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n- `steps` = `12` — The number of steps used in the denoising process. Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n- `cfg` = `7.5` — The Classifier-Free Guidance scale balances creativity and adherence to the prompt. Higher values result in images more closely matching the prompt however too high values will ne… Höher folgt der Vorgabe stärker, kann unnatürlich/übersättigt wirken; niedriger lässt mehr Freiheit.\n- `sampler_name` = `euler` — The algorithm used when sampling, this can affect the quality, speed, and style of the generated output. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `scheduler` = `normal` — The scheduler controls how noise is gradually removed to form the image. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `denoise` = `1` — The amount of denoising applied, lower values will maintain the structure of the initial image allowing for image to image sampling. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n\n**Eingänge**\n- `model` (MODEL, Link 962): The model used for denoising the input latent.\n- `positive` (CONDITIONING, Link 1309): The conditioning describing the attributes you want to include in the image.\n- `negative` (CONDITIONING, Link 1311): The conditioning describing the attributes you want to exclude from the image.\n- `latent_image` (LATENT, Link 509): The latent image to denoise.\n\n**Ausgänge**\n- `LATENT` (LATENT, 1 Verbindung(en)): The denoised latent."
+        "# Erklärung · KSampler · Node 3\n\n**Zweck:** Uses the provided model, positive and negative conditioning to denoise the latent image.\n\n**Einstellbare Werte**\n- `seed` = `56` — The random seed used for creating the noise. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `seed_control_after_generate` = `fixed` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n- `steps` = `12` — The number of steps used in the denoising process. Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n- `cfg` = `7.5` — The Classifier-Free Guidance scale balances creativity and adherence to the prompt. Higher values result in images more closely matching the prompt however too high values will ne… Höher folgt der Vorgabe stärker, kann unnatürlich/übersättigt wirken; niedriger lässt mehr Freiheit.\n- `sampler_name` = `euler` — The algorithm used when sampling, this can affect the quality, speed, and style of the generated output. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `scheduler` = `normal` — The scheduler controls how noise is gradually removed to form the image. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `denoise` = `1` — The amount of denoising applied, lower values will maintain the structure of the initial image allowing for image to image sampling. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n\n**Eingänge**\n- `model` (MODEL, Link 962): The model used for denoising the input latent.\n- `positive` (CONDITIONING, Link 1309): The conditioning describing the attributes you want to include in the image.\n- `negative` (CONDITIONING, Link 1311): The conditioning describing the attributes you want to exclude from the image.\n- `latent_image` (LATENT, Link 509): The latent image to denoise.\n\n**Ausgänge**\n- `LATENT` (LATENT, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 334,
+      "id": 393,
       "type": "MarkdownNote",
       "pos": [
-        6940.0,
-        1160.0
+        6920.0,
+        560.0
       ],
       "size": [
-        680,
-        1040
+        390,
+        447
       ],
       "flags": {},
-      "order": 333,
+      "order": 335,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2733,24 +2633,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · KSampler · Node 12\n\n**Zweck:** Uses the provided model, positive and negative conditioning to denoise the latent image.\n\n**Einstellbare Werte**\n- `seed` = `43` — The random seed used for creating the noise. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `seed_control_after_generate` = `fixed` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n- `steps` = `12` — The number of steps used in the denoising process. Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n- `cfg` = `1` — The Classifier-Free Guidance scale balances creativity and adherence to the prompt. Higher values result in images more closely matching the prompt however too high values will ne… Höher folgt der Vorgabe stärker, kann unnatürlich/übersättigt wirken; niedriger lässt mehr Freiheit.\n- `sampler_name` = `euler` — The algorithm used when sampling, this can affect the quality, speed, and style of the generated output. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `scheduler` = `normal` — The scheduler controls how noise is gradually removed to form the image. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `denoise` = `1` — The amount of denoising applied, lower values will maintain the structure of the initial image allowing for image to image sampling. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n\n**Eingänge**\n- `model` (MODEL, Link 1299): The model used for denoising the input latent.\n- `positive` (CONDITIONING, Link 585): The conditioning describing the attributes you want to include in the image.\n- `negative` (CONDITIONING, Link 586): The conditioning describing the attributes you want to exclude from the image.\n- `latent_image` (LATENT, Link 587): The latent image to denoise.\n\n**Ausgänge**\n- `LATENT` (LATENT, 1 Verbindung(en)): The denoised latent."
+        "# Erklärung · KSampler · Node 12\n\n**Zweck:** Uses the provided model, positive and negative conditioning to denoise the latent image.\n\n**Einstellbare Werte**\n- `seed` = `43` — The random seed used for creating the noise. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `seed_control_after_generate` = `fixed` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n- `steps` = `12` — The number of steps used in the denoising process. Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n- `cfg` = `1` — The Classifier-Free Guidance scale balances creativity and adherence to the prompt. Higher values result in images more closely matching the prompt however too high values will ne… Höher folgt der Vorgabe stärker, kann unnatürlich/übersättigt wirken; niedriger lässt mehr Freiheit.\n- `sampler_name` = `euler` — The algorithm used when sampling, this can affect the quality, speed, and style of the generated output. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `scheduler` = `normal` — The scheduler controls how noise is gradually removed to form the image. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `denoise` = `1` — The amount of denoising applied, lower values will maintain the structure of the initial image allowing for image to image sampling. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n\n**Eingänge**\n- `model` (MODEL, Link 1299): The model used for denoising the input latent.\n- `positive` (CONDITIONING, Link 585): The conditioning describing the attributes you want to include in the image.\n- `negative` (CONDITIONING, Link 586): The conditioning describing the attributes you want to exclude from the image.\n- `latent_image` (LATENT, Link 587): The latent image to denoise.\n\n**Ausgänge**\n- `LATENT` (LATENT, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 335,
+      "id": 394,
       "type": "MarkdownNote",
       "pos": [
-        6940.0,
-        2240.0
+        6920.0,
+        1040.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 334,
+      "order": 336,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2768,18 +2668,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 336,
+      "id": 395,
       "type": "MarkdownNote",
       "pos": [
-        6940.0,
-        2900.0
+        6920.0,
+        1380.0
       ],
       "size": [
-        680,
-        1040
+        390,
+        447
       ],
       "flags": {},
-      "order": 335,
+      "order": 337,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2791,24 +2691,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · KSampler · Node 18\n\n**Zweck:** Uses the provided model, positive and negative conditioning to denoise the latent image.\n\n**Einstellbare Werte**\n- `seed` = `42` — The random seed used for creating the noise. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `seed_control_after_generate` = `fixed` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n- `steps` = `20` — The number of steps used in the denoising process. Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n- `cfg` = `7.5` — The Classifier-Free Guidance scale balances creativity and adherence to the prompt. Higher values result in images more closely matching the prompt however too high values will ne… Höher folgt der Vorgabe stärker, kann unnatürlich/übersättigt wirken; niedriger lässt mehr Freiheit.\n- `sampler_name` = `euler` — The algorithm used when sampling, this can affect the quality, speed, and style of the generated output. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `scheduler` = `normal` — The scheduler controls how noise is gradually removed to form the image. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `denoise` = `1` — The amount of denoising applied, lower values will maintain the structure of the initial image allowing for image to image sampling. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n\n**Eingänge**\n- `model` (MODEL, Link 966): The model used for denoising the input latent.\n- `positive` (CONDITIONING, Link 539): The conditioning describing the attributes you want to include in the image.\n- `negative` (CONDITIONING, Link 540): The conditioning describing the attributes you want to exclude from the image.\n- `latent_image` (LATENT, Link 541): The latent image to denoise.\n\n**Ausgänge**\n- `LATENT` (LATENT, 1 Verbindung(en)): The denoised latent."
+        "# Erklärung · KSampler · Node 18\n\n**Zweck:** Uses the provided model, positive and negative conditioning to denoise the latent image.\n\n**Einstellbare Werte**\n- `seed` = `42` — The random seed used for creating the noise. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `seed_control_after_generate` = `fixed` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n- `steps` = `20` — The number of steps used in the denoising process. Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n- `cfg` = `7.5` — The Classifier-Free Guidance scale balances creativity and adherence to the prompt. Higher values result in images more closely matching the prompt however too high values will ne… Höher folgt der Vorgabe stärker, kann unnatürlich/übersättigt wirken; niedriger lässt mehr Freiheit.\n- `sampler_name` = `euler` — The algorithm used when sampling, this can affect the quality, speed, and style of the generated output. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `scheduler` = `normal` — The scheduler controls how noise is gradually removed to form the image. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `denoise` = `1` — The amount of denoising applied, lower values will maintain the structure of the initial image allowing for image to image sampling. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n\n**Eingänge**\n- `model` (MODEL, Link 966): The model used for denoising the input latent.\n- `positive` (CONDITIONING, Link 539): The conditioning describing the attributes you want to include in the image.\n- `negative` (CONDITIONING, Link 540): The conditioning describing the attributes you want to exclude from the image.\n- `latent_image` (LATENT, Link 541): The latent image to denoise.\n\n**Ausgänge**\n- `LATENT` (LATENT, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 337,
+      "id": 396,
       "type": "MarkdownNote",
       "pos": [
-        6940.0,
-        3980.0
+        6920.0,
+        1860.0
       ],
       "size": [
-        680,
-        1040
+        390,
+        447
       ],
       "flags": {},
-      "order": 336,
+      "order": 338,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2820,28 +2720,28 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · KSampler · Node 23\n\n**Zweck:** Uses the provided model, positive and negative conditioning to denoise the latent image.\n\n**Einstellbare Werte**\n- `seed` = `42` — The random seed used for creating the noise. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `seed_control_after_generate` = `fixed` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n- `steps` = `12` — The number of steps used in the denoising process. Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n- `cfg` = `7.5` — The Classifier-Free Guidance scale balances creativity and adherence to the prompt. Higher values result in images more closely matching the prompt however too high values will ne… Höher folgt der Vorgabe stärker, kann unnatürlich/übersättigt wirken; niedriger lässt mehr Freiheit.\n- `sampler_name` = `euler` — The algorithm used when sampling, this can affect the quality, speed, and style of the generated output. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `scheduler` = `simple` — The scheduler controls how noise is gradually removed to form the image. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `denoise` = `1` — The amount of denoising applied, lower values will maintain the structure of the initial image allowing for image to image sampling. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n\n**Eingänge**\n- `model` (MODEL, Link 1108): The model used for denoising the input latent.\n- `positive` (CONDITIONING, Link 567): The conditioning describing the attributes you want to include in the image.\n- `negative` (CONDITIONING, Link 568): The conditioning describing the attributes you want to exclude from the image.\n- `latent_image` (LATENT, Link 569): The latent image to denoise.\n\n**Ausgänge**\n- `LATENT` (LATENT, 2 Verbindung(en)): The denoised latent."
+        "# Erklärung · KSampler · Node 23\n\n**Zweck:** Uses the provided model, positive and negative conditioning to denoise the latent image.\n\n**Einstellbare Werte**\n- `seed` = `42` — The random seed used for creating the noise. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `seed_control_after_generate` = `fixed` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n- `steps` = `12` — The number of steps used in the denoising process. Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n- `cfg` = `7.5` — The Classifier-Free Guidance scale balances creativity and adherence to the prompt. Higher values result in images more closely matching the prompt however too high values will ne… Höher folgt der Vorgabe stärker, kann unnatürlich/übersättigt wirken; niedriger lässt mehr Freiheit.\n- `sampler_name` = `euler` — The algorithm used when sampling, this can affect the quality, speed, and style of the generated output. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `scheduler` = `simple` — The scheduler controls how noise is gradually removed to form the image. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `denoise` = `1` — The amount of denoising applied, lower values will maintain the structure of the initial image allowing for image to image sampling. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n\n**Eingänge**\n- `model` (MODEL, Link 1108): The model used for denoising the input latent.\n- `positive` (CONDITIONING, Link 567): The conditioning describing the attributes you want to include in the image.\n- `negative` (CONDITIONING, Link 568): The conditioning describing the attributes you want to exclude from the image.\n- `latent_image` (LATENT, Link 569): The latent image to denoise.\n\n**Ausgänge**\n- `LATENT` (LATENT, 2 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 338,
+      "id": 397,
       "type": "MarkdownNote",
       "pos": [
-        6940.0,
-        5060.0
+        6920.0,
+        2340.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 337,
+      "order": 339,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · EmptyTrellis2LatentStructure · Node 87",
+      "title": "Erklärung · Empty Trellis2 Latent Structure · Node 87",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
@@ -2849,28 +2749,28 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · EmptyTrellis2LatentStructure · Node 87\n\n**Zweck:** Erzeugt, kombiniert oder transformiert Daten im Latent-Raum vor Sampling oder Decoding.\n\n**Einstellbare Werte**\n- `batch_size` = `1` — The number of latent images in the batch. Höher verarbeitet mehr Beispiele parallel und braucht mehr VRAM; niedriger spart Speicher.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `LATENT` (LATENT, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Empty Trellis2 Latent Structure · Node 87\n\n**Zweck:** Erzeugt, kombiniert oder transformiert Daten im Latent-Raum vor Sampling oder Decoding.\n\n**Einstellbare Werte**\n- `batch_size` = `1` — The number of latent images in the batch. Höher verarbeitet mehr Beispiele parallel und braucht mehr VRAM; niedriger spart Speicher.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `LATENT` (LATENT, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 339,
+      "id": 398,
       "type": "MarkdownNote",
       "pos": [
-        6940.0,
-        5720.0
+        6920.0,
+        2680.0
       ],
       "size": [
-        680,
-        622
+        390,
+        362
       ],
       "flags": {},
-      "order": 338,
+      "order": 340,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · Trellis2ShapeStage · Node 91",
+      "title": "Erklärung · Trellis2 Shape Stage · Node 91",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
@@ -2878,28 +2778,28 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Trellis2ShapeStage · Node 91\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `Trellis2ShapeStage` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `positive` (CONDITIONING, Link 1310): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `negative` (CONDITIONING, Link 1312): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `voxel` (VOXEL, Link 636): Dense structure voxel from VaeDecodeStructureTrellis2.\n\n**Ausgänge**\n- `positive` (CONDITIONING, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `negative` (CONDITIONING, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `LATENT` (LATENT, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Trellis2 Shape Stage · Node 91\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `Trellis2ShapeStage` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `positive` (CONDITIONING, Link 1310): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `negative` (CONDITIONING, Link 1312): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `voxel` (VOXEL, Link 636): Dense structure voxel from VaeDecodeStructureTrellis2.\n\n**Ausgänge**\n- `positive` (CONDITIONING, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `negative` (CONDITIONING, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `LATENT` (LATENT, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 340,
+      "id": 399,
       "type": "MarkdownNote",
       "pos": [
-        6940.0,
-        6380.0
+        6920.0,
+        3080.0
       ],
       "size": [
-        680,
-        620
+        390,
+        328
       ],
       "flags": {},
-      "order": 339,
+      "order": 341,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · VaeDecodeShapeTrellis · Node 92",
+      "title": "Erklärung · Trellis2 VAE Decode Shape · Node 92",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
@@ -2907,28 +2807,28 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · VaeDecodeShapeTrellis · Node 92\n\n**Zweck:** Dekodiert Latents mit dem VAE zu sicht- oder hörbaren Mediendaten.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `samples` (LATENT, Link 551): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `vae` (VAE, Link 1266): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `mesh` (MESH, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `shape_subdivides` (SHAPE_SUBDIVIDES, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Trellis2 VAE Decode Shape · Node 92\n\n**Zweck:** Dekodiert Latents mit dem VAE zu sicht- oder hörbaren Mediendaten.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `samples` (LATENT, Link 551): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `vae` (VAE, Link 1266): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `mesh` (MESH, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `shape_subdivides` (SHAPE_SUBDIVIDES, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 341,
+      "id": 400,
       "type": "MarkdownNote",
       "pos": [
-        6940.0,
-        7040.0
+        6920.0,
+        3440.0
       ],
       "size": [
-        680,
-        620
+        390,
+        328
       ],
       "flags": {},
-      "order": 340,
+      "order": 342,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · VaeDecodeTextureTrellis · Node 93",
+      "title": "Erklärung · Trellis2 VAE Decode Texture · Node 93",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
@@ -2936,24 +2836,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · VaeDecodeTextureTrellis · Node 93\n\n**Zweck:** Dekodiert Latents mit dem VAE zu sicht- oder hörbaren Mediendaten.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `samples` (LATENT, Link 556): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `vae` (VAE, Link 632): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `shape_subdivides` (SHAPE_SUBDIVIDES, Link 558): Shape information used to guide higher-detail reconstruction during decoding. Helps preserve structure consistency at higher resolutions.\n\n**Ausgänge**\n- `voxel_colors` (VOXEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Trellis2 VAE Decode Texture · Node 93\n\n**Zweck:** Dekodiert Latents mit dem VAE zu sicht- oder hörbaren Mediendaten.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `samples` (LATENT, Link 556): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `vae` (VAE, Link 632): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `shape_subdivides` (SHAPE_SUBDIVIDES, Link 558): Shape information used to guide higher-detail reconstruction during decoding. Helps preserve structure consistency at higher resolutions.\n\n**Ausgänge**\n- `voxel_colors` (VOXEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 342,
+      "id": 401,
       "type": "MarkdownNote",
       "pos": [
-        6940.0,
-        7700.0
+        6920.0,
+        3800.0
       ],
       "size": [
-        680,
-        666
+        390,
+        379
       ],
       "flags": {},
-      "order": 341,
+      "order": 343,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -2971,22 +2871,22 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 343,
+      "id": 402,
       "type": "MarkdownNote",
       "pos": [
-        6940.0,
-        8400.0
+        6920.0,
+        4220.0
       ],
       "size": [
-        680,
-        622
+        390,
+        362
       ],
       "flags": {},
-      "order": 342,
+      "order": 344,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · Trellis2TextureStage · Node 98",
+      "title": "Erklärung · Trellis2 Texture Stage · Node 98",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
@@ -2994,24 +2894,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Trellis2TextureStage · Node 98\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `Trellis2TextureStage` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `positive` (CONDITIONING, Link 582): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `negative` (CONDITIONING, Link 583): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `shape_latent` (LATENT, Link 584): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `positive` (CONDITIONING, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `negative` (CONDITIONING, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `LATENT` (LATENT, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Trellis2 Texture Stage · Node 98\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `Trellis2TextureStage` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `positive` (CONDITIONING, Link 582): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `negative` (CONDITIONING, Link 583): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `shape_latent` (LATENT, Link 584): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `positive` (CONDITIONING, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `negative` (CONDITIONING, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `LATENT` (LATENT, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 344,
+      "id": 403,
       "type": "MarkdownNote",
       "pos": [
-        6940.0,
-        9060.0
+        6920.0,
+        4620.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 343,
+      "order": 345,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3029,18 +2929,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 345,
+      "id": 404,
       "type": "MarkdownNote",
       "pos": [
-        6940.0,
-        9720.0
+        6920.0,
+        4960.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 344,
+      "order": 346,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3058,18 +2958,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 346,
+      "id": 405,
       "type": "MarkdownNote",
       "pos": [
-        6940.0,
-        10380.0
+        7400.0,
+        80.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 345,
+      "order": 347,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3087,22 +2987,22 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 347,
+      "id": 406,
       "type": "MarkdownNote",
       "pos": [
-        7700.0,
-        80.0
+        7400.0,
+        420.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 346,
+      "order": 348,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · VaeDecodeStructureTrellis2 · Node 119",
+      "title": "Erklärung · Trellis2 VAE Decode Structure · Node 119",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
@@ -3110,24 +3010,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · VaeDecodeStructureTrellis2 · Node 119\n\n**Zweck:** Dekodiert Latents mit dem VAE zu sicht- oder hörbaren Mediendaten.\n\n**Einstellbare Werte**\n- `resolution` = `32` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- `samples` (LATENT, Link 633): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `vae` (VAE, Link 1253): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `voxel` (VOXEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Trellis2 VAE Decode Structure · Node 119\n\n**Zweck:** Dekodiert Latents mit dem VAE zu sicht- oder hörbaren Mediendaten.\n\n**Einstellbare Werte**\n- `resolution` = `32` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- `samples` (LATENT, Link 633): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `vae` (VAE, Link 1253): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `voxel` (VOXEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 348,
+      "id": 407,
       "type": "MarkdownNote",
       "pos": [
-        7700.0,
-        740.0
+        7400.0,
+        780.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 347,
+      "order": 349,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3145,18 +3045,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 349,
+      "id": 408,
       "type": "MarkdownNote",
       "pos": [
-        7700.0,
-        1400.0
+        7400.0,
+        1140.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 348,
+      "order": 350,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3174,18 +3074,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 350,
+      "id": 409,
       "type": "MarkdownNote",
       "pos": [
-        7700.0,
-        2060.0
+        7400.0,
+        1480.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 349,
+      "order": 351,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3203,18 +3103,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 351,
+      "id": 410,
       "type": "MarkdownNote",
       "pos": [
-        7700.0,
-        2720.0
+        7400.0,
+        1820.0
       ],
       "size": [
-        680,
-        710
+        390,
+        379
       ],
       "flags": {},
-      "order": 350,
+      "order": 352,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3226,53 +3126,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Bake Texture From Voxel · Node 147\n\n**Zweck:** Bakes PBR textures onto the mesh's existing UV layout (trilinear-sample the sparse voxel volume). Does NOT unwrap — connect a UV unwrap node upstream. Outputs base_color + metallic/roughness grayscale IMAGEs (black if no PBR); feed them to ApplyTextureToMesh (SAME mesh) for SaveGLB.\n\n**Einstellbare Werte**\n- `texture_size` = `1024` — Square UV atlas resolution. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n\n**Eingänge**\n- `mesh` (MESH, Link 900): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `voxel_colors` (VOXEL, Link 725): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `reference_mesh` (MESH, Link 1167): Optional dense pre-decimation mesh; back-projects each texel onto its true surface before sampling, removing faceted baking on coarse meshes.\n- `texture_size` (INT, Link 1186): Square UV atlas resolution.\n\n**Ausgänge**\n- `base_color` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `metallic` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `roughness` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Bake Texture From Voxel · Node 147\n\n**Zweck:** Bakes PBR textures onto the mesh's existing UV layout (trilinear-sample the sparse voxel volume). Does NOT unwrap — connect a UV unwrap node upstream. Outputs base_color + metallic/roughness grayscale IMAGEs (black if no PBR); feed them to ApplyTextureToMesh (SAME mesh) for SaveGLB.\n\n**Einstellbare Werte**\n- `texture_size` = `1024` — Square UV atlas resolution. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n\n**Eingänge**\n- `mesh` (MESH, Link 900): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `voxel_colors` (VOXEL, Link 725): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `reference_mesh` (MESH, Link 1167): Optional dense pre-decimation mesh; back-projects each texel onto its true surface before sampling, removing faceted baking on coarse meshes.\n- `texture_size` (INT, Link 1186): Square UV atlas resolution.\n\n**Ausgänge**\n- `base_color` (IMAGE, nicht verbunden): Ergebnis dieses Nodes\n- `metallic` (IMAGE, nicht verbunden): Ergebnis dieses Nodes\n- `roughness` (IMAGE, nicht verbunden): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 352,
+      "id": 411,
       "type": "MarkdownNote",
       "pos": [
-        7700.0,
-        3480.0
+        7400.0,
+        2240.0
       ],
       "size": [
-        680,
-        620
+        390,
+        328
       ],
       "flags": {},
-      "order": 351,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · Base Color · Node 164",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 164,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · Base Color · Node 164\n\n**Zweck:** Preview the images without saving them to the ComfyUI output directory.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `images` (IMAGE, Link 923): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `images` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 353,
-      "type": "MarkdownNote",
-      "pos": [
-        7700.0,
-        4140.0
-      ],
-      "size": [
-        680,
-        622
-      ],
-      "flags": {},
-      "order": 352,
+      "order": 353,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3290,18 +3161,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 354,
+      "id": 412,
       "type": "MarkdownNote",
       "pos": [
-        7700.0,
-        4800.0
+        7400.0,
+        2600.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 353,
+      "order": 354,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3313,24 +3184,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Remove Background · Node 192\n\n**Zweck:** Generates a foreground mask to remove the background from an image using a background removal model.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `bg_removal_model` (BACKGROUND_REMOVAL, Link 887): Background removal model used to generate the mask\n- `image` (IMAGE, Link 888): Input image to remove the background from\n\n**Ausgänge**\n- `mask` (MASK, 1 Verbindung(en)): Generated foreground mask"
+        "# Erklärung · Remove Background · Node 192\n\n**Zweck:** Generates a foreground mask to remove the background from an image using a background removal model.\n\n**Einstellbare Werte**\n- `resolution` = `1024` — Square size the image is resized to before inference. Use the size the model was trained at, e.g. 1024 for BiRefNet and 2048 for BiRefNet_HR. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n\n**Eingänge**\n- `bg_removal_model` (BACKGROUND_REMOVAL, Link 887): Background removal model used to generate the mask\n- `image` (IMAGE, Link 888): Input image to remove the background from\n\n**Ausgänge**\n- `mask` (MASK, 1 Verbindung(en)): Generated foreground mask"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 355,
+      "id": 413,
       "type": "MarkdownNote",
       "pos": [
-        7700.0,
-        5460.0
+        7400.0,
+        2960.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 354,
+      "order": 355,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3348,18 +3219,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 356,
+      "id": 414,
       "type": "MarkdownNote",
       "pos": [
-        7700.0,
-        6120.0
+        7400.0,
+        3300.0
       ],
       "size": [
-        680,
-        798
+        390,
+        362
       ],
       "flags": {},
-      "order": 355,
+      "order": 356,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3371,24 +3242,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Unwrap Mesh UVs · Node 196\n\n**Zweck:** Generates a UV atlas: segments the surface into charts, parameterizes each, packs into a [0,1] atlas. Vertices on chart seams are duplicated (one copy per chart, same position, own UV), so the output mesh has more vertices than the input. Run after Remesh/Decimate, before texture baking.\n\n**Einstellbare Werte**\n- `segmenter` = `pec` — pec: fast parallel-edge-collapse charting on GPU. adaptive: CPU, slower. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `resolution` = `1024` — Target atlas resolution for texel-density auto-scale (0 = fit-to-content). Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `padding` = `4` — Texel padding between charts. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `weld_distance` = `0.0002` — Coincident-vert merge radius as a fraction of mesh extent (0 = auto). Raise to ~0.001 if you get per-triangle charts (unwelded input). Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n\n**Eingänge**\n- `mesh` (MESH, Link 1061): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `resolution` (INT, Link 1185): Target atlas resolution for texel-density auto-scale (0 = fit-to-content).\n\n**Ausgänge**\n- `mesh` (MESH, 4 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Unwrap Mesh UVs · Node 196\n\n**Zweck:** Generates a UV atlas: segments the surface into charts, parameterizes each, packs into a [0,1] atlas. Vertices on chart seams are duplicated (one copy per chart, same position, own UV), so the output mesh has more vertices than the input. Run after Remesh/Decimate, before texture baking.\n\n**Einstellbare Werte**\n- `segmenter` = `pec` — pec: fast parallel-edge-collapse charting on GPU. adaptive: CPU, slower. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `resolution` = `1024` — Target atlas resolution for texel-density auto-scale (0 = fit-to-content). Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `padding` = `4` — Texel padding between charts. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `weld_distance` = `0.0002` — Coincident-vert merge radius as a fraction of mesh extent (0 = auto). Raise to ~0.001 if you get per-triangle charts (unwelded input). Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n\n**Eingänge**\n- `mesh` (MESH, Link 1061): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `resolution` (INT, Link 1185): Target atlas resolution for texel-density auto-scale (0 = fit-to-content).\n\n**Ausgänge**\n- `mesh` (MESH, 5 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 357,
+      "id": 415,
       "type": "MarkdownNote",
       "pos": [
-        7700.0,
-        6960.0
+        7400.0,
+        3700.0
       ],
       "size": [
-        680,
-        622
+        390,
+        328
       ],
       "flags": {},
-      "order": 356,
+      "order": 357,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3406,18 +3277,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 358,
+      "id": 416,
       "type": "MarkdownNote",
       "pos": [
-        7700.0,
-        7620.0
+        7400.0,
+        4060.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 357,
+      "order": 358,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3435,76 +3306,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 359,
+      "id": 417,
       "type": "MarkdownNote",
       "pos": [
-        7700.0,
-        8280.0
+        7400.0,
+        4420.0
       ],
       "size": [
-        680,
-        620
-      ],
-      "flags": {},
-      "order": 358,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · Metallic · Node 207",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 207,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · Metallic · Node 207\n\n**Zweck:** Preview the images without saving them to the ComfyUI output directory.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `images` (IMAGE, Link 940): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `images` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 360,
-      "type": "MarkdownNote",
-      "pos": [
-        7700.0,
-        8940.0
-      ],
-      "size": [
-        680,
-        620
+        390,
+        379
       ],
       "flags": {},
       "order": 359,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · Roughness · Node 208",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 208,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · Roughness · Node 208\n\n**Zweck:** Preview the images without saving them to the ComfyUI output directory.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `images` (IMAGE, Link 941): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `images` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 361,
-      "type": "MarkdownNote",
-      "pos": [
-        8460.0,
-        80.0
-      ],
-      "size": [
-        680,
-        688
-      ],
-      "flags": {},
-      "order": 360,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3516,24 +3329,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Apply Texture to Mesh · Node 210\n\n**Zweck:** Attaches baked texture IMAGEs to a mesh's UV layout for SaveGLB. Feed the SAME mesh you baked\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `mesh` (MESH, Link 935): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `base_color` (IMAGE, Link 1270): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `metallic` (IMAGE, Link 1271): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `roughness` (IMAGE, Link 1272): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `occlusion` (IMAGE, Link 1268): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `normal_map` (IMAGE, Link 1269): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `mesh` (MESH, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Apply Texture to Mesh · Node 210\n\n**Zweck:** Attaches baked texture IMAGEs to a mesh's UV layout for SaveGLB. Feed the SAME mesh you baked\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `mesh` (MESH, Link 935): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `base_color` (IMAGE, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `metallic` (IMAGE, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `roughness` (IMAGE, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `occlusion` (IMAGE, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `normal_map` (IMAGE, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `mesh` (MESH, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 362,
+      "id": 418,
       "type": "MarkdownNote",
       "pos": [
-        8460.0,
-        800.0
+        7880.0,
+        80.0
       ],
       "size": [
-        680,
-        776
+        390,
+        345
       ],
       "flags": {},
-      "order": 361,
+      "order": 360,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3545,53 +3358,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Bake Normal Map from Mesh · Node 224\n\n**Zweck:** Bakes a tangent-space normal map (glTF/OpenGL +Y) from a high-poly mesh into a low-poly's UV layout, capturing detail lost during decimation. Feed the UV-unwrapped low_poly and the high_poly it was decimated from. Outputs an image for Apply Texture To Mesh's normal_map input.\n\n**Einstellbare Werte**\n- `resolution` = `1024` — resolution Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `cage_distance` = `0.05` — Surface search band, as a fraction of the bounding box diagonal. Raise for wrong/missing patches under heavy decimation; lower if it grabs across gaps. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `ignore_backfaces` = `True` — Skip high-poly surfaces facing away from the texel, so crevices/enclosed spaces don't grab the opposite wall. Disable only if the high-poly winding is inconsistent. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `low_poly` (MESH, Link 1066): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `high_poly` (MESH, Link 1274): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `normal_map` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Bake Normal Map from Mesh · Node 224\n\n**Zweck:** Bakes a tangent-space normal map (glTF/OpenGL +Y) from a high-poly mesh into a low-poly's UV layout, capturing detail lost during decimation. Feed the UV-unwrapped low_poly and the high_poly it was decimated from. Outputs an image for Apply Texture To Mesh's normal_map input.\n\n**Einstellbare Werte**\n- `resolution` = `1024` — resolution Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `cage_distance` = `0.05` — Surface search band, as a fraction of the bounding box diagonal. Raise for wrong/missing patches under heavy decimation; lower if it grabs across gaps. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `ignore_backfaces` = `True` — Skip high-poly surfaces facing away from the texel, so crevices/enclosed spaces don't grab the opposite wall. Disable only if the high-poly winding is inconsistent. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `low_poly` (MESH, Link 1066): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `high_poly` (MESH, Link 1274): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `normal_map` (IMAGE, nicht verbunden): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 363,
+      "id": 419,
       "type": "MarkdownNote",
       "pos": [
-        8460.0,
-        1620.0
+        7880.0,
+        460.0
       ],
       "size": [
-        680,
-        620
+        390,
+        379
       ],
       "flags": {},
-      "order": 362,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · Normal · Node 226",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 226,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · Normal · Node 226\n\n**Zweck:** Preview the images without saving them to the ComfyUI output directory.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `images` (IMAGE, Link 1017): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `images` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 364,
-      "type": "MarkdownNote",
-      "pos": [
-        8460.0,
-        2280.0
-      ],
-      "size": [
-        680,
-        908
-      ],
-      "flags": {},
-      "order": 363,
+      "order": 361,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3603,53 +3387,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Bake Ambient Occlusion · Node 233\n\n**Zweck:** Bakes an ambient-occlusion map from a high-poly mesh into a low-poly's UV layout (white = open, dark = crevices). Feed the UV-unwrapped low_poly and the high_poly it was decimated from. Outputs a grayscale image for Apply Texture To Mesh's occlusion input (packed into the ORM map / occlusionTexture).\n\n**Einstellbare Werte**\n- `resolution` = `1024` — Steuert diesen Parameter. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `samples` = `32` — Rays per texel. More = smoother, slower. Raise if grainy. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `max_distance` = `0.71` — Ray length, as a fraction of the bounding box diagonal. Smaller = tighter, more local occlusion. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `strength` = `1` — Scales the occlusion. >1 darkens, <1 lightens. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n- `bias` = `0.01` — Ray origin lift off the surface, as a fraction of the bounding box diagonal. Raise if even surfaces show dark blotches/holes. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n\n**Eingänge**\n- `low_poly` (MESH, Link 1069): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `high_poly` (MESH, Link 1273): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `occlusion` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Bake Ambient Occlusion · Node 233\n\n**Zweck:** Bakes an ambient-occlusion map from a high-poly mesh into a low-poly's UV layout (white = open, dark = crevices). Feed the UV-unwrapped low_poly and the high_poly it was decimated from. Outputs a grayscale image for Apply Texture To Mesh's occlusion input (packed into the ORM map / occlusionTexture).\n\n**Einstellbare Werte**\n- `resolution` = `1024` — Steuert diesen Parameter. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `samples` = `32` — Rays per texel. More = smoother, slower. Raise if grainy. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `max_distance` = `0.71` — Ray length, as a fraction of the bounding box diagonal. Smaller = tighter, more local occlusion. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `strength` = `1` — Scales the occlusion. >1 darkens, <1 lightens. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n- `bias` = `0.01` — Ray origin lift off the surface, as a fraction of the bounding box diagonal. Raise if even surfaces show dark blotches/holes. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n\n**Eingänge**\n- `low_poly` (MESH, Link 1069): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `high_poly` (MESH, Link 1273): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `occlusion` (IMAGE, nicht verbunden): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 365,
+      "id": 420,
       "type": "MarkdownNote",
       "pos": [
-        8460.0,
-        3220.0
+        7880.0,
+        880.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 364,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · Ambiant Occlusion · Node 235",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 235,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · Ambiant Occlusion · Node 235\n\n**Zweck:** Preview the images without saving them to the ComfyUI output directory.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `images` (IMAGE, Link 1044): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `images` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 366,
-      "type": "MarkdownNote",
-      "pos": [
-        8460.0,
-        3880.0
-      ],
-      "size": [
-        680,
-        620
-      ],
-      "flags": {},
-      "order": 365,
+      "order": 362,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3667,18 +3422,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 367,
+      "id": 421,
       "type": "MarkdownNote",
       "pos": [
-        8460.0,
-        4540.0
+        7880.0,
+        1220.0
       ],
       "size": [
-        680,
-        1326
+        390,
+        464
       ],
       "flags": {},
-      "order": 366,
+      "order": 363,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3690,24 +3445,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · AMD-SAFE REMESH · 256³ UDF · QEF aus · Node 241\n\n**Zweck:** Re-extracts a uniformly tessellated mesh via a narrow-band distance field + Dual Contouring, on the active compute device. Normalizes messy / non-manifold / self-intersecting topology; run before Decimate Mesh to hit an exact face count. Output stays welded.\n\n**Einstellbare Werte**\n- `resolution` = `256` — Voxel grid resolution (output density). 256 ~ 100k faces, 512 ~ 1M. For an exact face count, follow with Decimate Mesh. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `sign_mode` = `udf` — udf: robust to messy/non-manifold input. sdf: clean single surface with QEF (Quadratic Error Function) sharp-feature recovery, but needs consistent winding. Ändert die Verarbeitung dieses Nodes entsprechend dem angeschlossenen Datentyp.\n- `qef` = `False` — QEF (Quadratic Error Function) dual-vertex placement for sharper edges. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `drop_inverted_components` = `False` — Drop inward-normal (negative-volume) closed components — the UDF inner shell. AN kehrt Maske oder Ausgabe um; AUS behält Vordergrund und Hintergrund in der ursprünglichen Zuordnung.\n- `drop_enclosed_components` = `False` — Drop components inside the largest's bbox that fail a point-in-mesh raycast. Disable for legitimate nested parts. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `band` = `1.0` — Narrow-band width in voxel units. In UDF mode also offsets the surface. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `project_back` = `0.0` — Linearly interpolate vertices toward the original surface (0 = pure DC, 1 = snapped). Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `fix_poles` = `False` — Collapse valence-3 vertex pairs (DC T-junction artifact). AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `smooth_iters` = `2` — Taubin smoothing iterations (0 = off). 2-3 cleans DC staircase-like artifacts; higher over-smooth QEF edges. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `drop_small_components` = `0.002` — Drop components below this fraction of the largest's face count. 0 disables. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `precluster_max_verts` = `20000000` — Cap input vertex count before the field queries, inputs above this are cluster-decimated to it first. Prevents OOM on huge meshes. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n\n**Eingänge**\n- `mesh` (MESH, Link 1070): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `mesh` (MESH, 3 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · AMD-SAFE REMESH · 256³ UDF · QEF aus · Node 241\n\n**Zweck:** Re-extracts a uniformly tessellated mesh via a narrow-band distance field + Dual Contouring, on the active compute device. Normalizes messy / non-manifold / self-intersecting topology; run before Decimate Mesh to hit an exact face count. Output stays welded. Meshes reaching past 0.51 or spanning under 0.5 are fitted t…\n\n**Einstellbare Werte**\n- `resolution` = `256` — Voxel grid resolution (output density). 256 ~ 100k faces, 512 ~ 1M. For an exact face count, follow with Decimate Mesh. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `sign_mode` = `udf` — udf: robust to messy/non-manifold input. sdf: clean single surface with QEF (Quadratic Error Function) sharp-feature recovery, but needs consistent winding. solid: one watertight … Ändert die Verarbeitung dieses Nodes entsprechend dem angeschlossenen Datentyp.\n- `qef` = `False` — QEF (Quadratic Error Function) vertex placement: sharp edges on hard-surface input, jagged creases on organic input. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `drop_inverted_components` = `False` — Drop inward-normal (negative-volume) closed components — the UDF inner shell. AN kehrt Maske oder Ausgabe um; AUS behält Vordergrund und Hintergrund in der ursprünglichen Zuordnung.\n- `drop_enclosed_components` = `False` — Drop components inside the largest's bbox that fail a point-in-mesh raycast. Disable for legitimate nested parts. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `band` = `1.0` — Narrow-band width in voxel units. In udf mode also offsets the surface; in solid mode it is the closing radius: creases are filleted and gaps bridged at this size, the surface sit… Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `project_back` = `0.0` — Linearly interpolate vertices toward the original surface (0 = pure DC, 1 = snapped). Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `fix_poles` = `False` — Collapse valence-3 vertex pairs (DC T-junction artifact). AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `smooth_iters` = `2` — Taubin smoothing iterations (0 = off). 2-3 cleans DC staircase-like artifacts; higher over-smooth QEF edges. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `drop_small_components` = `0.002` — Drop components below this fraction of the largest's face count. 0 disables. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `precluster_max_verts` = `20000000` — Cap input vertex count before the field queries, inputs above this are cluster-decimated to it first. Prevents OOM on huge meshes. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n\n**Eingänge**\n- `mesh` (MESH, Link 1070): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `mesh` (MESH, 3 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 368,
+      "id": 422,
       "type": "MarkdownNote",
       "pos": [
-        8460.0,
-        5900.0
+        7880.0,
+        1720.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 367,
+      "order": 364,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3725,18 +3480,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 369,
+      "id": 423,
       "type": "MarkdownNote",
       "pos": [
-        8460.0,
-        6560.0
+        7880.0,
+        2080.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 368,
+      "order": 365,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3754,18 +3509,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 370,
+      "id": 424,
       "type": "MarkdownNote",
       "pos": [
-        8460.0,
-        7220.0
+        7880.0,
+        2420.0
       ],
       "size": [
-        680,
-        622
+        390,
+        328
       ],
       "flags": {},
-      "order": 369,
+      "order": 366,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3783,18 +3538,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 371,
+      "id": 425,
       "type": "MarkdownNote",
       "pos": [
-        8460.0,
-        7880.0
+        7880.0,
+        2780.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 370,
+      "order": 367,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3806,24 +3561,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Create 3D File (from Mesh) · Node 285\n\n**Zweck:** Serialize a mesh to a GLB File3D object for Save / Preview 3D nodes, carrying its UVs, colors, normals, texture, normal/occlusion/emissive maps and material. Supports one item per batch only.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `mesh` (MESH, Link 1176): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `model_3d` (FILE_3D_GLB, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Create 3D File (from Mesh) · Node 285\n\n**Zweck:** Serialize a mesh to a GLB File3D object for Save / Preview 3D nodes, carrying its UVs, colors, normals, texture, normal/occlusion/emissive maps and material. Supports one item per batch only.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `mesh` (MESH, Link 1320): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `model_3d` (FILE_3D_GLB, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 372,
+      "id": 426,
       "type": "MarkdownNote",
       "pos": [
-        8460.0,
-        8540.0
+        7880.0,
+        3120.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 371,
+      "order": 368,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3841,18 +3596,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 373,
+      "id": 427,
       "type": "MarkdownNote",
       "pos": [
-        8460.0,
-        9200.0
+        7880.0,
+        3480.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 372,
+      "order": 369,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3870,18 +3625,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 374,
+      "id": 428,
       "type": "MarkdownNote",
       "pos": [
-        8460.0,
-        9860.0
+        7880.0,
+        3820.0
       ],
       "size": [
-        680,
-        754
+        390,
+        379
       ],
       "flags": {},
-      "order": 373,
+      "order": 370,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3899,18 +3654,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 375,
+      "id": 429,
       "type": "MarkdownNote",
       "pos": [
-        9220.0,
-        80.0
+        7880.0,
+        4240.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 374,
+      "order": 371,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3928,18 +3683,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 376,
+      "id": 430,
       "type": "MarkdownNote",
       "pos": [
-        9220.0,
-        740.0
+        7880.0,
+        4600.0
       ],
       "size": [
-        680,
-        908
+        390,
+        430
       ],
       "flags": {},
-      "order": 375,
+      "order": 372,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3951,24 +3706,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SICHTMESH · PBR-GLB · Node 322\n\n**Zweck:** Speichert das erzeugte Ergebnis mit den gewählten Ausgabeparametern.\n\n**Einstellbare Werte**\n- `filename_prefix` = `GameDev/TRELLIS2/PBR-Collision/asset` — Steuert diesen Parameter. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n- `viewport_state` = `` — Steuert diesen Parameter. Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n- `width` = `1024` — Render width of the viewport in pixels. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `height` = `1024` — Render height of the viewport in pixels. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n\n**Eingänge**\n- `model_3d` (FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D, Link 1295): 3D model file from an upstream 3D node.\n- `model_3d_info` (LOAD3D_MODEL_INFO, nicht verbunden): Placement of each model in the scene: position, rotation, and scale (Y-up world space).\n- `camera_info` (LOAD3D_CAMERA, nicht verbunden): Viewport camera information: position, look-at target, zoom, and type.\n\n**Ausgänge**\n- `model_3d` (FILE_3D, nicht verbunden): 3D model file (glb/obj/stl/etc.) from an upstream 3D node.\n- `model_3d_info` (LOAD3D_MODEL_INFO, nicht verbunden): Placement of each model in the scene: position, rotation, and scale (Y-up world space).\n- `camera_info` (LOAD3D_CAMERA, nicht verbunden): Viewport camera information: position, look-at target, zoom, and type.\n- `width` (INT, nicht verbunden): Render width of the viewport in pixels.\n- `height` (INT, nicht verbunden): Render height of the viewport in pixels."
+        "# Erklärung · SICHTMESH · PBR-GLB · Node 322\n\n**Zweck:** Speichert das erzeugte Ergebnis mit den gewählten Ausgabeparametern.\n\n**Einstellbare Werte**\n- `filename_prefix` = `TRELLIS2/pbr_asset` — Steuert diesen Parameter. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n- `width` = `` — Render width of the viewport in pixels. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `height` = `1024` — Render height of the viewport in pixels. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n\n**Eingänge**\n- `model_3d` (FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D, Link 1295): 3D model file from an upstream 3D node.\n- `model_3d_info` (LOAD3D_MODEL_INFO, nicht verbunden): Placement of each model in the scene: position, rotation, and scale (Y-up world space).\n- `camera_info` (LOAD3D_CAMERA, nicht verbunden): Viewport camera information: position, look-at target, zoom, and type.\n\n**Ausgänge**\n- `model_3d` (FILE_3D, nicht verbunden): 3D model file (glb/obj/stl/etc.) from an upstream 3D node.\n- `model_3d_info` (LOAD3D_MODEL_INFO, nicht verbunden): Placement of each model in the scene: position, rotation, and scale (Y-up world space).\n- `camera_info` (LOAD3D_CAMERA, nicht verbunden): Viewport camera information: position, look-at target, zoom, and type.\n- `width` (INT, nicht verbunden): Render width of the viewport in pixels.\n- `height` (INT, nicht verbunden): Render height of the viewport in pixels."
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 377,
+      "id": 431,
       "type": "MarkdownNote",
       "pos": [
-        9220.0,
-        1680.0
+        8360.0,
+        80.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 376,
+      "order": 373,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3986,18 +3741,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 378,
+      "id": 432,
       "type": "MarkdownNote",
       "pos": [
-        9220.0,
-        2340.0
+        8360.0,
+        440.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
-      "order": 377,
+      "order": 374,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -4015,22 +3770,22 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 379,
+      "id": 433,
       "type": "MarkdownNote",
       "pos": [
-        9220.0,
-        3000.0
+        8360.0,
+        800.0
       ],
       "size": [
-        680,
-        620
+        390,
+        328
       ],
       "flags": {},
-      "order": 378,
+      "order": 375,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · Trellis2Conditioning · Node 326",
+      "title": "Erklärung · Trellis2 Conditioning · Node 326",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
@@ -4038,24 +3793,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Trellis2Conditioning · Node 326\n\n**Zweck:** Erzeugt, kombiniert oder gewichtet Konditionierungen, die das generative Modell während des Samplings steuern.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `clip_vision_model` (CLIP_VISION, Link 1307): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `image` (IMAGE, Link 1308): Preprocessed image from ImageCropToMask (pad_factor=1.0 for TRELLIS.2).\n\n**Ausgänge**\n- `positive` (CONDITIONING, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `negative` (CONDITIONING, 2 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Trellis2 Conditioning · Node 326\n\n**Zweck:** Erzeugt, kombiniert oder gewichtet Konditionierungen, die das generative Modell während des Samplings steuern.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `clip_vision_model` (CLIP_VISION, Link 1307): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `image` (IMAGE, Link 1308): Preprocessed image from ImageCropToMask (pad_factor=1.0 for TRELLIS.2).\n\n**Ausgänge**\n- `positive` (CONDITIONING, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `negative` (CONDITIONING, 2 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 380,
+      "id": 434,
       "type": "MarkdownNote",
       "pos": [
-        9220.0,
-        3660.0
+        8360.0,
+        1160.0
       ],
       "size": [
-        680,
-        1106
+        390,
+        498
       ],
       "flags": {},
-      "order": 379,
+      "order": 376,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -4073,18 +3828,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 381,
+      "id": 435,
       "type": "MarkdownNote",
       "pos": [
-        9220.0,
-        4800.0
+        8360.0,
+        1700.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 380,
+      "order": 377,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -4102,18 +3857,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 382,
+      "id": 436,
       "type": "MarkdownNote",
       "pos": [
-        9220.0,
-        5460.0
+        8360.0,
+        2040.0
       ],
       "size": [
-        680,
-        620
+        390,
+        294
       ],
       "flags": {},
-      "order": 381,
+      "order": 378,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -4131,18 +3886,18 @@
       "bgcolor": "#101722"
     },
     {
-      "id": 383,
+      "id": 437,
       "type": "MarkdownNote",
       "pos": [
-        9220.0,
-        6120.0
+        8360.0,
+        2380.0
       ],
       "size": [
-        680,
-        1040
+        390,
+        498
       ],
       "flags": {},
-      "order": 382,
+      "order": 379,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -4154,13 +3909,71 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · COLLISION-MESH · separat vom Sichtmesh · Node 330\n\n**Zweck:** Speichert das erzeugte Ergebnis mit den gewählten Ausgabeparametern.\n\n**Einstellbare Werte**\n- `filename_prefix` = `GameDev/TRELLIS2/PBR-Collision/asset_collision` — Steuert diesen Parameter. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n- `viewport_state` = `` — Steuert diesen Parameter. Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n- `width` = `512` — Render width of the viewport in pixels. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `height` = `512` — Render height of the viewport in pixels. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n\n**Eingänge**\n- `model_3d` (FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D, Link 1316): 3D model file from an upstream 3D node.\n- `filename_prefix` (STRING, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `viewport_state` (LOAD_3D, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `width` (INT, nicht verbunden): Render width of the viewport in pixels.\n- `height` (INT, nicht verbunden): Render height of the viewport in pixels.\n- `model_3d_info` (LOAD3D_MODEL_INFO, nicht verbunden): Placement of each model in the scene: position, rotation, and scale (Y-up world space).\n- `camera_info` (LOAD3D_CAMERA, nicht verbunden): Viewport camera information: position, look-at target, zoom, and type.\n\n**Ausgänge**\n- `model_3d` (FILE_3D, nicht verbunden): 3D model file (glb/obj/stl/etc.) from an upstream 3D node.\n- `model_3d_info` (LOAD3D_MODEL_INFO, nicht verbunden): Placement of each model in the scene: position, rotation, and scale (Y-up world space).\n- `camera_info` (LOAD3D_CAMERA, nicht verbunden): Viewport camera information: position, look-at target, zoom, and type.\n- `width` (INT, nicht verbunden): Render width of the viewport in pixels.\n- `height` (INT, nicht verbunden): Render height of the viewport in pixels."
+        "# Erklärung · COLLISION-MESH · separat vom Sichtmesh · Node 330\n\n**Zweck:** Speichert das erzeugte Ergebnis mit den gewählten Ausgabeparametern.\n\n**Einstellbare Werte**\n- `filename_prefix` = `GameDev/TRELLIS2/PBR-Collision/asset_collision` — Steuert diesen Parameter. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n- `width` = `` — Render width of the viewport in pixels. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `height` = `512` — Render height of the viewport in pixels. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n\n**Eingänge**\n- `model_3d` (FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D, Link 1316): 3D model file from an upstream 3D node.\n- `filename_prefix` (STRING, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `viewport_state` (LOAD_3D, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `width` (INT, nicht verbunden): Render width of the viewport in pixels.\n- `height` (INT, nicht verbunden): Render height of the viewport in pixels.\n- `model_3d_info` (LOAD3D_MODEL_INFO, nicht verbunden): Placement of each model in the scene: position, rotation, and scale (Y-up world space).\n- `camera_info` (LOAD3D_CAMERA, nicht verbunden): Viewport camera information: position, look-at target, zoom, and type.\n\n**Ausgänge**\n- `model_3d` (FILE_3D, nicht verbunden): 3D model file (glb/obj/stl/etc.) from an upstream 3D node.\n- `model_3d_info` (LOAD3D_MODEL_INFO, nicht verbunden): Placement of each model in the scene: position, rotation, and scale (Y-up world space).\n- `camera_info` (LOAD3D_CAMERA, nicht verbunden): Viewport camera information: position, look-at target, zoom, and type.\n- `width` (INT, nicht verbunden): Render width of the viewport in pixels.\n- `height` (INT, nicht verbunden): Render height of the viewport in pixels."
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 384,
+      "id": 438,
+      "type": "MarkdownNote",
+      "pos": [
+        8360.0,
+        2920.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 380,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SCHALTER · PBR-TEXTUREN · True = Komplettes PBR-Mesh (Albedo/Normal/Rough/AO) | False = Nur Basis-Mesh (schnell) · Node 331",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 331,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SCHALTER · PBR-TEXTUREN · True = Komplettes PBR-Mesh (Albedo/Normal/Rough/AO) | False = Nur Basis-Mesh (schnell) · Node 331\n\n**Zweck:** Stellt einen direkt einstellbaren Wert für verbundene Nodes bereit.\n\n**Einstellbare Werte**\n- `value` = `True` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `value` (BOOLEAN, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `BOOLEAN` (BOOLEAN, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 439,
+      "type": "MarkdownNote",
+      "pos": [
+        8360.0,
+        3260.0
+      ],
+      "size": [
+        390,
+        328
+      ],
+      "flags": {},
+      "order": 381,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · WEICHE · Basis-Mesh / PBR-Mesh · Node 332",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 332,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · WEICHE · Basis-Mesh / PBR-Mesh · Node 332\n\n**Zweck:** Wählt abhängig von der Einstellung einen von mehreren Daten- oder Verarbeitungspfaden aus.\n\n**Einstellbare Werte**\n- `switch` = `False` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `switch` (BOOLEAN, Link 1317): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `on_false` (MESH, Link 1318): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `on_true` (MESH, Link 1319): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `output` (MESH, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 440,
       "type": "SelectVAEDevice",
       "pos": [
         1780.0,
@@ -4171,14 +3984,14 @@
         82
       ],
       "flags": {},
-      "order": 383,
+      "order": 382,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
-          "link": 1317
+          "link": 1321
         },
         {
           "localized_name": "device",
@@ -4187,7 +4000,7 @@
           "widget": {
             "name": "device"
           },
-          "link": 1320
+          "link": 1324
         }
       ],
       "outputs": [
@@ -4213,7 +4026,7 @@
       "bgcolor": "#5a4322"
     },
     {
-      "id": 385,
+      "id": 441,
       "type": "SelectVAEDevice",
       "pos": [
         2220.0,
@@ -4224,14 +4037,14 @@
         82
       ],
       "flags": {},
-      "order": 384,
+      "order": 383,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
-          "link": 1318
+          "link": 1322
         },
         {
           "localized_name": "device",
@@ -4240,7 +4053,7 @@
           "widget": {
             "name": "device"
           },
-          "link": 1321
+          "link": 1325
         }
       ],
       "outputs": [
@@ -4268,7 +4081,7 @@
       "bgcolor": "#5a4322"
     },
     {
-      "id": 386,
+      "id": 442,
       "type": "SelectModelDevice",
       "pos": [
         2220.0,
@@ -4279,14 +4092,14 @@
         82
       ],
       "flags": {},
-      "order": 385,
+      "order": 384,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 1319
+          "link": 1323
         },
         {
           "localized_name": "device",
@@ -4295,7 +4108,7 @@
           "widget": {
             "name": "device"
           },
-          "link": 1322
+          "link": 1326
         }
       ],
       "outputs": [
@@ -4323,18 +4136,18 @@
       "bgcolor": "#1d4968"
     },
     {
-      "id": 387,
+      "id": 443,
       "type": "DaWMultiGPUDeviceControl",
       "pos": [
         40.0,
-        1100.0
+        620.0
       ],
       "size": [
         380,
         170
       ],
       "flags": {},
-      "order": 386,
+      "order": 385,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -4344,7 +4157,7 @@
           "type": "COMBO",
           "slot_index": 0,
           "links": [
-            1322
+            1326
           ]
         },
         {
@@ -4360,8 +4173,8 @@
           "type": "COMBO",
           "slot_index": 2,
           "links": [
-            1320,
-            1321
+            1324,
+            1325
           ]
         }
       ],
@@ -4378,117 +4191,117 @@
       "bgcolor": "#205845"
     },
     {
-      "id": 388,
+      "id": 444,
       "type": "MarkdownNote",
       "pos": [
-        9220.0,
-        7200.0
+        8360.0,
+        3620.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 386,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SelectVAEDevice · central control · Node 440",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 440,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SelectVAEDevice · central control · Node 440\n\n**Zweck:** Place the VAE on a specific device (default / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   device is set to the standard VAE offload device. ↵  ↵ CPU is intentionally not exposed in the UI for the VAE; if a workflow ↵ su…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `vae` (VAE, Link 1321): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 1324): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `VAE` (VAE, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 445,
+      "type": "MarkdownNote",
+      "pos": [
+        8360.0,
+        3980.0
+      ],
+      "size": [
+        390,
+        311
       ],
       "flags": {},
       "order": 387,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · SelectVAEDevice · central control · Node 384",
+      "title": "Erklärung · SelectVAEDevice · central control · Node 441",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 384,
+        "dawasteh_note_for": 441,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SelectVAEDevice · central control · Node 384\n\n**Zweck:** Place the VAE on a specific device (default / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   device is set to the standard VAE offload device. ↵  ↵ CPU is intentionally not exposed in the UI for the VAE; if a workflow ↵ su…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `vae` (VAE, Link 1317): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 1320): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `VAE` (VAE, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · SelectVAEDevice · central control · Node 441\n\n**Zweck:** Place the VAE on a specific device (default / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   device is set to the standard VAE offload device. ↵  ↵ CPU is intentionally not exposed in the UI for the VAE; if a workflow ↵ su…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `vae` (VAE, Link 1322): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 1325): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `VAE` (VAE, 3 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 389,
+      "id": 446,
       "type": "MarkdownNote",
       "pos": [
-        9220.0,
-        7860.0
+        8360.0,
+        4340.0
       ],
       "size": [
-        680,
-        620
+        390,
+        311
       ],
       "flags": {},
       "order": 388,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · SelectVAEDevice · central control · Node 385",
+      "title": "Erklärung · SelectModelDevice · central control · Node 442",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 385,
+        "dawasteh_note_for": 442,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SelectVAEDevice · central control · Node 385\n\n**Zweck:** Place the VAE on a specific device (default / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   device is set to the standard VAE offload device. ↵  ↵ CPU is intentionally not exposed in the UI for the VAE; if a workflow ↵ su…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `vae` (VAE, Link 1318): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 1321): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `VAE` (VAE, 3 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · SelectModelDevice · central control · Node 442\n\n**Zweck:** Place the diffusion model on a specific device (default / cpu / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader (even after a ↵   prior Select Model Device call). ↵ - \"cpu\" pins both the load and offload device to CPU. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   devic…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `model` (MODEL, Link 1323): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 1326): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `MODEL` (MODEL, 3 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 390,
+      "id": 447,
       "type": "MarkdownNote",
       "pos": [
-        9220.0,
-        8520.0
+        8360.0,
+        4700.0
       ],
       "size": [
-        680,
-        620
+        390,
+        362
       ],
       "flags": {},
       "order": 389,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · SelectModelDevice · central control · Node 386",
+      "title": "Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 443",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 386,
+        "dawasteh_note_for": 443,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SelectModelDevice · central control · Node 386\n\n**Zweck:** Place the diffusion model on a specific device (default / cpu / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader (even after a ↵   prior Select Model Device call). ↵ - \"cpu\" pins both the load and offload device to CPU. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   devic…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `model` (MODEL, Link 1319): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 1322): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `MODEL` (MODEL, 3 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 391,
-      "type": "MarkdownNote",
-      "pos": [
-        9220.0,
-        9180.0
-      ],
-      "size": [
-        680,
-        666
-      ],
-      "flags": {},
-      "order": 390,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 387",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 387,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 387\n\n**Zweck:** Provide one central set of dropdowns for MODEL, CLIP, and every VAE selector. ↵  ↵ Connect these COMBO outputs to the ``device`` input of ComfyUI's official ↵ Select Model Device, Select CLIP Device, and Select VAE Device nodes. The ↵ node chooses labels only; the official selectors remain responsible for ↵ validating…\n\n**Einstellbare Werte**\n- `model_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `clip_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `vae_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `model_device` (COMBO, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `clip_device` (COMBO, nicht verbunden): Ergebnis dieses Nodes\n- `vae_device` (COMBO, 2 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 443\n\n**Zweck:** Provide one central set of dropdowns for MODEL, CLIP, and every VAE selector. ↵  ↵ Connect these COMBO outputs to the ``device`` input of ComfyUI's official ↵ Select Model Device, Select CLIP Device, and Select VAE Device nodes. The ↵ node chooses labels only; the official selectors remain responsible for ↵ validating…\n\n**Einstellbare Werte**\n- `model_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `clip_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `vae_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `model_device` (COMBO, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `clip_device` (COMBO, nicht verbunden): Ergebnis dieses Nodes\n- `vae_device` (COMBO, 2 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
@@ -4649,7 +4462,7 @@
     ],
     [
       632,
-      384,
+      440,
       0,
       93,
       1,
@@ -4720,36 +4533,12 @@
       "MESH"
     ],
     [
-      923,
-      147,
-      0,
-      164,
-      0,
-      "IMAGE"
-    ],
-    [
       935,
       196,
       0,
       210,
       0,
       "MESH"
-    ],
-    [
-      940,
-      147,
-      1,
-      207,
-      0,
-      "IMAGE"
-    ],
-    [
-      941,
-      147,
-      2,
-      208,
-      0,
-      "IMAGE"
     ],
     [
       962,
@@ -4774,22 +4563,6 @@
       108,
       0,
       "MODEL"
-    ],
-    [
-      1017,
-      224,
-      0,
-      226,
-      0,
-      "IMAGE"
-    ],
-    [
-      1044,
-      233,
-      0,
-      235,
-      0,
-      "IMAGE"
     ],
     [
       1061,
@@ -4880,14 +4653,6 @@
       "MESH"
     ],
     [
-      1176,
-      260,
-      0,
-      285,
-      0,
-      "MESH"
-    ],
-    [
       1185,
       288,
       0,
@@ -4913,7 +4678,7 @@
     ],
     [
       1253,
-      385,
+      441,
       0,
       119,
       1,
@@ -4929,7 +4694,7 @@
     ],
     [
       1265,
-      385,
+      441,
       0,
       94,
       3,
@@ -4937,7 +4702,7 @@
     ],
     [
       1266,
-      385,
+      441,
       0,
       92,
       1,
@@ -4950,46 +4715,6 @@
       312,
       1,
       "MASK"
-    ],
-    [
-      1268,
-      235,
-      0,
-      210,
-      4,
-      "IMAGE"
-    ],
-    [
-      1269,
-      226,
-      0,
-      210,
-      5,
-      "IMAGE"
-    ],
-    [
-      1270,
-      164,
-      0,
-      210,
-      1,
-      "IMAGE"
-    ],
-    [
-      1271,
-      207,
-      0,
-      210,
-      2,
-      "IMAGE"
-    ],
-    [
-      1272,
-      208,
-      0,
-      210,
-      3,
-      "IMAGE"
     ],
     [
       1273,
@@ -5017,7 +4742,7 @@
     ],
     [
       1297,
-      386,
+      442,
       0,
       199,
       0,
@@ -5025,7 +4750,7 @@
     ],
     [
       1298,
-      386,
+      442,
       0,
       279,
       0,
@@ -5033,7 +4758,7 @@
     ],
     [
       1299,
-      386,
+      442,
       0,
       12,
       0,
@@ -5145,49 +4870,81 @@
     ],
     [
       1317,
-      118,
+      331,
       0,
-      384,
+      332,
       0,
-      "VAE"
+      "BOOLEAN"
     ],
     [
       1318,
-      117,
+      196,
       0,
-      385,
+      332,
+      1,
+      "MESH"
+    ],
+    [
+      1319,
+      260,
+      0,
+      332,
+      2,
+      "MESH"
+    ],
+    [
+      1320,
+      332,
+      0,
+      285,
+      0,
+      "MESH"
+    ],
+    [
+      1321,
+      118,
+      0,
+      440,
       0,
       "VAE"
     ],
     [
-      1319,
+      1322,
+      117,
+      0,
+      441,
+      0,
+      "VAE"
+    ],
+    [
+      1323,
       319,
       0,
-      386,
+      442,
       0,
       "MODEL"
     ],
     [
-      1320,
-      387,
+      1324,
+      443,
       2,
-      384,
+      440,
       1,
       "COMBO"
     ],
     [
-      1321,
-      387,
+      1325,
+      443,
       2,
-      385,
+      441,
       1,
       "COMBO"
     ],
     [
-      1322,
-      387,
+      1326,
+      443,
       0,
-      386,
+      442,
       1,
       "COMBO"
     ]
@@ -5200,7 +4957,7 @@
         0.0,
         0.0,
         760.0,
-        1320.0
+        840.0
       ],
       "color": "#5B6472",
       "font_size": 24,
@@ -5213,7 +4970,7 @@
         840.0,
         0.0,
         820.0,
-        1360.0
+        1540.0
       ],
       "color": "#7C5CC4",
       "font_size": 24,
@@ -5264,8 +5021,8 @@
       "bounding": [
         3680.0,
         0.0,
-        3140.0,
-        3880.0
+        3120.0,
+        3200.0
       ],
       "color": "#3F9E6D",
       "font_size": 24,
@@ -5275,10 +5032,10 @@
       "id": 7,
       "title": "R9 · PARAMETER REFERENCE",
       "bounding": [
-        6900.0,
+        6880.0,
         0.0,
-        3040.0,
-        11040.0
+        1920.0,
+        5300.0
       ],
       "color": "#5B6472",
       "font_size": 24,
@@ -5287,17 +5044,15 @@
   ],
   "config": {},
   "extra": {
-    "dawasteh_v118": {
+    "dawasteh_v140": {
       "version": 1,
-      "family": "TRELLIS2",
-      "inputs": "PBR-Collision",
-      "validation": "live-tested",
-      "validation_report": "performance/rdna4/v118-validation.json",
-      "source_manifest": "tools/workflow_templates/v118/sources.json"
+      "release": "v1.4.0",
+      "workflow": "Game Development/TRELLIS2_INT8-Image-to-PBR-Mesh+Collision.json",
+      "consolidated": true
     },
     "dawasteh_workflow_refinement": {
       "version": 1,
-      "generated_notes": 55,
+      "generated_notes": 52,
       "x_scale": 1.0,
       "y_scale": 1.0,
       "gap": 40.0,
@@ -5348,7 +5103,7 @@
         40
       ],
       "stage_gap": 120,
-      "topology_sha256": "08da31b6be2af7899d80bcdb61f4c632b5f7c4bd1e0cbd34f43a3057eebff0c2",
+      "topology_sha256": "4eb67cb3d582e141a974249243e48bf4acbc6028ba5465e35461a061458965af",
       "exceptions": []
     }
   },

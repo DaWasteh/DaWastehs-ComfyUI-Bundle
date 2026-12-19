@@ -1,14 +1,14 @@
 {
-  "id": "1d5dacca-59b2-5f58-ac37-22a915c27ed9",
+  "id": "046b0525-ffaf-5cb2-9024-4b5a134ecc6d",
   "revision": 0,
-  "last_node_id": 12,
-  "last_link_id": 3,
+  "last_node_id": 21,
+  "last_link_id": 8,
   "nodes": [
     {
       "id": 1,
       "type": "MossTTSModelLoader",
       "pos": [
-        1780.0,
+        1400.0,
         80.0
       ],
       "size": [
@@ -50,7 +50,7 @@
       "id": 2,
       "type": "LoadAudio",
       "pos": [
-        1300.0,
+        880.0,
         80.0
       ],
       "size": [
@@ -66,7 +66,8 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            2
+            2,
+            4
           ]
         }
       ],
@@ -81,7 +82,7 @@
         }
       },
       "widgets_values": [
-        "MOSS-TTS_Stimmenvorlage.wav",
+        "TaylorSwift_Ref_Audio.mp3",
         null,
         null
       ],
@@ -91,7 +92,7 @@
       "id": 3,
       "type": "MossTTSVoiceClone",
       "pos": [
-        2220.0,
+        1840.0,
         80.0
       ],
       "size": [
@@ -118,7 +119,7 @@
           "name": "audio",
           "type": "AUDIO",
           "links": [
-            3
+            6
           ]
         }
       ],
@@ -158,8 +159,8 @@
       "id": 4,
       "type": "SaveAudioAdvanced",
       "pos": [
-        2220.0,
-        880.0
+        1840.0,
+        1720.0
       ],
       "size": [
         270,
@@ -172,7 +173,7 @@
         {
           "name": "audio",
           "type": "AUDIO",
-          "link": 3
+          "link": 8
         }
       ],
       "outputs": [],
@@ -194,47 +195,204 @@
     },
     {
       "id": 5,
-      "type": "PixaromaNote",
+      "type": "MossTTSContinueSpeech",
+      "pos": [
+        1840.0,
+        880.0
+      ],
+      "size": [
+        400,
+        624
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mosstts_model",
+          "type": "MOSSTTS_MODEL",
+          "link": null
+        },
+        {
+          "name": "prefix_audio",
+          "type": "AUDIO",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "Saganaki22/Moss_TTS-ComfyUI",
+        "ver": "unknown",
+        "Node name for S&R": "MossTTSContinueSpeech",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Dies ist der exakte Wortlaut der Audio-Stimmenvorlage.",
+        "Dieser neue Text wird nahtlos mit derselben Stimme fortgesetzt.",
+        false,
+        "German",
+        "Continue seamlessly in the same voice and speaking style.",
+        0,
+        "clean studio speech",
+        "",
+        "",
+        4096,
+        true,
+        1.0,
+        1.0,
+        50,
+        1.7,
+        0.8,
+        25,
+        1.0,
+        246813579,
+        "randomize"
+      ],
+      "title": "3 · Audio + Transkript + neuen Text fortsetzen"
+    },
+    {
+      "id": 6,
+      "type": "PrimitiveBoolean",
+      "title": "SCHALTER · MODUS · False = Voice Clone (nur Referenz-Audio) | True = Nahtlose Fortsetzung (+ Transkript)",
+      "pos": [
+        880.0,
+        260.0
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 7,
+      "type": "ComfySwitchNode",
+      "title": "WEICHE · Voice Clone / Continuation",
+      "pos": [
+        1840.0,
+        1540.0
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "link": 5,
+          "widget": {
+            "name": "switch"
+          }
+        },
+        {
+          "name": "on_false",
+          "type": "AUDIO",
+          "link": 6,
+          "shape": 7
+        },
+        {
+          "name": "on_true",
+          "type": "AUDIO",
+          "link": 7,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "AUDIO",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 8,
+      "type": "MarkdownNote",
+      "title": "START HIER · MOSS-TTS v1.5 BF16 · Voice Clone & Nahtlose Sprach-Fortsetzung (Kombi)",
       "pos": [
         40.0,
         80.0
       ],
       "size": [
-        1100,
-        2100
+        680,
+        320
       ],
       "flags": {},
-      "order": 4,
+      "order": 0,
       "mode": 0,
       "inputs": [],
       "outputs": [],
       "properties": {
-        "cnr_id": "ComfyUI-Pixaroma",
-        "Node name for S&R": "PixaromaNote"
+        "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "{\"version\":1,\"content\":\"<h1>MOSS-TTS v1.5 \\u00b7 Text + Audio-Stimmenvorlage</h1><p>Die Stimmenvorlage ist das angeschlossene Audio. MOSS-TTS \\u00fcbernimmt Stimme und einen Teil des Sprechstils ohne Training.</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #777777\\\"><h2>Bedienung</h2><ol><li>Im <b>Load Audio</b>-Node eine saubere, einzelne Stimme laden (empfohlen: 5\\u201330 Sekunden).</li><li>Im <b>MOSS-TTS Voice Clone</b>-Node unter <code>text</code> den neu zu sprechenden Text eintragen.</li><li>Sprache passend w\\u00e4hlen und den Workflow starten. Ein Referenz-Transkript ist f\\u00fcr diesen Zero-shot-Clone-Modus nicht n\\u00f6tig.</li><li>Ausgabe: <code>ComfyUI/output/audio/MOSS-TTS-v1.5/</code>.</li></ol><p><b>RDNA4-Einstellung:</b> <code>dtype=auto</code> und <code>attention=sdpa</code> sind im Workflow gesetzt. Das 4B-Local-Modell ist f\\u00fcr die R9700 mit 32 GB die realistische Inferenzvariante.</p><p><span data-ic=\\\"warning-v1\\\" class=\\\"pix-note-ic\\\" contenteditable=\\\"false\\\" style=\\\"color: #f66744\\\"></span>&nbsp;Stimmen nur mit eigener Stimme oder ausdr\\u00fccklicher Erlaubnis klonen.</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #777777\\\"><h2>1 \\u00b7 Ben\\u00f6tigten Custom Node installieren</h2><p>ComfyUI Manager \\u2192 <b>Install via Git URL</b> \\u2192 <code>https://github.com/Saganaki22/Moss_TTS-ComfyUI</code> \\u2192 ComfyUI neu starten.</p><p><a href=\\\"https://github.com/Saganaki22/Moss_TTS-ComfyUI\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Moss_TTS-ComfyUI \\u00f6ffnen</a></p><p>Der Node bringt die kleinen Architektur-, Config- und Tokenizer-Dateien unter <code>ComfyUI/custom_nodes/Moss_TTS-ComfyUI/assets/</code> bereits mit.</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #777777\\\"><h2>2 \\u00b7 MOSS-TTS Local Transformer v1.5</h2><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5/resolve/main/model.safetensors?download=true\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download model.safetensors (ca. 9,1 GB)</a></span></p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #888888\\\">ComfyUI/models/mosstts/moss-tts-local-transformer-v1.5/model.safetensors</div><p><b>Wichtig:</b> F\\u00fcr diese Workflows wird der 4B-Local-Transformer verwendet. Die vier Shards aus <code>OpenMOSS-Team/MOSS-TTS-v1.5</code> geh\\u00f6ren zum separaten 8B-Delay-Modell und werden hier nicht geladen.</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #777777\\\"><h2>3 \\u00b7 MOSS-Audio-Tokenizer-v2 (alle vier Dateien erforderlich)</h2><p>Die drei Codec-Shards plus Index belegen zusammen rund <b>8,5 GB</b>; mit dem Hauptmodell sind es insgesamt rund <b>17,6 GB</b>.</p><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-v2/resolve/main/model.safetensors.index.json?download=true\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download model.safetensors.index.json</a></span></p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #888888\\\">ComfyUI/models/mosstts/moss-audio-tokenizer-v2/</div><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-v2/resolve/main/model-00001-of-00003.safetensors?download=true\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download model-00001-of-00003.safetensors</a></span></p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #888888\\\">ComfyUI/models/mosstts/moss-audio-tokenizer-v2/</div><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-v2/resolve/main/model-00002-of-00003.safetensors?download=true\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download model-00002-of-00003.safetensors</a></span></p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #888888\\\">ComfyUI/models/mosstts/moss-audio-tokenizer-v2/</div><p><span class=\\\"pix-note-btnblock\\\"><a class=\\\"pix-note-dl\\\" style=\\\"background-color: #f66744\\\" href=\\\"https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-v2/resolve/main/model-00003-of-00003.safetensors?download=true\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Download model-00003-of-00003.safetensors</a></span></p><div class=\\\"pix-note-folderhint\\\" style=\\\"color: #888888\\\">ComfyUI/models/mosstts/moss-audio-tokenizer-v2/</div><p>Alternativ kann <code>download_if_missing=true</code> im Loader die fehlenden Gewichte automatisch in genau diese Ordner laden.</p><hr class=\\\"pix-note-hr-solid\\\" style=\\\"color: #777777\\\"><h2>Warum kein LoRA-Workflow enthalten ist</h2><p>OpenMOSS dokumentiert f\\u00fcr Local v1.5 einen vollst\\u00e4ndigen SFT-Trainer, aber keinen allgemeinen v1.5-LoRA-Pfad. Das vorhandene Community-LoRA-Beispiel zielt auf das \\u00e4ltere 8B-Modell; der ComfyUI-v1.5-Node kann au\\u00dferdem keine LoRA laden oder trainieren. Ohne belastbaren v1.5-LoRA-Loader und sicheren Smoke-Test w\\u00e4re ein Trainer auf 32 GB VRAM / 48 GB RAM spekulativ und wird deshalb nicht ausgeliefert.</p><p><a href=\\\"https://github.com/OpenMOSS/MOSS-TTS\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Offizielles OpenMOSS/MOSS-TTS Repository</a></p>\",\"buttonColor\":\"#f66744\",\"lineColor\":\"#f66744\",\"width\":1100,\"height\":2100,\"backgroundColor\":\"#2a2a2a\"}",
-        ""
-      ],
-      "color": "#1d1d1d",
-      "bgcolor": "#2a2a2a",
-      "title": "Workflow-Anleitung und direkte Downloads"
+        "### Kombiworkflow: MOSS-TTS v1.5 (Zero-Shot Voice Clone & Continuation)\n- **SCHALTER (`False`)**: Klont die Stimme direkt aus dem Referenz-Audio und spricht neuen Text.\n- **SCHALTER (`True`)**: Nahtlose Fortsetzung mit exaktem Transkript der Vorlage.\n- Modell-Loader & Audio-Vorlage werden geteilt — kein doppeltes Laden."
+      ]
     },
     {
-      "id": 6,
+      "id": 9,
       "type": "PixaromaRunTimer",
       "pos": [
         40.0,
-        2220.0
+        440.0
       ],
       "size": [
-        210,
-        14
+        226,
+        136
       ],
-      "flags": {
-        "no_title": true
-      },
-      "order": 5,
+      "flags": {},
+      "order": 8,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -256,18 +414,18 @@
       "bgcolor": "#2a2a2a"
     },
     {
-      "id": 7,
+      "id": 13,
       "type": "MarkdownNote",
       "pos": [
-        2800.0,
+        2420.0,
         80.0
       ],
       "size": [
         390,
-        345
+        294
       ],
       "flags": {},
-      "order": 6,
+      "order": 9,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -279,24 +437,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · 1 · MOSS-TTS Local v1.5 laden · Node 1\n\n**Zweck:** Load MOSS-TTS Local Transformer v1.5 and its 48 kHz stereo audio tokenizer with ComfyUI/AIMDO memory tracking.\n\n**Einstellbare Werte**\n- `model` = `MOSS-TTS Local Transformer v1.5 BF16 - OpenMOSS-Team (auto-download)` — Cataloged OpenMOSS MOSS-TTS Local Transformer v1.5. Main weights are stored in ComfyUI/models/mosstts/moss-tts-local-transformer-v1.5/. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `dtype` = `auto` — auto uses the dtype declared by the bundled model config. Manual options are bf16 and fp16. Die Auswahl ändert Rechenpräzision, Speicherbedarf und Hardware-Kompatibilität.\n- `attention` = `sdpa` — auto uses FlashAttention 2 when compatible, SDPA on CUDA fallback, and eager on CPU. Manual eager forces the main model's plain attention path; the codec uses SDPA. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `download_if_missing` = `True` — Download missing main model and required audio-tokenizer model files. Disable for offline operation. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `mosstts_model` (MOSSTTS_MODEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · 1 · MOSS-TTS Local v1.5 laden · Node 1\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `value` = `MOSS-TTS Local Transformer v1.5 BF16 - OpenMOSS-Team (auto-download)` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `mosstts_model` (MOSSTTS_MODEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 8,
+      "id": 14,
       "type": "MarkdownNote",
       "pos": [
-        2800.0,
-        460.0
+        2420.0,
+        420.0
       ],
       "size": [
         390,
         294
       ],
       "flags": {},
-      "order": 7,
+      "order": 10,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -308,24 +466,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · 2 · Audio-Stimmenvorlage laden · Node 2\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `audio` = `MOSS-TTS_Stimmenvorlage.wav` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `AUDIO` (AUDIO, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · 2 · Audio-Stimmenvorlage laden · Node 2\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `audio` = `TaylorSwift_Ref_Audio.mp3` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `AUDIO` (AUDIO, 2 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 9,
+      "id": 15,
       "type": "MarkdownNote",
       "pos": [
-        3280.0,
+        2880.0,
         80.0
       ],
       "size": [
         390,
-        540
+        311
       ],
       "flags": {},
-      "order": 8,
+      "order": 11,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -337,24 +495,24 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · 3 · Text mit Audio-Stimmenvorlage sprechen · Node 3\n\n**Zweck:** Zero-shot voice cloning from a ComfyUI AUDIO reference.\n\n**Einstellbare Werte**\n- `text` = `Hallo! Dieser Text wird mit der Stimme aus dem Referenz-Audio gesprochen.` — Text to synthesize. Inline [pause 0.5s], Pinyin, and IPA are passed through to MOSS-TTS. Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n- `language` = `German` — Language hint. v1.5 performs best when the language is specified. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `instruction` = `Match the reference speaker naturally with relaxed pacing.` — Optional free-form style or delivery instruction. Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n- `duration_tokens` = `0` — Optional duration target in audio tokens. 0 omits the field. MOSS runs around 12.5 tokens per second. Höher erzeugt/verarbeitet mehr bzw. längeren Inhalt und steigert Zeit/VRAM; niedriger verkürzt ihn.\n- `quality` = `clean studio speech` — Optional quality hint field exposed by the MOSS user-message schema. Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n- `sound_event` = `` — Optional sound-event hint field exposed by the MOSS user-message schema. Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n- `ambient_sound` = `` — Optional ambient-sound hint field exposed by the MOSS user-message schema. Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n- `max_new_tokens` = `4096` — Generation budget in audio frames. At 12.5 frames per second, 4096 is roughly 5.5 minutes. Höher erlaubt längere Text-/Sprachausgaben und benötigt mehr Zeit/Speicher; niedriger kürzt früher ab.\n- `do_sample` = `True` — Use stochastic sampling. Disable for deterministic greedy decoding. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `text_temperature` = `1.0` — Sampling temperature for assistant text/audio-control tokens. Höher macht die Auswahl vielfältiger/zufälliger; niedriger wird deterministischer und konservativer.\n- `text_top_p` = `1.0` — Nucleus sampling for assistant text/audio-control tokens. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `text_top_k` = `50` — Top-K sampling for assistant text/audio-control tokens. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `audio_temperature` = `1.7` — Recommended v1.5 audio sampling temperature. Höher macht die Auswahl vielfältiger/zufälliger; niedriger wird deterministischer und konservativer.\n- `audio_top_p` = `0.8` — Recommended v1.5 nucleus sampling cutoff for audio codebooks. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `audio_top_k` = `25` — Recommended v1.5 Top-K cutoff for audio codebooks. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `audio_repetition_penalty` = `1.0` — Penalty for repeated acoustic code patterns. Über 1 unterdrückt Wiederholungen zunehmend; zu hoch kann Wörter, Klang oder Kohärenz beschädigen, nahe 1 bleibt neutral.\n- `seed` = `135792468` — 0 leaves sampling unseeded. Positive values make identical settings repeatable. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `seed_control_after_generate` = `randomize` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n\n**Eingänge**\n- `mosstts_model` (MOSSTTS_MODEL, Link 1): Loaded MOSS-TTS model bundle.\n- `reference_audio` (AUDIO, Link 2): Reference speaker audio. The node encodes it with MOSS-Audio-Tokenizer-v2 before generation.\n\n**Ausgänge**\n- `audio` (AUDIO, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · 3 · Text mit Audio-Stimmenvorlage sprechen · Node 3\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `MossTTSVoiceClone` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- `value` = `Hallo! Dieser Text wird mit der Stimme aus dem Referenz-Audio gesprochen.` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- `mosstts_model` (MOSSTTS_MODEL, Link 1): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `reference_audio` (AUDIO, Link 2): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `audio` (AUDIO, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 10,
+      "id": 16,
       "type": "MarkdownNote",
       "pos": [
-        3280.0,
-        660.0
+        2880.0,
+        440.0
       ],
       "size": [
         390,
         311
       ],
       "flags": {},
-      "order": 9,
+      "order": 12,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -366,24 +524,111 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · 4 · 48-kHz-Stereo-Audio speichern · Node 4\n\n**Zweck:** Saves the input audio to your ComfyUI output directory.\n\n**Einstellbare Werte**\n- `filename_prefix` = `audio/MOSS-TTS-v1.5/voice-clone` — The prefix for the file to save. May include formatting tokens such as %date:yyyy-MM-dd%. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n- `format` = `flac` — The file format in which to save the audio. Ändert die Verarbeitung dieses Nodes entsprechend dem angeschlossenen Datentyp.\n\n**Eingänge**\n- `audio` (AUDIO, Link 3): The audio to save.\n\n**Ausgänge**\n- Keine Ausgänge."
+        "# Erklärung · 4 · 48-kHz-Stereo-Audio speichern · Node 4\n\n**Zweck:** Saves the input audio to your ComfyUI output directory.\n\n**Einstellbare Werte**\n- `filename_prefix` = `audio/MOSS-TTS-v1.5/voice-clone` — The prefix for the file to save. May include formatting tokens such as %date:yyyy-MM-dd%. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n- `format` = `flac` — The file format in which to save the audio. Ändert die Verarbeitung dieses Nodes entsprechend dem angeschlossenen Datentyp.\n\n**Eingänge**\n- `audio` (AUDIO, Link 8): The audio to save.\n\n**Ausgänge**\n- Keine Ausgänge."
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 11,
+      "id": 17,
+      "type": "MarkdownNote",
+      "pos": [
+        3360.0,
+        80.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · 3 · Audio + Transkript + neuen Text fortsetzen · Node 5",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 5,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · 3 · Audio + Transkript + neuen Text fortsetzen · Node 5\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `MossTTSContinueSpeech` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- `value` = `Dies ist der exakte Wortlaut der Audio-Stimmenvorlage.` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- `mosstts_model` (MOSSTTS_MODEL, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `prefix_audio` (AUDIO, Link 4): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `audio` (AUDIO, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 18,
+      "type": "MarkdownNote",
+      "pos": [
+        3360.0,
+        440.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SCHALTER · MODUS · False = Voice Clone (nur Referenz-Audio) | True = Nahtlose Fortsetzung (+ Transkript) · Node 6",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 6,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SCHALTER · MODUS · False = Voice Clone (nur Referenz-Audio) | True = Nahtlose Fortsetzung (+ Transkript) · Node 6\n\n**Zweck:** Stellt einen direkt einstellbaren Wert für verbundene Nodes bereit.\n\n**Einstellbare Werte**\n- `value` = `False` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `value` (BOOLEAN, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `BOOLEAN` (BOOLEAN, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 19,
+      "type": "MarkdownNote",
+      "pos": [
+        3840.0,
+        80.0
+      ],
+      "size": [
+        390,
+        328
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · WEICHE · Voice Clone / Continuation · Node 7",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 7,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · WEICHE · Voice Clone / Continuation · Node 7\n\n**Zweck:** Wählt abhängig von der Einstellung einen von mehreren Daten- oder Verarbeitungspfaden aus.\n\n**Einstellbare Werte**\n- `switch` = `False` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `switch` (BOOLEAN, Link 5): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `on_false` (AUDIO, Link 6): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `on_true` (AUDIO, Link 7): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `output` (AUDIO, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 20,
       "type": "DaWMultiGPUDeviceControl",
       "pos": [
         40.0,
-        2300.0
+        620.0
       ],
       "size": [
         380,
         170
       ],
       "flags": {},
-      "order": 10,
+      "order": 16,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -422,30 +667,30 @@
       "bgcolor": "#205845"
     },
     {
-      "id": 12,
+      "id": 21,
       "type": "MarkdownNote",
       "pos": [
-        3760.0,
-        80.0
+        3840.0,
+        440.0
       ],
       "size": [
         390,
         362
       ],
       "flags": {},
-      "order": 11,
+      "order": 17,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 11",
+      "title": "Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 20",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 11,
+        "dawasteh_note_for": 20,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 11\n\n**Zweck:** Zentrale Dropdowns für die MODEL-, CLIP- und VAE-Geräte aller verbundenen offiziellen Selector-Nodes.\n\n**Einstellbare Werte**\n- `model_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `clip_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `vae_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `model_device` (COMBO, nicht verbunden): Ergebnis dieses Nodes\n- `clip_device` (COMBO, nicht verbunden): Ergebnis dieses Nodes\n- `vae_device` (COMBO, nicht verbunden): Ergebnis dieses Nodes"
+        "# Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 20\n\n**Zweck:** Provide one central set of dropdowns for MODEL, CLIP, and every VAE selector. ↵  ↵ Connect these COMBO outputs to the ``device`` input of ComfyUI's official ↵ Select Model Device, Select CLIP Device, and Select VAE Device nodes. The ↵ node chooses labels only; the official selectors remain responsible for ↵ validating…\n\n**Einstellbare Werte**\n- `model_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `clip_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `vae_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `model_device` (COMBO, nicht verbunden): Ergebnis dieses Nodes\n- `clip_device` (COMBO, nicht verbunden): Ergebnis dieses Nodes\n- `vae_device` (COMBO, nicht verbunden): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
@@ -469,8 +714,40 @@
       "AUDIO"
     ],
     [
+      4,
+      2,
+      0,
+      5,
+      1,
+      "AUDIO"
+    ],
+    [
+      5,
+      6,
+      0,
+      7,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      6,
       3,
-      3,
+      0,
+      7,
+      1,
+      "AUDIO"
+    ],
+    [
+      7,
+      5,
+      0,
+      7,
+      2,
+      "AUDIO"
+    ],
+    [
+      8,
+      7,
       0,
       4,
       0,
@@ -484,8 +761,8 @@
       "bounding": [
         0.0,
         0.0,
-        1180.0,
-        2520.0
+        760.0,
+        840.0
       ],
       "color": "#5B6472",
       "font_size": 24,
@@ -495,10 +772,10 @@
       "id": 2,
       "title": "O1 · ORIGIN INPUTS",
       "bounding": [
-        1260.0,
+        840.0,
         0.0,
-        400.0,
-        260.0
+        440.0,
+        440.0
       ],
       "color": "#7C5CC4",
       "font_size": 24,
@@ -508,7 +785,7 @@
       "id": 3,
       "title": "D1 · DEPENDENCIES",
       "bounding": [
-        1740.0,
+        1360.0,
         0.0,
         360.0,
         240.0
@@ -521,10 +798,10 @@
       "id": 4,
       "title": "T1 · TRANSFORM & TERMINAL",
       "bounding": [
-        2180.0,
+        1800.0,
         0.0,
         500.0,
-        1060.0
+        1900.0
       ],
       "color": "#3F9E6D",
       "font_size": 24,
@@ -534,10 +811,10 @@
       "id": 5,
       "title": "R9 · PARAMETER REFERENCE",
       "bounding": [
-        2760.0,
+        2380.0,
         0.0,
-        1440.0,
-        1020.0
+        1900.0,
+        840.0
       ],
       "color": "#5B6472",
       "font_size": 24,
@@ -555,9 +832,15 @@
       ]
     },
     "frontendVersion": "1.39.19",
+    "dawasteh_v140": {
+      "version": 1,
+      "release": "v1.4.0",
+      "workflow": "Voice Design/MOSS_TTS_V1_5_BF16-Text+Voice-to-Speech.json",
+      "consolidated": true
+    },
     "dawasteh_workflow_refinement": {
       "version": 1,
-      "generated_notes": 5,
+      "generated_notes": 8,
       "x_scale": 1.0,
       "y_scale": 1.0,
       "gap": 40.0,
@@ -605,7 +888,7 @@
         40
       ],
       "stage_gap": 120,
-      "topology_sha256": "c1a713d779e7f4bc73806491be4e6291d7318a6f298e5e24eae7d7e2b81d6f00",
+      "topology_sha256": "9c14a59f1dcbd39d82ff7f750dcd9d1a2af699ff043629475dec4e35ee98cafc",
       "exceptions": []
     }
   },

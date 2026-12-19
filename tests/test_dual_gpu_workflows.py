@@ -47,10 +47,8 @@ def paths() -> list[Path]:
 
 class DualGPUWorkflowTests(unittest.TestCase):
     def test_collection_has_one_central_control_per_workflow(self):
-        # v1.2.3: three video-upscale workflows added; v1.2.4: the Qwen Image 2.1 background remover;
-        # v1.2.6: the WAN 2.2 video upscale; v1.2.8: Qwen Image 2.1 mask inpaint and four pose/depth workflows;
-        # v1.2.9: four Ming Image workflows; v1.3.0: the image prompt enhancer; v1.3.2: LanPaint inpaint and three AnyAngle workflows.
-        self.assertEqual(len(paths()), 269)
+        # v1.4.0: retires legacy/superseded eras, consolidates into RODENT Kombiworkflows, adds 6 new 2026 suites.
+        self.assertEqual(len(paths()), 114)
         for path in paths():
             with self.subTest(path=path.relative_to(ROOT)):
                 workflow = json.loads(path.read_text(encoding="utf-8"))
@@ -89,11 +87,8 @@ class DualGPUWorkflowTests(unittest.TestCase):
                 counts["all_r9700"] += 1
             self.assertEqual(defaults, expected, key)
             self.assertEqual(control["widgets_values"], [expected["MODEL"], expected["CLIP"], expected["VAE"]], key)
-        # v1.2.3 adds three R9700 defaults, v1.2.4 and v1.2.6 one more each, v1.2.8 five, v1.2.9 four, v1.3.0 one;
-        # curated assignments stay intact; v1.3.1 moves LTX-2.3 dev MXFP8 back to the R9700 (its 25 GB text encoder
-        # does not fit the 16 GB card) and the Kandinsky 5 VAE next to its model (the text encoder fills the 16 GB card).
-        # v1.3.2 adds four R9700 defaults (LanPaint inpaint, three AnyAngle workflows).
-        self.assertEqual(counts, {"all_r9700": 238, "curated_split": 29, "v131_resplit": 2})
+        # v1.4.0: 102 R9700 defaults + 12 curated splits (incl. BiRefNet+RMBG3 & Ideogram 4.6 T2I/Edit lightweight CLIP on gpu:1).
+        self.assertEqual(counts, {"all_r9700": 102, "curated_split": 12, "v131_resplit": 0})
 
     def test_every_selector_is_driven_by_the_root_control_or_subgraph_interface(self):
         selector_roles = {selector_type: role for role, (_, _, selector_type) in CONTROL_ROLES.items()}
@@ -135,8 +130,11 @@ class DualGPUWorkflowTests(unittest.TestCase):
         self.assertFalse(DUAL_GPU_DIRECTORY.exists())
         for key in DELETED_PATHS:
             self.assertFalse((WORKFLOWS / key).exists(), key)
+        mig140 = json.loads((ROOT / "tools" / "workflow_migration_v140.json").read_text(encoding="utf-8"))
+        v140_removed = set(mig140["retired"]) | {s for s, d in mig140["consolidated"].items() if s != d}
         for addition in ADDITIONS:
-            self.assertTrue((WORKFLOWS / addition.path).is_file(), addition.path)
+            if addition.path not in v140_removed:
+                self.assertTrue((WORKFLOWS / addition.path).is_file(), addition.path)
         self.assertTrue((WORKFLOWS / "Reference to Video/MiniMax_H3_FL2VA_INT8-First+Last-Frame-to-Video.json").is_file())
 
     def test_migration_is_idempotent(self):
@@ -189,6 +187,13 @@ class DualGPUWorkflowTests(unittest.TestCase):
         expected = {f"workflows/{new_key(path.removeprefix('workflows/'))}" for path in expected}
         from tools.build_anyangle_lanpaint_v132 import build_all as build_v132  # named in the v1.3.1 scheme already
         expected.update(f"workflows/{key}" for key in build_v132())
+        mig140 = json.loads((ROOT / "tools" / "workflow_migration_v140.json").read_text(encoding="utf-8"))
+        v140_removed = {f"workflows/{k}" for k in mig140["retired"]} | {
+            f"workflows/{s}" for s, d in mig140["consolidated"].items() if s != d
+        }
+        expected -= v140_removed
+        from tools.build_v140_workflows import build_all as build_v140
+        expected.update(f"workflows/{key}" for key in build_v140())
         actual = {path.relative_to(ROOT).as_posix() for path in paths()}
         self.assertEqual(actual, expected)
 

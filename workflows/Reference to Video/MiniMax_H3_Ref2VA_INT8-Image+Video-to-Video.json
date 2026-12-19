@@ -1,40 +1,10 @@
 {
-  "id": "74b7a3b4-158e-40d2-9458-973fdf78693e",
-  "revision": 0,
-  "last_node_id": 63,
-  "last_link_id": 48,
   "nodes": [
     {
       "id": 1,
-      "type": "MarkdownNote",
-      "pos": [
-        40.0,
-        80.0
-      ],
-      "size": [
-        560.0,
-        860.0
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "properties": {
-        "Node name for S&R": "MarkdownNote"
-      },
-      "widgets_values": [
-        "# MiniMax H3 + Spectrum — PICTURE + VIDEO → VIDEO\n\nDieser Workflow nutzt **Ref2VA**:\n- **Picture 1** steuert Identität und Aussehen.\n- **Video 1** steuert Bewegung, Timing, Pose und Kamera.\n- Das Ergebnis ist eine neue H3-Generation — kein pixelgenaues Optical-Flow-Editing des Quellvideos.\n\n**Benutzung**\n1. Referenzbild wählen.\n2. Referenzvideo wählen; idealerweise **24 fps** und **2–15 Sekunden**.\n3. Im Prompt die Tags exakt als `<Picture 1>` und `<Video 1>` verwenden.\n4. Dauer und Ausgabegröße einstellen, dann Queue starten.\n\nDie Audio-Ausgabe von `Get Video Components` ist absichtlich nicht mit H3 verbunden, damit auch stumme Videos zuverlässig funktionieren. Soll der Ton des Referenzvideos als Vorlage dienen, `audio` mit `ref_video_audio_0` verbinden und im Prompt zusätzlich `<Audio 1>` nennen.\n\n**Eingestellte lokale Modelle**\n- Diffusion: `MiniMax H3\\minimax_h3_ref2va_pruned_int8_convrot.safetensors`\n- Text Encoder: `MiniMax H3\\qwen3vl_32b_minimax_h3_int8_convrot.safetensors`\n- Video VAE: `MiniMax H3\\minimax_h3_video_vae_fp16.safetensors`\n- Audio VAE: `MiniMax H3\\minimax_h3_audio_vae_fp32.safetensors`\n\nSpectrum läuft mit konservativem Preset. Für maximale Referenztreue `enabled = false` setzen und denselben Seed verwenden.\n\n\n## Neue robuste Bildgröße / Referenzvorbereitung\n- **H3 SIZE A** übernimmt das Seitenverhältnis des primären Bildes, setzt die längste Seite und rundet beide Achsen auf **x32**.\n- **H3 SIZE B** ist die manuelle **Resolution Pixaroma**-Auswahl mit **Snap x32**.\n- Der **Switch WH Pixaroma** steht standardmäßig auf **B**; auf **A** klicken, um automatisch dem Bildformat zu folgen.\n- First/Last-Frame-Workflows schneiden beide Endpunkte vor H3 exakt auf denselben Canvas zu, statt den ersten Frame in H3 strecken zu lassen.\n- Referenzvideos laufen vor Ref2VA stabil mit **24 fps**, maximal 15 s und sauberem H3-Zeit­raster; längere Clips werden bewusst auf den Anfang gekürzt.\n\n\n**Spectrum-Kompatibilität:** Für aktuelles ComfyUI mit `ModelSamplingAV` wird `ComfyUI-Spectrum-MiniMax-H3` **v0.1.10 oder neuer** benötigt; ältere Versionen brechen mit `time_shift_slope` ab.\n"
-      ],
-      "title": "README — MiniMax H3 Spectrum Picture + Video to Video",
-      "color": "#222",
-      "bgcolor": "#000"
-    },
-    {
-      "id": 2,
       "type": "LoadImage",
       "pos": [
-        2920.0,
+        3760.0,
         80.0
       ],
       "size": [
@@ -50,13 +20,13 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            32
+            27
           ]
         },
         {
           "name": "MASK",
           "type": "MASK",
-          "links": null
+          "links": []
         }
       ],
       "properties": {
@@ -66,13 +36,13 @@
         "13_profile_left_00001_.png",
         "image"
       ],
-      "title": "1 — REFERENCE PICTURE / IDENTITY"
+      "title": "GEN-AUDIO · 1 — REFERENCE PICTURE / IDENTITY"
     },
     {
-      "id": 3,
+      "id": 2,
       "type": "LoadVideo",
       "pos": [
-        2920.0,
+        3760.0,
         540.0
       ],
       "size": [
@@ -96,24 +66,24 @@
         "Node name for S&R": "LoadVideo"
       },
       "widgets_values": [
-        "REFERENCE_VIDEO.mp4",
+        "cyber_samurai_chainsaw_lunge_video.mp4",
         "image"
       ],
-      "title": "2 — REFERENCE VIDEO / MOTION + CAMERA"
+      "title": "GEN-AUDIO · 2 — REFERENCE VIDEO / MOTION + CAMERA"
     },
     {
-      "id": 4,
+      "id": 3,
       "type": "DaWH3PrepareReferenceVideo",
       "pos": [
-        2920.0,
-        760.0
+        3760.0,
+        1440.0
       ],
       "size": [
         330,
         210
       ],
       "flags": {},
-      "order": 10,
+      "order": 3,
       "mode": 0,
       "inputs": [
         {
@@ -151,45 +121,45 @@
           "name": "reference_frames_24fps",
           "type": "IMAGE",
           "links": [
-            11
+            10
           ]
         },
         {
           "name": "reference_audio",
           "type": "AUDIO",
-          "links": null
+          "links": []
         },
         {
           "name": "h3_length",
           "type": "INT",
           "links": [
-            29
+            24
           ]
         },
         {
           "name": "source_duration",
           "type": "FLOAT",
-          "links": null
+          "links": []
         },
         {
           "name": "h3_duration",
           "type": "FLOAT",
-          "links": null
+          "links": []
         },
         {
           "name": "source_fps",
           "type": "FLOAT",
-          "links": null
+          "links": []
         },
         {
           "name": "source_frame_count",
           "type": "INT",
-          "links": null
+          "links": []
         },
         {
           "name": "info",
           "type": "STRING",
-          "links": null
+          "links": []
         }
       ],
       "properties": {
@@ -203,10 +173,10 @@
       "title": "24 FPS + 15 s SAFE PREP VIDEO FRAMES (AUDIO OPTIONAL)"
     },
     {
-      "id": 5,
+      "id": 4,
       "type": "PrimitiveStringMultiline",
       "pos": [
-        760.0,
+        880.0,
         80.0
       ],
       "size": [
@@ -214,7 +184,7 @@
         400.0
       ],
       "flags": {},
-      "order": 3,
+      "order": 4,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -222,7 +192,7 @@
           "name": "STRING",
           "type": "STRING",
           "links": [
-            12
+            11
           ]
         }
       ],
@@ -232,15 +202,15 @@
       "widgets_values": [
         "Use <Picture 1> as the identity and appearance reference for the main subject. Use <Video 1> as the reference for motion, timing, pose progression, camera movement, framing, and scene rhythm. Generate a new coherent cinematic shot that combines both: preserve the face, body proportions, clothing, and visual identity from <Picture 1>, while following the movement and camera path from <Video 1>. Natural motion, stable anatomy, consistent identity, no duplicate subjects, no abrupt cuts. Audio: generate synchronized ambience and sound effects appropriate to the new scene."
       ],
-      "title": "3 — PROMPT WITH <Picture 1> + <Video 1>",
+      "title": "GEN-AUDIO · 3 — PROMPT WITH <Picture 1> + <Video 1>",
       "color": "#322",
       "bgcolor": "#533"
     },
     {
-      "id": 6,
+      "id": 5,
       "type": "PixaromaResolution",
       "pos": [
-        760.0,
+        880.0,
         520.0
       ],
       "size": [
@@ -248,7 +218,7 @@
         435
       ],
       "flags": {},
-      "order": 4,
+      "order": 5,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -256,14 +226,14 @@
           "name": "width",
           "type": "INT",
           "links": [
-            35
+            30
           ]
         },
         {
           "name": "height",
           "type": "INT",
           "links": [
-            36
+            31
           ]
         }
       ],
@@ -291,10 +261,10 @@
       "showAdvanced": false
     },
     {
-      "id": 7,
+      "id": 6,
       "type": "PrimitiveFloat",
       "pos": [
-        4080.0,
+        5400.0,
         80.0
       ],
       "size": [
@@ -302,7 +272,7 @@
         75.0
       ],
       "flags": {},
-      "order": 5,
+      "order": 6,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -310,7 +280,7 @@
           "name": "FLOAT",
           "type": "FLOAT",
           "links": [
-            15
+            12
           ]
         }
       ],
@@ -325,10 +295,10 @@
       "bgcolor": "#533"
     },
     {
-      "id": 8,
+      "id": 7,
       "type": "ComfyMathExpression",
       "pos": [
-        4080.0,
+        5400.0,
         200.0
       ],
       "size": [
@@ -336,13 +306,13 @@
         105.0
       ],
       "flags": {},
-      "order": 13,
+      "order": 7,
       "mode": 0,
       "inputs": [
         {
           "name": "values.a",
           "type": "FLOAT,INT,BOOLEAN",
-          "link": 15,
+          "link": 12,
           "label": "a"
         },
         {
@@ -357,19 +327,19 @@
         {
           "name": "FLOAT",
           "type": "FLOAT",
-          "links": null
+          "links": []
         },
         {
           "name": "INT",
           "type": "INT",
           "links": [
-            30
+            25
           ]
         },
         {
           "name": "BOOL",
           "type": "BOOLEAN",
-          "links": null
+          "links": []
         }
       ],
       "properties": {
@@ -381,18 +351,18 @@
       "title": "SECONDS → VALID H3 FRAME COUNT"
     },
     {
-      "id": 12,
+      "id": 8,
       "type": "CLIPLoader",
       "pos": [
-        1460.0,
-        200.0
+        1620.0,
+        80.0
       ],
       "size": [
         560.0,
         120.0
       ],
       "flags": {},
-      "order": 7,
+      "order": 8,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -400,7 +370,7 @@
           "name": "CLIP",
           "type": "CLIP",
           "links": [
-            41
+            75
           ]
         }
       ],
@@ -415,43 +385,11 @@
       "title": "QWEN3-VL TEXT ENCODER — type: minimax"
     },
     {
-      "id": 13,
+      "id": 9,
       "type": "VAELoader",
       "pos": [
-        1460.0,
-        360.0
-      ],
-      "size": [
-        560.0,
-        70.0
-      ],
-      "flags": {},
-      "order": 8,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "VAE",
-          "type": "VAE",
-          "links": [
-            42
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "VAELoader"
-      },
-      "widgets_values": [
-        "MiniMax H3\\minimax_h3_video_vae_fp16.safetensors"
-      ],
-      "title": "VIDEO VAE"
-    },
-    {
-      "id": 14,
-      "type": "VAELoader",
-      "pos": [
-        1460.0,
-        480.0
+        1620.0,
+        240.0
       ],
       "size": [
         560.0,
@@ -466,7 +404,39 @@
           "name": "VAE",
           "type": "VAE",
           "links": [
-            43
+            76
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "MiniMax H3\\minimax_h3_video_vae_fp16.safetensors"
+      ],
+      "title": "VIDEO VAE"
+    },
+    {
+      "id": 10,
+      "type": "VAELoader",
+      "pos": [
+        1620.0,
+        360.0
+      ],
+      "size": [
+        560.0,
+        70.0
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            77
           ]
         }
       ],
@@ -479,18 +449,18 @@
       "title": "AUDIO VAE"
     },
     {
-      "id": 9,
+      "id": 11,
       "type": "UNETLoader",
       "pos": [
-        1460.0,
-        80.0
+        1620.0,
+        480.0
       ],
       "size": [
         560.0,
         90.0
       ],
       "flags": {},
-      "order": 6,
+      "order": 11,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -498,7 +468,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            44
+            78
           ]
         }
       ],
@@ -512,18 +482,18 @@
       "title": "H3 DIFFUSION MODEL"
     },
     {
-      "id": 10,
+      "id": 12,
       "type": "MiniMaxH3SigmaShift",
       "pos": [
-        3520.0,
-        320.0
+        4380.0,
+        560.0
       ],
       "size": [
         320.0,
         110.0
       ],
       "flags": {},
-      "order": 14,
+      "order": 12,
       "mode": 0,
       "inputs": [
         {
@@ -551,18 +521,18 @@
       "title": "MiniMax H3 Sigma Shift — video 12 / audio 3"
     },
     {
-      "id": 11,
+      "id": 13,
       "type": "SpectrumApplyMiniMaxH3",
       "pos": [
-        3520.0,
-        480.0
+        4380.0,
+        880.0
       ],
       "size": [
         390.0,
         350.0
       ],
       "flags": {},
-      "order": 15,
+      "order": 13,
       "mode": 4,
       "inputs": [
         {
@@ -600,10 +570,10 @@
       "title": "Spectrum Apply MiniMax H3 — CONSERVATIVE"
     },
     {
-      "id": 16,
+      "id": 14,
       "type": "RandomNoise",
       "pos": [
-        3520.0,
+        4380.0,
         80.0
       ],
       "size": [
@@ -611,7 +581,7 @@
         90.0
       ],
       "flags": {},
-      "order": 11,
+      "order": 14,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -633,18 +603,18 @@
       "title": "SEED / NOISE"
     },
     {
-      "id": 17,
+      "id": 15,
       "type": "BasicGuider",
       "pos": [
-        3520.0,
-        880.0
+        4840.0,
+        480.0
       ],
       "size": [
         350.0,
         70.0
       ],
       "flags": {},
-      "order": 18,
+      "order": 15,
       "mode": 0,
       "inputs": [
         {
@@ -655,7 +625,7 @@
         {
           "name": "conditioning",
           "type": "CONDITIONING",
-          "link": 20
+          "link": 16
         }
       ],
       "outputs": [
@@ -674,10 +644,10 @@
       "title": "H3 GUIDER"
     },
     {
-      "id": 18,
+      "id": 16,
       "type": "KSamplerSelect",
       "pos": [
-        3520.0,
+        4380.0,
         200.0
       ],
       "size": [
@@ -685,7 +655,7 @@
         70.0
       ],
       "flags": {},
-      "order": 12,
+      "order": 16,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -706,11 +676,11 @@
       "title": "SAMPLER — res_multistep"
     },
     {
-      "id": 19,
+      "id": 17,
       "type": "BasicScheduler",
       "pos": [
-        3520.0,
-        1000.0
+        4840.0,
+        600.0
       ],
       "size": [
         350.0,
@@ -746,18 +716,18 @@
       "title": "SCHEDULER — simple / 8 steps"
     },
     {
-      "id": 20,
+      "id": 18,
       "type": "SamplerCustomAdvanced",
       "pos": [
-        3520.0,
-        1160.0
+        4840.0,
+        1040.0
       ],
       "size": [
         270.0,
         160.0
       ],
       "flags": {},
-      "order": 19,
+      "order": 18,
       "mode": 0,
       "inputs": [
         {
@@ -783,7 +753,7 @@
         {
           "name": "latent_image",
           "type": "LATENT",
-          "link": 21
+          "link": 17
         }
       ],
       "outputs": [
@@ -791,14 +761,14 @@
           "name": "output",
           "type": "LATENT",
           "links": [
-            22,
-            23
+            18,
+            19
           ]
         },
         {
           "name": "denoised_output",
           "type": "LATENT",
-          "links": null
+          "links": []
         }
       ],
       "properties": {
@@ -808,46 +778,46 @@
       "title": "SAMPLE MiniMax H3"
     },
     {
-      "id": 15,
+      "id": 19,
       "type": "MiniMaxH3ReferenceToVideo",
       "pos": [
-        2920.0,
-        1000.0
+        3760.0,
+        1960.0
       ],
       "size": [
         440.0,
         420.0
       ],
       "flags": {},
-      "order": 16,
+      "order": 19,
       "mode": 0,
       "inputs": [
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 17
+          "link": 13
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 18
+          "link": 14
         },
         {
           "name": "audio_vae",
           "type": "VAE",
-          "link": 19
+          "link": 15
         },
         {
           "name": "ref_images.ref_image_0",
           "type": "IMAGE",
-          "link": 39,
+          "link": 34,
           "label": "ref_image_0",
           "shape": 7
         },
         {
           "name": "ref_videos.ref_video_0",
           "type": "IMAGE",
-          "link": 11,
+          "link": 10,
           "label": "ref_video_0",
           "shape": 7
         },
@@ -868,7 +838,7 @@
         {
           "name": "prompt",
           "type": "STRING",
-          "link": 12,
+          "link": 11,
           "widget": {
             "name": "prompt"
           }
@@ -876,7 +846,7 @@
         {
           "name": "width",
           "type": "INT",
-          "link": 37,
+          "link": 32,
           "widget": {
             "name": "width"
           }
@@ -884,7 +854,7 @@
         {
           "name": "height",
           "type": "INT",
-          "link": 38,
+          "link": 33,
           "widget": {
             "name": "height"
           }
@@ -892,7 +862,7 @@
         {
           "name": "length",
           "type": "INT",
-          "link": 31,
+          "link": 26,
           "widget": {
             "name": "length"
           }
@@ -903,14 +873,14 @@
           "name": "positive",
           "type": "CONDITIONING",
           "links": [
-            20
+            16
           ]
         },
         {
           "name": "LATENT",
           "type": "LATENT",
           "links": [
-            21
+            17
           ]
         }
       ],
@@ -927,11 +897,11 @@
       "title": "MiniMax H3 Ref2VA — PICTURE + VIDEO CONDITIONING"
     },
     {
-      "id": 21,
+      "id": 20,
       "type": "VAEDecode",
       "pos": [
-        4460.0,
-        80.0
+        5400.0,
+        1440.0
       ],
       "size": [
         250.0,
@@ -944,12 +914,12 @@
         {
           "name": "samples",
           "type": "LATENT",
-          "link": 22
+          "link": 18
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 24
+          "link": 20
         }
       ],
       "outputs": [
@@ -957,7 +927,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            26
+            22
           ]
         }
       ],
@@ -968,11 +938,11 @@
       "title": "DECODE VIDEO"
     },
     {
-      "id": 22,
+      "id": 21,
       "type": "VAEDecodeAudio",
       "pos": [
-        4460.0,
-        200.0
+        5780.0,
+        80.0
       ],
       "size": [
         250.0,
@@ -985,12 +955,12 @@
         {
           "name": "samples",
           "type": "LATENT",
-          "link": 23
+          "link": 19
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 25
+          "link": 21
         }
       ],
       "outputs": [
@@ -998,7 +968,7 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            27
+            23
           ]
         }
       ],
@@ -1009,11 +979,11 @@
       "title": "DECODE NATIVE AUDIO"
     },
     {
-      "id": 23,
+      "id": 22,
       "type": "CreateVideo",
       "pos": [
-        4460.0,
-        320.0
+        5780.0,
+        440.0
       ],
       "size": [
         300.0,
@@ -1026,12 +996,12 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 26
+          "link": 22
         },
         {
           "name": "audio",
           "type": "AUDIO",
-          "link": 27,
+          "link": 23,
           "shape": 7
         }
       ],
@@ -1040,7 +1010,7 @@
           "name": "VIDEO",
           "type": "VIDEO",
           "links": [
-            28
+            72
           ]
         }
       ],
@@ -1054,742 +1024,31 @@
       "title": "MUX VIDEO + AUDIO — 24 FPS"
     },
     {
-      "id": 24,
-      "type": "SaveVideo",
-      "pos": [
-        4460.0,
-        480.0
-      ],
-      "size": [
-        610.0,
-        130.0
-      ],
-      "flags": {},
-      "order": 23,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "video",
-          "type": "VIDEO",
-          "link": 28
-        }
-      ],
-      "outputs": [
-        {
-          "name": "video",
-          "type": "VIDEO",
-          "links": null
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "SaveVideo"
-      },
-      "widgets_values": [
-        "video/MiniMax_H3_Spectrum_Ref2VA_Picture_Video_to_Video",
-        "auto",
-        "auto"
-      ],
-      "title": "SAVE — PICTURE + VIDEO TO VIDEO"
-    },
-    {
-      "id": 25,
-      "type": "MarkdownNote",
-      "pos": [
-        5240.0,
-        80.0
-      ],
-      "size": [
-        390,
-        311
-      ],
-      "flags": {},
-      "order": 24,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · 1 — REFERENCE PICTURE / IDENTITY · Node 2",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 2,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · 1 — REFERENCE PICTURE / IDENTITY · Node 2\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `image` = `13_profile_left_00001_.png` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `IMAGE` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `MASK` (MASK, nicht verbunden): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 26,
-      "type": "MarkdownNote",
-      "pos": [
-        5240.0,
-        440.0
-      ],
-      "size": [
-        390,
-        294
-      ],
-      "flags": {},
-      "order": 25,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · 2 — REFERENCE VIDEO / MOTION + CAMERA · Node 3",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 3,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · 2 — REFERENCE VIDEO / MOTION + CAMERA · Node 3\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `file` = `REFERENCE_VIDEO.mp4` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `VIDEO` (VIDEO, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 27,
-      "type": "MarkdownNote",
-      "pos": [
-        5240.0,
-        780.0
-      ],
-      "size": [
-        390,
-        345
-      ],
-      "flags": {},
-      "order": 26,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · 24 FPS + 15 s SAFE PREP VIDEO FRAMES (AUDIO OPTIONAL) · Node 4",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 4,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · 24 FPS + 15 s SAFE PREP VIDEO FRAMES (AUDIO OPTIONAL) · Node 4\n\n**Zweck:** Reads source duration before model loading, converts motion to 24 fps, snaps the generation length upward to H3's 17k+5 grid, and pads only the final grid tail.\n\n**Einstellbare Werte**\n- `max_seconds` = `15.0` — Safety guard. H3 reference videos are officially intended for about 2-15 s; longer is experimental. Höher erzeugt/verarbeitet mehr bzw. längeren Inhalt und steigert Zeit/VRAM; niedriger verkürzt ihn.\n- `overflow_mode` = `trim_to_max` — error stops before model loading; trim_to_max deliberately uses only the beginning. Die Auswahl bestimmt den Verarbeitungs- bzw. Dateimodus und dessen Kompatibilität.\n- `require_audio` = `False` — Raise a clear error when the reference video has no soundtrack. Disable only after removing <Audio 1> from the prompt. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `video` (VIDEO, Link 9): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `max_seconds` (FLOAT, nicht verbunden): Safety guard. H3 reference videos are officially intended for about 2-15 s; longer is experimental.\n- `overflow_mode` (COMBO, nicht verbunden): error stops before model loading; trim_to_max deliberately uses only the beginning.\n- `require_audio` (BOOLEAN, nicht verbunden): Raise a clear error when the reference video has no soundtrack. Disable only after removing <Audio 1> from the prompt.\n\n**Ausgänge**\n- `reference_frames_24fps` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `reference_audio` (AUDIO, nicht verbunden): Ergebnis dieses Nodes\n- `h3_length` (INT, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `source_duration` (FLOAT, nicht verbunden): Ergebnis dieses Nodes\n- `h3_duration` (FLOAT, nicht verbunden): Ergebnis dieses Nodes\n- `source_fps` (FLOAT, nicht verbunden): Ergebnis dieses Nodes\n- `source_frame_count` (INT, nicht verbunden): Ergebnis dieses Nodes\n- `info` (STRING, nicht verbunden): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 28,
-      "type": "MarkdownNote",
-      "pos": [
-        5240.0,
-        1160.0
-      ],
-      "size": [
-        390,
-        294
-      ],
-      "flags": {},
-      "order": 27,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · 3 — PROMPT WITH <Picture 1> + <Video 1> · Node 5",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 5,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · 3 — PROMPT WITH <Picture 1> + <Video 1> · Node 5\n\n**Zweck:** Stellt einen direkt einstellbaren Wert für verbundene Nodes bereit.\n\n**Einstellbare Werte**\n- `value` = `Use <Picture 1> as the identity and appearance reference for the main subject. Use <Video 1> as the reference…` — Steuert diesen Parameter. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `STRING` (STRING, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 30,
-      "type": "MarkdownNote",
-      "pos": [
-        5240.0,
-        1500.0
-      ],
-      "size": [
-        390,
-        294
-      ],
-      "flags": {},
-      "order": 29,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · 5 — OUTPUT DURATION (SECONDS) · Node 7",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 7,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · 5 — OUTPUT DURATION (SECONDS) · Node 7\n\n**Zweck:** Stellt einen direkt einstellbaren Wert für verbundene Nodes bereit.\n\n**Einstellbare Werte**\n- `value` = `5.0` — Steuert diesen Parameter. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `FLOAT` (FLOAT, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 31,
-      "type": "MarkdownNote",
-      "pos": [
-        5240.0,
-        1840.0
-      ],
-      "size": [
-        390,
-        345
-      ],
-      "flags": {},
-      "order": 30,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · SECONDS → VALID H3 FRAME COUNT · Node 8",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 8,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · SECONDS → VALID H3 FRAME COUNT · Node 8\n\n**Zweck:** Berechnet oder konvertiert numerische Werte für nachfolgende Nodes.\n\n**Einstellbare Werte**\n- `expression` = `max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17` — Steuert diesen Parameter. Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n\n**Eingänge**\n- `values.a` (FLOAT,INT,BOOLEAN, Link 15): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `values.b` (FLOAT,INT,BOOLEAN, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `FLOAT` (FLOAT, nicht verbunden): Ergebnis dieses Nodes\n- `INT` (INT, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `BOOL` (BOOLEAN, nicht verbunden): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 32,
-      "type": "MarkdownNote",
-      "pos": [
-        5240.0,
-        2220.0
-      ],
-      "size": [
-        390,
-        311
-      ],
-      "flags": {},
-      "order": 31,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · H3 DIFFUSION MODEL · Node 9",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 9,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · H3 DIFFUSION MODEL · Node 9\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `unet_name` = `MiniMax H3\\minimax_h3_ref2va_pruned_int8_convrot.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `weight_dtype` = `default` — Steuert diesen Parameter. Die Auswahl ändert Rechenpräzision, Speicherbedarf und Hardware-Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `MODEL` (MODEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 33,
-      "type": "MarkdownNote",
-      "pos": [
-        5720.0,
-        80.0
-      ],
-      "size": [
-        390,
-        311
-      ],
-      "flags": {},
-      "order": 32,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · MiniMax H3 Sigma Shift — video 12 / audio 3 · Node 10",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 10,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · MiniMax H3 Sigma Shift — video 12 / audio 3 · Node 10\n\n**Zweck:** Set the video/audio flow shifts.\n\n**Einstellbare Werte**\n- `shift_video` = `12.0` — Steuert diesen Parameter. Höher verschiebt den Rausch-/Sigma-Zeitplan und gewichtet andere Denoising-Phasen; zu starke Abweichungen können Qualität kosten.\n- `shift_audio` = `3.0` — Steuert diesen Parameter. Höher verschiebt den Rausch-/Sigma-Zeitplan und gewichtet andere Denoising-Phasen; zu starke Abweichungen können Qualität kosten.\n\n**Eingänge**\n- `model` (MODEL, Link 1): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `MODEL` (MODEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 34,
-      "type": "MarkdownNote",
-      "pos": [
-        5720.0,
-        440.0
-      ],
-      "size": [
-        390,
-        464
-      ],
-      "flags": {},
-      "order": 33,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · Spectrum Apply MiniMax H3 — CONSERVATIVE · Node 11",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 11,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · Spectrum Apply MiniMax H3 — CONSERVATIVE · Node 11\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `SpectrumApplyMiniMaxH3` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- `enabled` = `True` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `blend_weight` = `0.5` — Steuert diesen Parameter. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n- `degree` = `4` — Steuert diesen Parameter. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `ridge_lambda` = `0.1` — Steuert diesen Parameter. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `window_size` = `2.0` — Steuert diesen Parameter. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `flex_window` = `0.75` — Steuert diesen Parameter. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `warmup_steps` = `5` — Steuert diesen Parameter. Höher fährt die Lernrate länger sanft hoch und stabilisiert den Start, verkürzt aber die volle Lernphase; niedriger erreicht die Ziel-Lernrate früher.\n- `tail_actual_steps` = `1` — Steuert diesen Parameter. Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n- `max_history` = `8` — Steuert diesen Parameter. Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `debug` = `False` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n- `history_storage` = `system_ram` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- `model` (MODEL, Link 2): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `model` (MODEL, 2 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 35,
-      "type": "MarkdownNote",
-      "pos": [
-        5720.0,
-        940.0
-      ],
-      "size": [
-        390,
-        328
-      ],
-      "flags": {},
-      "order": 34,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · QWEN3-VL TEXT ENCODER — type: minimax · Node 12",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 12,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · QWEN3-VL TEXT ENCODER — type: minimax · Node 12\n\n**Zweck:** Recipes: ↵ sd: clip-l ↵ stable cascade: clip-g ↵ sd3: t5 xxl / clip-g / clip-l ↵ stable audio: t5 base ↵ mochi: t5 xxl ↵ cogvideox: t5 xxl (226-token padding) ↵ cosmos: old t5 xxl ↵ lumina2: gemma 2 2B ↵ wan: umt5 xxl ↵ hidream: llama-3.1 (Recommend) or t5 ↵ omnigen2: qwen vl 2.5 3B ↵ joyimage: qwen3-vl 8B ↵ lens: gpt…\n\n**Einstellbare Werte**\n- `clip_name` = `MiniMax H3\\qwen3vl_32b_minimax_h3_int8_convrot.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `type` = `minimax` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `device` = `default` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `CLIP` (CLIP, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 36,
-      "type": "MarkdownNote",
-      "pos": [
-        5720.0,
-        1300.0
-      ],
-      "size": [
-        390,
-        294
-      ],
-      "flags": {},
-      "order": 35,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · VIDEO VAE · Node 13",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 13,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · VIDEO VAE · Node 13\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `vae_name` = `MiniMax H3\\minimax_h3_video_vae_fp16.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `VAE` (VAE, 2 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 37,
-      "type": "MarkdownNote",
-      "pos": [
-        5720.0,
-        1640.0
-      ],
-      "size": [
-        390,
-        294
-      ],
-      "flags": {},
-      "order": 36,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · AUDIO VAE · Node 14",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 14,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · AUDIO VAE · Node 14\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `vae_name` = `MiniMax H3\\minimax_h3_audio_vae_fp32.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `VAE` (VAE, 2 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 38,
-      "type": "MarkdownNote",
-      "pos": [
-        5720.0,
-        1980.0
-      ],
-      "size": [
-        390,
-        540
-      ],
-      "flags": {},
-      "order": 37,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · MiniMax H3 Ref2VA — PICTURE + VIDEO CONDITIONING · Node 15",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 15,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · MiniMax H3 Ref2VA — PICTURE + VIDEO CONDITIONING · Node 15\n\n**Zweck:** /   /   reference conditioning for MiniMax H3. Use the same tags when prompting.\n\n**Einstellbare Werte**\n- `prompt` = `Use <Picture 1> as the identity and appearance reference for the main subject. Use <Video 1> as the reference…` — Steuert diesen Parameter. Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n- `width` = `1344` — Steuert diesen Parameter. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `height` = `768` — Steuert diesen Parameter. Höher liefert mehr Auflösung/Fläche, benötigt aber mehr VRAM und Zeit; niedriger ist schneller und sparsamer.\n- `length` = `124` — Frame count at 24 fps, (124 = ~5s, trained range is ~124-362) Höher erzeugt/verarbeitet mehr bzw. längeren Inhalt und steigert Zeit/VRAM; niedriger verkürzt ihn.\n- `ref_image_size` = `match` — Reference image sizing. 'match' scales each ref (down only, keeping aspect) to the generation's pixel area; 'max' uses the reference pipeline's 2048px short edge for best identity… Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- `clip` (CLIP, Link 17): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `vae` (VAE, Link 18): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `audio_vae` (VAE, Link 19): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `ref_images.ref_image_0` (IMAGE, Link 39): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `ref_videos.ref_video_0` (IMAGE, Link 11): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `ref_video_audios.ref_video_audio_0` (AUDIO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `ref_audios.ref_audio_0` (AUDIO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `prompt` (STRING, Link 12): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `width` (INT, Link 37): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `height` (INT, Link 38): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `length` (INT, Link 31): Frame count at 24 fps, (124 = ~5s, trained range is ~124-362)\n\n**Ausgänge**\n- `positive` (CONDITIONING, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `LATENT` (LATENT, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 39,
-      "type": "MarkdownNote",
-      "pos": [
-        5720.0,
-        2560.0
-      ],
-      "size": [
-        390,
-        311
-      ],
-      "flags": {},
-      "order": 38,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · SEED / NOISE · Node 16",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 16,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · SEED / NOISE · Node 16\n\n**Zweck:** Erzeugt oder verändert das Start-Rauschen, das die Variation des generierten Ergebnisses bestimmt.\n\n**Einstellbare Werte**\n- `noise_seed` = `271828182845904` — Steuert diesen Parameter. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `noise_seed_control_after_generate` = `fixed` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `NOISE` (NOISE, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 40,
-      "type": "MarkdownNote",
-      "pos": [
-        6200.0,
-        80.0
-      ],
-      "size": [
-        390,
-        311
-      ],
-      "flags": {},
-      "order": 39,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · H3 GUIDER · Node 17",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 17,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · H3 GUIDER · Node 17\n\n**Zweck:** Erzeugt, kombiniert oder gewichtet Konditionierungen, die das generative Modell während des Samplings steuern.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `model` (MODEL, Link 3): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `conditioning` (CONDITIONING, Link 20): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `GUIDER` (GUIDER, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 41,
-      "type": "MarkdownNote",
-      "pos": [
-        6200.0,
-        440.0
-      ],
-      "size": [
-        390,
-        294
-      ],
-      "flags": {},
-      "order": 40,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · SAMPLER — res_multistep · Node 18",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 18,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · SAMPLER — res_multistep · Node 18\n\n**Zweck:** Steuert Sampling, Zeitplan oder Modell-Sampling für den schrittweisen Rauschabbau.\n\n**Einstellbare Werte**\n- `sampler_name` = `res_multistep` — Steuert diesen Parameter. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `SAMPLER` (SAMPLER, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 42,
-      "type": "MarkdownNote",
-      "pos": [
-        6200.0,
-        780.0
-      ],
-      "size": [
-        390,
-        328
-      ],
-      "flags": {},
-      "order": 41,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · SCHEDULER — simple / 8 steps · Node 19",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 19,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · SCHEDULER — simple / 8 steps · Node 19\n\n**Zweck:** Steuert Sampling, Zeitplan oder Modell-Sampling für den schrittweisen Rauschabbau.\n\n**Einstellbare Werte**\n- `scheduler` = `simple` — Steuert diesen Parameter. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `steps` = `8` — Steuert diesen Parameter. Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n- `denoise` = `1` — Steuert diesen Parameter. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n\n**Eingänge**\n- `model` (MODEL, Link 4): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `SIGMAS` (SIGMAS, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 43,
-      "type": "MarkdownNote",
-      "pos": [
-        6200.0,
-        1140.0
-      ],
-      "size": [
-        390,
-        379
-      ],
-      "flags": {},
-      "order": 42,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · SAMPLE MiniMax H3 · Node 20",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 20,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · SAMPLE MiniMax H3 · Node 20\n\n**Zweck:** Steuert Sampling, Zeitplan oder Modell-Sampling für den schrittweisen Rauschabbau.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `noise` (NOISE, Link 5): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `guider` (GUIDER, Link 6): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `sampler` (SAMPLER, Link 7): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `sigmas` (SIGMAS, Link 8): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `latent_image` (LATENT, Link 21): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `output` (LATENT, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `denoised_output` (LATENT, nicht verbunden): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 44,
-      "type": "MarkdownNote",
-      "pos": [
-        6200.0,
-        1560.0
-      ],
-      "size": [
-        390,
-        311
-      ],
-      "flags": {},
-      "order": 43,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · DECODE VIDEO · Node 21",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 21,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · DECODE VIDEO · Node 21\n\n**Zweck:** Decodes latent images back into pixel space images.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `samples` (LATENT, Link 22): The latent to be decoded.\n- `vae` (VAE, Link 24): The VAE model used for decoding the latent.\n\n**Ausgänge**\n- `IMAGE` (IMAGE, 1 Verbindung(en)): The decoded image."
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 45,
-      "type": "MarkdownNote",
-      "pos": [
-        6200.0,
-        1920.0
-      ],
-      "size": [
-        390,
-        311
-      ],
-      "flags": {},
-      "order": 44,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · DECODE NATIVE AUDIO · Node 22",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 22,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · DECODE NATIVE AUDIO · Node 22\n\n**Zweck:** Dekodiert Latents mit dem VAE zu sicht- oder hörbaren Mediendaten.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `samples` (LATENT, Link 23): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `vae` (VAE, Link 25): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `AUDIO` (AUDIO, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 46,
-      "type": "MarkdownNote",
-      "pos": [
-        6200.0,
-        2280.0
-      ],
-      "size": [
-        390,
-        328
-      ],
-      "flags": {},
-      "order": 45,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · MUX VIDEO + AUDIO — 24 FPS · Node 23",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 23,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · MUX VIDEO + AUDIO — 24 FPS · Node 23\n\n**Zweck:** Create a video from images.\n\n**Einstellbare Werte**\n- `fps` = `24` — Steuert diesen Parameter. Höher wirkt flüssiger und erzeugt/verarbeitet mehr Frames pro Sekunde; niedriger spart Rechenzeit/Dateigröße.\n- `bit_depth` = `8` — Bit depth of the created video. 10-bit keeps smoother gradients with less banding, but some players and downstream nodes may not support it. Höher bewahrt feinere Farb-/Dynamikabstufungen, vergrößert aber Datenmenge und Datei; niedriger ist kompakter.\n\n**Eingänge**\n- `images` (IMAGE, Link 26): The images to create a video from.\n- `audio` (AUDIO, Link 27): The audio to add to the video.\n\n**Ausgänge**\n- `VIDEO` (VIDEO, 1 Verbindung(en)): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 47,
-      "type": "MarkdownNote",
-      "pos": [
-        6680.0,
-        80.0
-      ],
-      "size": [
-        390,
-        328
-      ],
-      "flags": {},
-      "order": 46,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Erklärung · SAVE — PICTURE + VIDEO TO VIDEO · Node 24",
-      "properties": {
-        "Node name for S&R": "MarkdownNote",
-        "cnr_id": "comfy-core",
-        "dawasteh_note_for": 24,
-        "dawasteh_generated_note": true
-      },
-      "widgets_values": [
-        "# Erklärung · SAVE — PICTURE + VIDEO TO VIDEO · Node 24\n\n**Zweck:** Saves the input videos to your ComfyUI output directory.\n\n**Einstellbare Werte**\n- `filename_prefix` = `video/MiniMax_H3_Spectrum_Ref2VA_Picture_Video_to_Video` — The prefix for the file to save. This may include formatting information such as %date:yyyy-MM-dd% or %Empty Latent Image.width% to include values from nodes. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n- `format` = `auto` — The format to save the video as. Die Auswahl bestimmt den Verarbeitungs- bzw. Dateimodus und dessen Kompatibilität.\n- `codec` = `auto` — The codec to use for the video. Ändert die Verarbeitung dieses Nodes entsprechend dem angeschlossenen Datentyp.\n\n**Eingänge**\n- `video` (VIDEO, Link 28): The video to save.\n\n**Ausgänge**\n- `video` (VIDEO, nicht verbunden): Ergebnis dieses Nodes"
-      ],
-      "color": "#1b2638",
-      "bgcolor": "#101722"
-    },
-    {
-      "id": 48,
-      "type": "PixaromaRunTimer",
-      "pos": [
-        40.0,
-        980.0
-      ],
-      "size": [
-        226,
-        14
-      ],
-      "flags": {
-        "no_title": true
-      },
-      "order": 47,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "properties": {
-        "Node name for S&R": "PixaromaRunTimer",
-        "cnr_id": "ComfyUI-Pixaroma"
-      },
-      "widgets_values": [
-        {
-          "version": 1,
-          "color": "#f66744",
-          "decimals": 0,
-          "chime": true,
-          "sound": "",
-          "volume": 70
-        }
-      ],
-      "color": "#1d1d1d",
-      "bgcolor": "#2a2a2a"
-    },
-    {
-      "id": 49,
+      "id": 23,
       "type": "PixaromaSwitch",
       "pos": [
-        4080.0,
-        640.0
+        5400.0,
+        940.0
       ],
       "size": [
         300,
         90
       ],
       "flags": {},
-      "order": 48,
+      "order": 23,
       "mode": 0,
       "inputs": [
         {
           "label": "​",
           "name": "input_1",
           "type": "*",
-          "link": 29
+          "link": 24
         },
         {
           "label": "​",
           "name": "input_2",
           "type": "*",
-          "link": 30
+          "link": 25
         },
         {
           "label": "​",
@@ -1803,7 +1062,7 @@
           "name": "output",
           "type": "INT",
           "links": [
-            31
+            26
           ]
         }
       ],
@@ -1825,10 +1084,10 @@
       "bgcolor": "#2a2a2a"
     },
     {
-      "id": 50,
+      "id": 24,
       "type": "PixaromaLongestSide",
       "pos": [
-        4080.0,
+        5400.0,
         340.0
       ],
       "size": [
@@ -1836,13 +1095,13 @@
         260
       ],
       "flags": {},
-      "order": 49,
+      "order": 24,
       "mode": 0,
       "inputs": [
         {
           "name": "image",
           "type": "IMAGE",
-          "link": 32
+          "link": 27
         }
       ],
       "outputs": [
@@ -1850,21 +1109,21 @@
           "name": "image",
           "type": "IMAGE",
           "links": [
-            39
+            34
           ]
         },
         {
           "name": "width",
           "type": "INT",
           "links": [
-            33
+            28
           ]
         },
         {
           "name": "height",
           "type": "INT",
           "links": [
-            34
+            29
           ]
         }
       ],
@@ -1923,43 +1182,43 @@
       "bgcolor": "#2a2a2a"
     },
     {
-      "id": 51,
+      "id": 25,
       "type": "PixaromaSwitchWH",
       "pos": [
-        4080.0,
-        760.0
+        5400.0,
+        1080.0
       ],
       "size": [
         240,
         140
       ],
       "flags": {},
-      "order": 50,
+      "order": 25,
       "mode": 0,
       "inputs": [
         {
           "name": "width_a",
           "shape": 7,
           "type": "INT",
-          "link": 33
+          "link": 28
         },
         {
           "name": "height_a",
           "shape": 7,
           "type": "INT",
-          "link": 34
+          "link": 29
         },
         {
           "name": "width_b",
           "shape": 7,
           "type": "INT",
-          "link": 35
+          "link": 30
         },
         {
           "name": "height_b",
           "shape": 7,
           "type": "INT",
-          "link": 36
+          "link": 31
         }
       ],
       "outputs": [
@@ -1967,14 +1226,14 @@
           "name": "width",
           "type": "INT",
           "links": [
-            37
+            32
           ]
         },
         {
           "name": "height",
           "type": "INT",
           "links": [
-            38
+            33
           ]
         }
       ],
@@ -1991,25 +1250,25 @@
       "bgcolor": "#2a2a2a"
     },
     {
-      "id": 52,
+      "id": 26,
       "type": "LoraLoaderModelOnly",
       "pos": [
-        2100.0,
-        440.0
+        2920.0,
+        560.0
       ],
       "size": [
         670,
         140
       ],
       "flags": {},
-      "order": 51,
+      "order": 26,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 40
+          "link": 35
         },
         {
           "localized_name": "lora_name",
@@ -2055,22 +1314,2745 @@
       "bgcolor": "#535"
     },
     {
-      "id": 53,
-      "type": "MarkdownNote",
+      "id": 27,
+      "type": "LoadImage",
       "pos": [
-        6680.0,
+        3760.0,
+        760.0
+      ],
+      "size": [
+        350.0,
+        420.0
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            62
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "13_profile_left_00001_.png",
+        "image"
+      ],
+      "title": "KEEP-SOUND · 1 — REFERENCE IMAGE / IDENTITY"
+    },
+    {
+      "id": 28,
+      "type": "LoadVideo",
+      "pos": [
+        3760.0,
+        1220.0
+      ],
+      "size": [
+        350.0,
+        170.0
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            44
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "cyber_samurai_chainsaw_lunge_video.mp4",
+        "image"
+      ],
+      "title": "KEEP-SOUND · 2 — REFERENCE VIDEO / MOTION + SOUND"
+    },
+    {
+      "id": 29,
+      "type": "DaWH3PrepareReferenceVideo",
+      "pos": [
+        3760.0,
+        1680.0
+      ],
+      "size": [
+        430.0,
+        250.0
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 44
+        },
+        {
+          "name": "max_seconds",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "max_seconds"
+          }
+        },
+        {
+          "name": "overflow_mode",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "overflow_mode"
+          }
+        },
+        {
+          "name": "require_audio",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "require_audio"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reference_frames_24fps",
+          "type": "IMAGE",
+          "links": [
+            45
+          ]
+        },
+        {
+          "name": "reference_audio",
+          "type": "AUDIO",
+          "links": [
+            46
+          ]
+        },
+        {
+          "name": "h3_length",
+          "type": "INT",
+          "links": [
+            48
+          ]
+        },
+        {
+          "name": "source_duration",
+          "type": "FLOAT",
+          "links": [
+            61
+          ]
+        },
+        {
+          "name": "h3_duration",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "source_fps",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "source_frame_count",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DaWH3PrepareReferenceVideo"
+      },
+      "widgets_values": [
+        15.0,
+        "trim_to_max",
+        true
+      ],
+      "title": "AUTO LENGTH + 24 FPS REFERENCE PREP",
+      "color": "#263238",
+      "bgcolor": "#37474f"
+    },
+    {
+      "id": 30,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        880.0,
+        1000.0
+      ],
+      "size": [
+        580.0,
+        360.0
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            47
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "Use <Picture 1> as the identity, face, body, clothing, and visual-style reference. Use <Audio 1> as the soundtrack reference from the same source clip. Use <Video 1> for motion, pose progression, timing, performance, camera movement, framing, and scene rhythm. Create a new coherent cinematic shot with stable anatomy and consistent identity. Follow the reference timing without duplicating subjects or introducing abrupt cuts. Generate synchronized new audio appropriate to the transformed scene."
+      ],
+      "title": "KEEP-SOUND · 3 — PROMPT: <Picture 1> + <Audio 1> + <Video 1>",
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 31,
+      "type": "PixaromaResolution",
+      "pos": [
+        880.0,
+        1400.0
+      ],
+      "size": [
+        240,
+        435
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            65
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            66
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "Node name for S&R": "PixaromaResolution",
+        "resolutionState": "{\"mode\":\"preset\",\"ratio\":\"16:9\",\"w\":864,\"h\":480,\"custom_w\":864,\"custom_h\":480,\"custom_ratio_w\":16,\"custom_ratio_h\":9,\"snap\":32}"
+      },
+      "widgets_values": [
+        {
+          "mode": "preset",
+          "ratio": "16:9",
+          "w": 864,
+          "h": 480,
+          "custom_w": 864,
+          "custom_h": 480,
+          "custom_ratio_w": 16,
+          "custom_ratio_h": 9,
+          "snap": 32
+        }
+      ],
+      "title": "H3 SIZE B — MANUAL RESOLUTION (SNAP x32)",
+      "color": "#322",
+      "bgcolor": "#533",
+      "showAdvanced": false
+    },
+    {
+      "id": 32,
+      "type": "CLIPLoader",
+      "pos": [
+        1620.0,
+        600.0
+      ],
+      "size": [
+        570.0,
+        120.0
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            79
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "MiniMax H3\\qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "minimax",
+        "default"
+      ],
+      "title": "QWEN3-VL TEXT ENCODER — minimax"
+    },
+    {
+      "id": 33,
+      "type": "VAELoader",
+      "pos": [
+        1620.0,
+        760.0
+      ],
+      "size": [
+        570.0,
+        70.0
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            80
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "MiniMax H3\\minimax_h3_video_vae_fp16.safetensors"
+      ],
+      "title": "VIDEO VAE"
+    },
+    {
+      "id": 34,
+      "type": "VAELoader",
+      "pos": [
+        2280.0,
+        80.0
+      ],
+      "size": [
+        570.0,
+        70.0
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            81
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "MiniMax H3\\minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "title": "AUDIO VAE"
+    },
+    {
+      "id": 35,
+      "type": "UNETLoader",
+      "pos": [
+        2280.0,
+        200.0
+      ],
+      "size": [
+        570.0,
+        90.0
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            82
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "MiniMax H3\\minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "title": "H3 REF2VA DIFFUSION MODEL"
+    },
+    {
+      "id": 36,
+      "type": "MiniMaxH3SigmaShift",
+      "pos": [
+        4380.0,
+        720.0
+      ],
+      "size": [
+        320.0,
+        110.0
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 36
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            37
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3SigmaShift"
+      },
+      "widgets_values": [
+        12.0,
+        3.0
+      ],
+      "title": "MiniMax H3 Sigma Shift — video 12 / audio 3"
+    },
+    {
+      "id": 37,
+      "type": "SpectrumApplyMiniMaxH3",
+      "pos": [
+        4840.0,
+        80.0
+      ],
+      "size": [
+        390.0,
+        350.0
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 37
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            38,
+            39
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SpectrumApplyMiniMaxH3"
+      },
+      "widgets_values": [
+        true,
+        0.5,
+        4,
+        0.1,
+        2.0,
+        0.75,
+        5,
+        1,
+        8,
+        false,
+        "system_ram"
+      ],
+      "title": "Spectrum MiniMax H3 — CONSERVATIVE"
+    },
+    {
+      "id": 38,
+      "type": "RandomNoise",
+      "pos": [
+        4380.0,
+        320.0
+      ],
+      "size": [
+        350.0,
+        90.0
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            40
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        271828182845904,
+        "fixed"
+      ],
+      "title": "SEED / NOISE"
+    },
+    {
+      "id": 39,
+      "type": "BasicGuider",
+      "pos": [
+        4840.0,
+        760.0
+      ],
+      "size": [
+        350.0,
+        70.0
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 38
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 52
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            41
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "widgets_values": [],
+      "title": "H3 GUIDER"
+    },
+    {
+      "id": 40,
+      "type": "KSamplerSelect",
+      "pos": [
+        4380.0,
         440.0
       ],
       "size": [
-        560,
-        430
+        350.0,
+        70.0
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            42
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "res_multistep"
+      ],
+      "title": "SAMPLER — res_multistep"
+    },
+    {
+      "id": 41,
+      "type": "BasicScheduler",
+      "pos": [
+        4840.0,
+        880.0
+      ],
+      "size": [
+        350.0,
+        130.0
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            43
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        8,
+        1
+      ],
+      "title": "SCHEDULER — simple / 8 steps"
+    },
+    {
+      "id": 42,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        3760.0,
+        2420.0
+      ],
+      "size": [
+        460.0,
+        450.0
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 49
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 50
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 51
+        },
+        {
+          "name": "ref_images.ref_image_0",
+          "type": "IMAGE",
+          "link": 69,
+          "label": "ref_image_0",
+          "shape": 7
+        },
+        {
+          "name": "ref_videos.ref_video_0",
+          "type": "IMAGE",
+          "link": 45,
+          "label": "ref_video_0",
+          "shape": 7
+        },
+        {
+          "name": "ref_video_audios.ref_video_audio_0",
+          "type": "AUDIO",
+          "link": 46,
+          "label": "ref_video_audio_0",
+          "shape": 7
+        },
+        {
+          "name": "ref_audios.ref_audio_0",
+          "type": "AUDIO",
+          "link": null,
+          "label": "ref_audio_0",
+          "shape": 7
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "link": 47,
+          "widget": {
+            "name": "prompt"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 67,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 68,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": 48,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            52
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            53
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "widgets_values": [
+        "Use <Picture 1> as the identity, face, body, clothing, and visual-style reference. Use <Audio 1> as the soundtrack reference from the same source clip. Use <Video 1> for motion, pose progression, timing, performance, camera movement, framing, and scene rhythm. Create a new coherent cinematic shot with stable anatomy and consistent identity. Follow the reference timing without duplicating subjects or introducing abrupt cuts. Generate synchronized new audio appropriate to the transformed scene.",
+        1344,
+        768,
+        124,
+        "match"
+      ],
+      "title": "H3 REF2VA — IMAGE + VIDEO + VIDEO SOUND / AUTO LENGTH"
+    },
+    {
+      "id": 43,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        4840.0,
+        1240.0
+      ],
+      "size": [
+        270.0,
+        160.0
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 40
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 41
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 42
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 43
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 53
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            54,
+            56
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": [],
+      "title": "SAMPLE MiniMax H3"
+    },
+    {
+      "id": 44,
+      "type": "VAEDecode",
+      "pos": [
+        5780.0,
+        200.0
+      ],
+      "size": [
+        250.0,
+        70.0
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 54
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 55
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            58
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "title": "DECODE VIDEO"
+    },
+    {
+      "id": 45,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        5780.0,
+        320.0
+      ],
+      "size": [
+        250.0,
+        70.0
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 56
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 57
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            59
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "widgets_values": [],
+      "title": "DECODE H3-GENERATED AUDIO"
+    },
+    {
+      "id": 46,
+      "type": "CreateVideo",
+      "pos": [
+        5780.0,
+        600.0
+      ],
+      "size": [
+        320.0,
+        115.0
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 58
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 59,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            60
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24,
+        8
+      ],
+      "title": "CREATE VIDEO + H3 AUDIO — 24 FPS"
+    },
+    {
+      "id": 47,
+      "type": "Video Slice",
+      "pos": [
+        880.0,
+        2060.0
+      ],
+      "size": [
+        330.0,
+        170.0
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 60
+        },
+        {
+          "name": "start_time",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "start_time"
+          }
+        },
+        {
+          "name": "duration",
+          "type": "FLOAT",
+          "link": 61,
+          "widget": {
+            "name": "duration"
+          }
+        },
+        {
+          "name": "strict_duration",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "strict_duration"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            73
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Video Slice"
+      },
+      "widgets_values": [
+        0.0,
+        0.0,
+        true
+      ],
+      "title": "TRIM GRID TAIL TO EXACT SOURCE DURATION"
+    },
+    {
+      "id": 48,
+      "type": "PixaromaLongestSide",
+      "pos": [
+        5400.0,
+        640.0
+      ],
+      "size": [
+        300,
+        260
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 62
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            69
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            63
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            64
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "Node name for S&R": "PixaromaLongestSide",
+        "longestSideState": {
+          "size": 864,
+          "sizes": [
+            864,
+            1024,
+            1216,
+            1344,
+            1536
+          ],
+          "ratio": "keep",
+          "ratios": [
+            "keep",
+            "1:1",
+            "16:9",
+            "9:16",
+            "2:3"
+          ],
+          "step": 32,
+          "anchor": "center",
+          "allow_upscale": true,
+          "resample": "auto"
+        }
+      },
+      "widgets_values": [
+        {
+          "size": 864,
+          "sizes": [
+            864,
+            1024,
+            1216,
+            1344,
+            1536
+          ],
+          "ratio": "keep",
+          "ratios": [
+            "keep",
+            "1:1",
+            "16:9",
+            "9:16",
+            "2:3"
+          ],
+          "step": 32,
+          "anchor": "center",
+          "allow_upscale": true,
+          "resample": "auto"
+        }
+      ],
+      "title": "H3 SIZE A — PRIMARY IMAGE LONGEST SIDE (SNAP x32)",
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 49,
+      "type": "PixaromaSwitchWH",
+      "pos": [
+        5400.0,
+        1260.0
+      ],
+      "size": [
+        240,
+        140
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width_a",
+          "shape": 7,
+          "type": "INT",
+          "link": 63
+        },
+        {
+          "name": "height_a",
+          "shape": 7,
+          "type": "INT",
+          "link": 64
+        },
+        {
+          "name": "width_b",
+          "shape": 7,
+          "type": "INT",
+          "link": 65
+        },
+        {
+          "name": "height_b",
+          "shape": 7,
+          "type": "INT",
+          "link": 66
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            67
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            68
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "Node name for S&R": "PixaromaSwitchWH",
+        "switchWhState": "B"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "H3 SIZE MODE — A IMAGE RATIO / B MANUAL (DEFAULT B)",
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 50,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        2920.0,
+        740.0
+      ],
+      "size": [
+        670,
+        140
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 70
+        },
+        {
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "strength_model",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            36
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "cnr_id": "comfy-core",
+        "dawasteh_h3_turbo": true
+      },
+      "widgets_values": [
+        "MiniMax H3\\minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
+        1.0
+      ],
+      "title": "MiniMax H3 Turbo · v4 Step-600 EMA · 8 Steps",
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 51,
+      "type": "PrimitiveBoolean",
+      "title": "SCHALTER · TONSPUR · False = MiniMax H3 generiert Ton | True = Originalton aus Referenz-Video behalten",
+      "pos": [
+        880.0,
+        1880.0
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            71
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 52,
+      "type": "ComfySwitchNode",
+      "title": "MODUS-WEICHE 1 · GEN-AUDIO / KEEP-SOUND",
+      "pos": [
+        5780.0,
+        760.0
+      ],
+      "size": [
+        360,
+        140
       ],
       "flags": {},
       "order": 52,
       "mode": 0,
+      "inputs": [
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "link": 71,
+          "widget": {
+            "name": "switch"
+          }
+        },
+        {
+          "name": "on_false",
+          "type": "VIDEO",
+          "link": 72,
+          "shape": 7
+        },
+        {
+          "name": "on_true",
+          "type": "VIDEO",
+          "link": 73,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "VIDEO",
+          "links": [
+            74
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 53,
+      "type": "SaveVideo",
+      "title": "AUSGABE · MiniMax H3 Video speichern",
+      "pos": [
+        5780.0,
+        940.0
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 74
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        },
+        {
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "format"
+          }
+        },
+        {
+          "name": "codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "codec"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/MiniMax_H3_Ref2VA",
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "id": 54,
+      "type": "MarkdownNote",
+      "title": "START HIER · MiniMax H3 Ref2VA INT8 · Bild+Video zu Video (Ton generieren / behalten)",
+      "pos": [
+        40.0,
+        80.0
+      ],
+      "size": [
+        680,
+        320
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · MiniMax H3 Turbo LoRA · Node 52",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "### Kombiworkflow: MiniMax H3 Ref2VA (Neuer Ton & Originalton)\n- **SCHALTER (`False`)**: MiniMax H3 erzeugt passendes neues Audio zum Video.\n- **SCHALTER (`True`)**: Übernimmt den Originalton des Referenz-Videos synchron.\n- **VRAM-Hinweis**: `qwen3vl_32b_minimax_h3_int8_convrot` bleibt sicher auf `gpu:0` (R9700 32 GB)."
+      ]
+    },
+    {
+      "id": 55,
+      "type": "PixaromaRunTimer",
+      "pos": [
+        40.0,
+        440.0
+      ],
+      "size": [
+        226,
+        136
+      ],
+      "flags": {},
+      "order": 54,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PixaromaRunTimer",
+        "cnr_id": "ComfyUI-Pixaroma"
+      },
+      "widgets_values": [
+        {
+          "version": 1,
+          "color": "#f66744",
+          "decimals": 0,
+          "chime": true,
+          "sound": "",
+          "volume": 70
+        }
+      ],
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 56,
+      "type": "MarkdownNote",
+      "pos": [
+        6300.0,
+        80.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 55,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · GEN-AUDIO · 1 — REFERENCE PICTURE / IDENTITY · Node 1",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 1,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · GEN-AUDIO · 1 — REFERENCE PICTURE / IDENTITY · Node 1\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `image` = `13_profile_left_00001_.png` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `IMAGE` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `MASK` (MASK, nicht verbunden): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 57,
+      "type": "MarkdownNote",
+      "pos": [
+        6300.0,
+        440.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 56,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · GEN-AUDIO · 2 — REFERENCE VIDEO / MOTION + CAMERA · Node 2",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 2,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · GEN-AUDIO · 2 — REFERENCE VIDEO / MOTION + CAMERA · Node 2\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `file` = `cyber_samurai_chainsaw_lunge_video.mp4` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `VIDEO` (VIDEO, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 58,
+      "type": "MarkdownNote",
+      "pos": [
+        6300.0,
+        780.0
+      ],
+      "size": [
+        390,
+        498
+      ],
+      "flags": {},
+      "order": 57,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · 24 FPS + 15 s SAFE PREP VIDEO FRAMES (AUDIO OPTIONAL) · Node 3",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 3,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · 24 FPS + 15 s SAFE PREP VIDEO FRAMES (AUDIO OPTIONAL) · Node 3\n\n**Zweck:** Reads source duration before model loading, converts motion to 24 fps, snaps the generation length upward to H3's 17k+5 grid, and pads only the final grid tail.\n\n**Einstellbare Werte**\n- `max_seconds` = `15.0` — Safety guard. H3 reference videos are officially intended for about 2-15 s; longer is experimental. Höher erzeugt/verarbeitet mehr bzw. längeren Inhalt und steigert Zeit/VRAM; niedriger verkürzt ihn.\n- `overflow_mode` = `trim_to_max` — error stops before model loading; trim_to_max deliberately uses only the beginning. Die Auswahl bestimmt den Verarbeitungs- bzw. Dateimodus und dessen Kompatibilität.\n- `require_audio` = `False` — Raise a clear error when the reference video has no soundtrack. Disable only after removing <Audio 1> from the prompt. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `video` (VIDEO, Link 9): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `max_seconds` (FLOAT, nicht verbunden): Safety guard. H3 reference videos are officially intended for about 2-15 s; longer is experimental.\n- `overflow_mode` (COMBO, nicht verbunden): error stops before model loading; trim_to_max deliberately uses only the beginning.\n- `require_audio` (BOOLEAN, nicht verbunden): Raise a clear error when the reference video has no soundtrack. Disable only after removing <Audio 1> from the prompt.\n\n**Ausgänge**\n- `reference_frames_24fps` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `reference_audio` (AUDIO, nicht verbunden): Ergebnis dieses Nodes\n- `h3_length` (INT, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `source_duration` (FLOAT, nicht verbunden): Ergebnis dieses Nodes\n- `h3_duration` (FLOAT, nicht verbunden): Ergebnis dieses Nodes\n- `source_fps` (FLOAT, nicht verbunden): Ergebnis dieses Nodes\n- `source_frame_count` (INT, nicht verbunden): Ergebnis dieses Nodes\n- `info` (STRING, nicht verbunden): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 59,
+      "type": "MarkdownNote",
+      "pos": [
+        6300.0,
+        1320.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · GEN-AUDIO · 3 — PROMPT WITH <Picture 1> + <Video 1> · Node 4",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 4,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · GEN-AUDIO · 3 — PROMPT WITH <Picture 1> + <Video 1> · Node 4\n\n**Zweck:** Stellt einen direkt einstellbaren Wert für verbundene Nodes bereit.\n\n**Einstellbare Werte**\n- `value` = `Use <Picture 1> as the identity and appearance reference for the main subject. Use <Video 1> as the reference…` — Steuert diesen Parameter. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `STRING` (STRING, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 60,
+      "type": "MarkdownNote",
+      "pos": [
+        6300.0,
+        1660.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · 5 — OUTPUT DURATION (SECONDS) · Node 6",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 6,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · 5 — OUTPUT DURATION (SECONDS) · Node 6\n\n**Zweck:** Stellt einen direkt einstellbaren Wert für verbundene Nodes bereit.\n\n**Einstellbare Werte**\n- `value` = `5.0` — Steuert diesen Parameter. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `FLOAT` (FLOAT, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 61,
+      "type": "MarkdownNote",
+      "pos": [
+        6300.0,
+        2000.0
+      ],
+      "size": [
+        390,
+        345
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SECONDS → VALID H3 FRAME COUNT · Node 7",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 7,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SECONDS → VALID H3 FRAME COUNT · Node 7\n\n**Zweck:** Berechnet oder konvertiert numerische Werte für nachfolgende Nodes.\n\n**Einstellbare Werte**\n- `expression` = `max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17` — Steuert diesen Parameter. Ändert den Text bzw. die Anweisung, die dieser Node verarbeitet.\n\n**Eingänge**\n- `values.a` (FLOAT,INT,BOOLEAN, Link 12): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `values.b` (FLOAT,INT,BOOLEAN, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `FLOAT` (FLOAT, nicht verbunden): Ergebnis dieses Nodes\n- `INT` (INT, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `BOOL` (BOOLEAN, nicht verbunden): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 62,
+      "type": "MarkdownNote",
+      "pos": [
+        6300.0,
+        2380.0
+      ],
+      "size": [
+        390,
+        328
+      ],
+      "flags": {},
+      "order": 61,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · QWEN3-VL TEXT ENCODER — type: minimax · Node 8",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 8,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · QWEN3-VL TEXT ENCODER — type: minimax · Node 8\n\n**Zweck:** Recipes: ↵ sd: clip-l ↵ stable cascade: clip-g ↵ sd3: t5 xxl / clip-g / clip-l ↵ stable audio: t5 base ↵ mochi: t5 xxl ↵ cogvideox: t5 xxl (226-token padding) ↵ cosmos: old t5 xxl ↵ lumina2: gemma 2 2B ↵ wan: umt5 xxl ↵ hidream: llama-3.1 (Recommend) or t5 ↵ omnigen2: qwen vl 2.5 3B ↵ joyimage: qwen3-vl 8B ↵ lens: gpt…\n\n**Einstellbare Werte**\n- `clip_name` = `MiniMax H3\\qwen3vl_32b_minimax_h3_int8_convrot.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `type` = `minimax` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `device` = `default` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `CLIP` (CLIP, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 63,
+      "type": "MarkdownNote",
+      "pos": [
+        6300.0,
+        2740.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 62,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · VIDEO VAE · Node 9",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 9,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · VIDEO VAE · Node 9\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `vae_name` = `MiniMax H3\\minimax_h3_video_vae_fp16.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `VAE` (VAE, 2 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 64,
+      "type": "MarkdownNote",
+      "pos": [
+        6300.0,
+        3080.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 63,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · AUDIO VAE · Node 10",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 10,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · AUDIO VAE · Node 10\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `vae_name` = `MiniMax H3\\minimax_h3_audio_vae_fp32.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `VAE` (VAE, 2 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 65,
+      "type": "MarkdownNote",
+      "pos": [
+        6300.0,
+        3420.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 64,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · H3 DIFFUSION MODEL · Node 11",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 11,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · H3 DIFFUSION MODEL · Node 11\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `unet_name` = `MiniMax H3\\minimax_h3_ref2va_pruned_int8_convrot.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `weight_dtype` = `default` — Steuert diesen Parameter. Die Auswahl ändert Rechenpräzision, Speicherbedarf und Hardware-Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `MODEL` (MODEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 66,
+      "type": "MarkdownNote",
+      "pos": [
+        6300.0,
+        3780.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 65,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · MiniMax H3 Sigma Shift — video 12 / audio 3 · Node 12",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 12,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · MiniMax H3 Sigma Shift — video 12 / audio 3 · Node 12\n\n**Zweck:** Set the video/audio flow shifts.\n\n**Einstellbare Werte**\n- `shift_video` = `12.0` — Steuert diesen Parameter. Höher verschiebt den Rausch-/Sigma-Zeitplan und gewichtet andere Denoising-Phasen; zu starke Abweichungen können Qualität kosten.\n- `shift_audio` = `3.0` — Steuert diesen Parameter. Höher verschiebt den Rausch-/Sigma-Zeitplan und gewichtet andere Denoising-Phasen; zu starke Abweichungen können Qualität kosten.\n\n**Eingänge**\n- `model` (MODEL, Link 1): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `MODEL` (MODEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 67,
+      "type": "MarkdownNote",
+      "pos": [
+        6300.0,
+        4140.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 66,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · Spectrum Apply MiniMax H3 — CONSERVATIVE · Node 13",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 13,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · Spectrum Apply MiniMax H3 — CONSERVATIVE · Node 13\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `SpectrumApplyMiniMaxH3` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- `value` = `True` — Direkter Primitive-Wert für verbundene Nodes. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `model` (MODEL, Link 2): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `model` (MODEL, 2 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 68,
+      "type": "MarkdownNote",
+      "pos": [
+        6300.0,
+        4480.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 67,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SEED / NOISE · Node 14",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 14,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SEED / NOISE · Node 14\n\n**Zweck:** Erzeugt oder verändert das Start-Rauschen, das die Variation des generierten Ergebnisses bestimmt.\n\n**Einstellbare Werte**\n- `noise_seed` = `271828182845904` — Steuert diesen Parameter. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `noise_seed_control_after_generate` = `fixed` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `NOISE` (NOISE, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 69,
+      "type": "MarkdownNote",
+      "pos": [
+        6300.0,
+        4840.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 68,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · H3 GUIDER · Node 15",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 15,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · H3 GUIDER · Node 15\n\n**Zweck:** Erzeugt, kombiniert oder gewichtet Konditionierungen, die das generative Modell während des Samplings steuern.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `model` (MODEL, Link 3): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `conditioning` (CONDITIONING, Link 16): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `GUIDER` (GUIDER, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 70,
+      "type": "MarkdownNote",
+      "pos": [
+        6760.0,
+        80.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 69,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SAMPLER — res_multistep · Node 16",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 16,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SAMPLER — res_multistep · Node 16\n\n**Zweck:** Steuert Sampling, Zeitplan oder Modell-Sampling für den schrittweisen Rauschabbau.\n\n**Einstellbare Werte**\n- `sampler_name` = `res_multistep` — Steuert diesen Parameter. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `SAMPLER` (SAMPLER, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 71,
+      "type": "MarkdownNote",
+      "pos": [
+        6760.0,
+        420.0
+      ],
+      "size": [
+        390,
+        328
+      ],
+      "flags": {},
+      "order": 70,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SCHEDULER — simple / 8 steps · Node 17",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 17,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SCHEDULER — simple / 8 steps · Node 17\n\n**Zweck:** Steuert Sampling, Zeitplan oder Modell-Sampling für den schrittweisen Rauschabbau.\n\n**Einstellbare Werte**\n- `scheduler` = `simple` — Steuert diesen Parameter. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `steps` = `8` — Steuert diesen Parameter. Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n- `denoise` = `1` — Steuert diesen Parameter. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n\n**Eingänge**\n- `model` (MODEL, Link 4): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `SIGMAS` (SIGMAS, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 72,
+      "type": "MarkdownNote",
+      "pos": [
+        6760.0,
+        780.0
+      ],
+      "size": [
+        390,
+        379
+      ],
+      "flags": {},
+      "order": 71,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SAMPLE MiniMax H3 · Node 18",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 18,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SAMPLE MiniMax H3 · Node 18\n\n**Zweck:** Steuert Sampling, Zeitplan oder Modell-Sampling für den schrittweisen Rauschabbau.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `noise` (NOISE, Link 5): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `guider` (GUIDER, Link 6): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `sampler` (SAMPLER, Link 7): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `sigmas` (SIGMAS, Link 8): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `latent_image` (LATENT, Link 17): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `output` (LATENT, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `denoised_output` (LATENT, nicht verbunden): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 73,
+      "type": "MarkdownNote",
+      "pos": [
+        6760.0,
+        1200.0
+      ],
+      "size": [
+        390,
+        481
+      ],
+      "flags": {},
+      "order": 72,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · MiniMax H3 Ref2VA — PICTURE + VIDEO CONDITIONING · Node 19",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 19,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · MiniMax H3 Ref2VA — PICTURE + VIDEO CONDITIONING · Node 19\n\n**Zweck:** Lädt, erzeugt oder verarbeitet Videodaten und deren Frames.\n\n**Einstellbare Werte**\n- `value` = `Use <Picture 1> as the identity and appearance reference for the main subject. Use <Video 1> as the reference…` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- `clip` (CLIP, Link 13): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `vae` (VAE, Link 14): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `audio_vae` (VAE, Link 15): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `ref_images.ref_image_0` (IMAGE, Link 34): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `ref_videos.ref_video_0` (IMAGE, Link 10): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `ref_video_audios.ref_video_audio_0` (AUDIO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `ref_audios.ref_audio_0` (AUDIO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `prompt` (STRING, Link 11): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `width` (INT, Link 32): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `height` (INT, Link 33): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `length` (INT, Link 26): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `positive` (CONDITIONING, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `LATENT` (LATENT, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 74,
+      "type": "MarkdownNote",
+      "pos": [
+        6760.0,
+        1720.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 73,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · DECODE VIDEO · Node 20",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 20,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · DECODE VIDEO · Node 20\n\n**Zweck:** Decodes latent images back into pixel space images.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `samples` (LATENT, Link 18): The latent to be decoded.\n- `vae` (VAE, Link 20): The VAE model used for decoding the latent.\n\n**Ausgänge**\n- `IMAGE` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 75,
+      "type": "MarkdownNote",
+      "pos": [
+        6760.0,
+        2080.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 74,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · DECODE NATIVE AUDIO · Node 21",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 21,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · DECODE NATIVE AUDIO · Node 21\n\n**Zweck:** Dekodiert Latents mit dem VAE zu sicht- oder hörbaren Mediendaten.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `samples` (LATENT, Link 19): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `vae` (VAE, Link 21): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `AUDIO` (AUDIO, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 76,
+      "type": "MarkdownNote",
+      "pos": [
+        6760.0,
+        2440.0
+      ],
+      "size": [
+        390,
+        379
+      ],
+      "flags": {},
+      "order": 75,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · MUX VIDEO + AUDIO — 24 FPS · Node 22",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 22,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · MUX VIDEO + AUDIO — 24 FPS · Node 22\n\n**Zweck:** Create a video from images.\n\n**Einstellbare Werte**\n- `fps` = `24` — Steuert diesen Parameter. Höher wirkt flüssiger und erzeugt/verarbeitet mehr Frames pro Sekunde; niedriger spart Rechenzeit/Dateigröße.\n- `bit_depth` = `8` — Auto uses 8-bit for sRGB and 10-bit for HDR. Explicit 8-bit and 10-bit choices are independent of colorspace. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `color_space` = `sRGB` — Colorspace of the input images. HDR selects BT.2020/HLG and HDR PQ selects BT.2020/PQ. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `chroma_subsampling` = `auto` — 444 keeps full color resolution, 422 halves horizontal color resolution, and 420 halves both axes. Auto uses the codec default. Unsupported choices use the closest supported mode … Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `codec` = `none` — Optionally encode the video immediately. None keeps the images in tensor form; Auto uses H.264. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- `images` (IMAGE, Link 22): The images to create a video from.\n- `audio` (AUDIO, Link 23): The audio to add to the video.\n\n**Ausgänge**\n- `VIDEO` (VIDEO, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 77,
+      "type": "MarkdownNote",
+      "pos": [
+        6760.0,
+        2860.0
+      ],
+      "size": [
+        390,
+        345
+      ],
+      "flags": {},
+      "order": 76,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · MiniMax H3 Turbo · v4 Step-600 EMA · 8 Steps · Node 26",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 26,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · MiniMax H3 Turbo · v4 Step-600 EMA · 8 Steps · Node 26\n\n**Zweck:** This LoRAs loader is used to modify the diffusion model, altering the way in which latents are denoised such as applying styles. Multiple LoRA nodes can be linked together.\n\n**Einstellbare Werte**\n- `lora_name` = `MiniMax H3\\minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `strength_model` = `1.0` — Steuert diesen Parameter. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n\n**Eingänge**\n- `model` (MODEL, Link 35): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `lora_name` (COMBO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `strength_model` (FLOAT, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `MODEL` (MODEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 78,
+      "type": "MarkdownNote",
+      "pos": [
+        6760.0,
+        3240.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 77,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · KEEP-SOUND · 1 — REFERENCE IMAGE / IDENTITY · Node 27",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 27,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · KEEP-SOUND · 1 — REFERENCE IMAGE / IDENTITY · Node 27\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `image` = `13_profile_left_00001_.png` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `IMAGE` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `MASK` (MASK, nicht verbunden): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 79,
+      "type": "MarkdownNote",
+      "pos": [
+        6760.0,
+        3600.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 78,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · KEEP-SOUND · 2 — REFERENCE VIDEO / MOTION + SOUND · Node 28",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 28,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · KEEP-SOUND · 2 — REFERENCE VIDEO / MOTION + SOUND · Node 28\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `file` = `cyber_samurai_chainsaw_lunge_video.mp4` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `VIDEO` (VIDEO, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 80,
+      "type": "MarkdownNote",
+      "pos": [
+        6760.0,
+        3940.0
+      ],
+      "size": [
+        390,
+        498
+      ],
+      "flags": {},
+      "order": 79,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · AUTO LENGTH + 24 FPS REFERENCE PREP · Node 29",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 29,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · AUTO LENGTH + 24 FPS REFERENCE PREP · Node 29\n\n**Zweck:** Reads source duration before model loading, converts motion to 24 fps, snaps the generation length upward to H3's 17k+5 grid, and pads only the final grid tail.\n\n**Einstellbare Werte**\n- `max_seconds` = `15.0` — Safety guard. H3 reference videos are officially intended for about 2-15 s; longer is experimental. Höher erzeugt/verarbeitet mehr bzw. längeren Inhalt und steigert Zeit/VRAM; niedriger verkürzt ihn.\n- `overflow_mode` = `trim_to_max` — error stops before model loading; trim_to_max deliberately uses only the beginning. Die Auswahl bestimmt den Verarbeitungs- bzw. Dateimodus und dessen Kompatibilität.\n- `require_audio` = `True` — Raise a clear error when the reference video has no soundtrack. Disable only after removing <Audio 1> from the prompt. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `video` (VIDEO, Link 44): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `max_seconds` (FLOAT, nicht verbunden): Safety guard. H3 reference videos are officially intended for about 2-15 s; longer is experimental.\n- `overflow_mode` (COMBO, nicht verbunden): error stops before model loading; trim_to_max deliberately uses only the beginning.\n- `require_audio` (BOOLEAN, nicht verbunden): Raise a clear error when the reference video has no soundtrack. Disable only after removing <Audio 1> from the prompt.\n\n**Ausgänge**\n- `reference_frames_24fps` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `reference_audio` (AUDIO, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `h3_length` (INT, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `source_duration` (FLOAT, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `h3_duration` (FLOAT, nicht verbunden): Ergebnis dieses Nodes\n- `source_fps` (FLOAT, nicht verbunden): Ergebnis dieses Nodes\n- `source_frame_count` (INT, nicht verbunden): Ergebnis dieses Nodes\n- `info` (STRING, nicht verbunden): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 81,
+      "type": "MarkdownNote",
+      "pos": [
+        6760.0,
+        4480.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 80,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · KEEP-SOUND · 3 — PROMPT: <Picture 1> + <Audio 1> + <Video 1> · Node 30",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 30,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · KEEP-SOUND · 3 — PROMPT: <Picture 1> + <Audio 1> + <Video 1> · Node 30\n\n**Zweck:** Stellt einen direkt einstellbaren Wert für verbundene Nodes bereit.\n\n**Einstellbare Werte**\n- `value` = `Use <Picture 1> as the identity, face, body, clothing, and visual-style reference. Use <Audio 1> as the sound…` — Steuert diesen Parameter. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `STRING` (STRING, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 82,
+      "type": "MarkdownNote",
+      "pos": [
+        6760.0,
+        4820.0
+      ],
+      "size": [
+        390,
+        328
+      ],
+      "flags": {},
+      "order": 81,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · QWEN3-VL TEXT ENCODER — minimax · Node 32",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 32,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · QWEN3-VL TEXT ENCODER — minimax · Node 32\n\n**Zweck:** Recipes: ↵ sd: clip-l ↵ stable cascade: clip-g ↵ sd3: t5 xxl / clip-g / clip-l ↵ stable audio: t5 base ↵ mochi: t5 xxl ↵ cogvideox: t5 xxl (226-token padding) ↵ cosmos: old t5 xxl ↵ lumina2: gemma 2 2B ↵ wan: umt5 xxl ↵ hidream: llama-3.1 (Recommend) or t5 ↵ omnigen2: qwen vl 2.5 3B ↵ joyimage: qwen3-vl 8B ↵ lens: gpt…\n\n**Einstellbare Werte**\n- `clip_name` = `MiniMax H3\\qwen3vl_32b_minimax_h3_int8_convrot.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `type` = `minimax` — Steuert diesen Parameter. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `device` = `default` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `CLIP` (CLIP, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 83,
+      "type": "MarkdownNote",
+      "pos": [
+        6760.0,
+        5180.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 82,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · VIDEO VAE · Node 33",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 33,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · VIDEO VAE · Node 33\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `vae_name` = `MiniMax H3\\minimax_h3_video_vae_fp16.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `VAE` (VAE, 2 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 84,
+      "type": "MarkdownNote",
+      "pos": [
+        7240.0,
+        80.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 83,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · AUDIO VAE · Node 34",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 34,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · AUDIO VAE · Node 34\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `vae_name` = `MiniMax H3\\minimax_h3_audio_vae_fp32.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `VAE` (VAE, 2 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 85,
+      "type": "MarkdownNote",
+      "pos": [
+        7240.0,
+        420.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 84,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · H3 REF2VA DIFFUSION MODEL · Node 35",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 35,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · H3 REF2VA DIFFUSION MODEL · Node 35\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `unet_name` = `MiniMax H3\\minimax_h3_ref2va_pruned_int8_convrot.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `weight_dtype` = `default` — Steuert diesen Parameter. Die Auswahl ändert Rechenpräzision, Speicherbedarf und Hardware-Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `MODEL` (MODEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 86,
+      "type": "MarkdownNote",
+      "pos": [
+        7240.0,
+        780.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 85,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · MiniMax H3 Sigma Shift — video 12 / audio 3 · Node 36",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 36,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · MiniMax H3 Sigma Shift — video 12 / audio 3 · Node 36\n\n**Zweck:** Set the video/audio flow shifts.\n\n**Einstellbare Werte**\n- `shift_video` = `12.0` — Steuert diesen Parameter. Höher verschiebt den Rausch-/Sigma-Zeitplan und gewichtet andere Denoising-Phasen; zu starke Abweichungen können Qualität kosten.\n- `shift_audio` = `3.0` — Steuert diesen Parameter. Höher verschiebt den Rausch-/Sigma-Zeitplan und gewichtet andere Denoising-Phasen; zu starke Abweichungen können Qualität kosten.\n\n**Eingänge**\n- `model` (MODEL, Link 36): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `MODEL` (MODEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 87,
+      "type": "MarkdownNote",
+      "pos": [
+        7240.0,
+        1140.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 86,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · Spectrum MiniMax H3 — CONSERVATIVE · Node 37",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 37,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · Spectrum MiniMax H3 — CONSERVATIVE · Node 37\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `SpectrumApplyMiniMaxH3` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- `value` = `True` — Direkter Primitive-Wert für verbundene Nodes. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `model` (MODEL, Link 37): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `model` (MODEL, 2 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 88,
+      "type": "MarkdownNote",
+      "pos": [
+        7240.0,
+        1480.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 87,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SEED / NOISE · Node 38",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 38,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SEED / NOISE · Node 38\n\n**Zweck:** Erzeugt oder verändert das Start-Rauschen, das die Variation des generierten Ergebnisses bestimmt.\n\n**Einstellbare Werte**\n- `noise_seed` = `271828182845904` — Steuert diesen Parameter. Ein anderer Seed erzeugt eine andere Variation; derselbe Seed unterstützt reproduzierbare Ergebnisse.\n- `noise_seed_control_after_generate` = `fixed` — Verhalten des Werts nach jedem Workflow-Lauf. `randomize` erzeugt pro Lauf eine neue Variation; `fixed` behält den Wert; andere Modi ändern ihn schrittweise.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `NOISE` (NOISE, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 89,
+      "type": "MarkdownNote",
+      "pos": [
+        7240.0,
+        1840.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 88,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · H3 GUIDER · Node 39",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 39,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · H3 GUIDER · Node 39\n\n**Zweck:** Erzeugt, kombiniert oder gewichtet Konditionierungen, die das generative Modell während des Samplings steuern.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `model` (MODEL, Link 38): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `conditioning` (CONDITIONING, Link 52): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `GUIDER` (GUIDER, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 90,
+      "type": "MarkdownNote",
+      "pos": [
+        7240.0,
+        2200.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 89,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SAMPLER — res_multistep · Node 40",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 40,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SAMPLER — res_multistep · Node 40\n\n**Zweck:** Steuert Sampling, Zeitplan oder Modell-Sampling für den schrittweisen Rauschabbau.\n\n**Einstellbare Werte**\n- `sampler_name` = `res_multistep` — Steuert diesen Parameter. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `SAMPLER` (SAMPLER, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 91,
+      "type": "MarkdownNote",
+      "pos": [
+        7240.0,
+        2540.0
+      ],
+      "size": [
+        390,
+        328
+      ],
+      "flags": {},
+      "order": 90,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SCHEDULER — simple / 8 steps · Node 41",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 41,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SCHEDULER — simple / 8 steps · Node 41\n\n**Zweck:** Steuert Sampling, Zeitplan oder Modell-Sampling für den schrittweisen Rauschabbau.\n\n**Einstellbare Werte**\n- `scheduler` = `simple` — Steuert diesen Parameter. Die Auswahl ändert den Rauschabbau und damit Stil, Laufzeit und Ergebnischarakter.\n- `steps` = `8` — Steuert diesen Parameter. Höher erhöht Laufzeit und mögliche Ausarbeitung, kann aber übertrainieren; niedriger ist schneller.\n- `denoise` = `1` — Steuert diesen Parameter. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n\n**Eingänge**\n- `model` (MODEL, Link 39): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `SIGMAS` (SIGMAS, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 92,
+      "type": "MarkdownNote",
+      "pos": [
+        7240.0,
+        2900.0
+      ],
+      "size": [
+        390,
+        481
+      ],
+      "flags": {},
+      "order": 91,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · H3 REF2VA — IMAGE + VIDEO + VIDEO SOUND / AUTO LENGTH · Node 42",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 42,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · H3 REF2VA — IMAGE + VIDEO + VIDEO SOUND / AUTO LENGTH · Node 42\n\n**Zweck:** Lädt, erzeugt oder verarbeitet Videodaten und deren Frames.\n\n**Einstellbare Werte**\n- `value` = `Use <Picture 1> as the identity, face, body, clothing, and visual-style reference. Use <Audio 1> as the sound…` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- `clip` (CLIP, Link 49): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `vae` (VAE, Link 50): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `audio_vae` (VAE, Link 51): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `ref_images.ref_image_0` (IMAGE, Link 69): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `ref_videos.ref_video_0` (IMAGE, Link 45): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `ref_video_audios.ref_video_audio_0` (AUDIO, Link 46): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `ref_audios.ref_audio_0` (AUDIO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `prompt` (STRING, Link 47): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `width` (INT, Link 67): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `height` (INT, Link 68): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `length` (INT, Link 48): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `positive` (CONDITIONING, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `LATENT` (LATENT, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 93,
+      "type": "MarkdownNote",
+      "pos": [
+        7240.0,
+        3420.0
+      ],
+      "size": [
+        390,
+        379
+      ],
+      "flags": {},
+      "order": 92,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SAMPLE MiniMax H3 · Node 43",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 43,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SAMPLE MiniMax H3 · Node 43\n\n**Zweck:** Steuert Sampling, Zeitplan oder Modell-Sampling für den schrittweisen Rauschabbau.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `noise` (NOISE, Link 40): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `guider` (GUIDER, Link 41): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `sampler` (SAMPLER, Link 42): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `sigmas` (SIGMAS, Link 43): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `latent_image` (LATENT, Link 53): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `output` (LATENT, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `denoised_output` (LATENT, nicht verbunden): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 94,
+      "type": "MarkdownNote",
+      "pos": [
+        7240.0,
+        3840.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 93,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · DECODE VIDEO · Node 44",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 44,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · DECODE VIDEO · Node 44\n\n**Zweck:** Decodes latent images back into pixel space images.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `samples` (LATENT, Link 54): The latent to be decoded.\n- `vae` (VAE, Link 55): The VAE model used for decoding the latent.\n\n**Ausgänge**\n- `IMAGE` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 95,
+      "type": "MarkdownNote",
+      "pos": [
+        7240.0,
+        4200.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 94,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · DECODE H3-GENERATED AUDIO · Node 45",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 45,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · DECODE H3-GENERATED AUDIO · Node 45\n\n**Zweck:** Dekodiert Latents mit dem VAE zu sicht- oder hörbaren Mediendaten.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `samples` (LATENT, Link 56): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `vae` (VAE, Link 57): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `AUDIO` (AUDIO, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 96,
+      "type": "MarkdownNote",
+      "pos": [
+        7240.0,
+        4560.0
+      ],
+      "size": [
+        390,
+        379
+      ],
+      "flags": {},
+      "order": 95,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · CREATE VIDEO + H3 AUDIO — 24 FPS · Node 46",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 46,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · CREATE VIDEO + H3 AUDIO — 24 FPS · Node 46\n\n**Zweck:** Create a video from images.\n\n**Einstellbare Werte**\n- `fps` = `24` — Steuert diesen Parameter. Höher wirkt flüssiger und erzeugt/verarbeitet mehr Frames pro Sekunde; niedriger spart Rechenzeit/Dateigröße.\n- `bit_depth` = `8` — Auto uses 8-bit for sRGB and 10-bit for HDR. Explicit 8-bit and 10-bit choices are independent of colorspace. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `color_space` = `sRGB` — Colorspace of the input images. HDR selects BT.2020/HLG and HDR PQ selects BT.2020/PQ. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `chroma_subsampling` = `auto` — 444 keeps full color resolution, 422 halves horizontal color resolution, and 420 halves both axes. Auto uses the codec default. Unsupported choices use the closest supported mode … Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n- `codec` = `none` — Optionally encode the video immediately. None keeps the images in tensor form; Auto uses H.264. Die Auswahl wechselt Algorithmus/Modus und damit Qualität, Geschwindigkeit oder Kompatibilität.\n\n**Eingänge**\n- `images` (IMAGE, Link 58): The images to create a video from.\n- `audio` (AUDIO, Link 59): The audio to add to the video.\n\n**Ausgänge**\n- `VIDEO` (VIDEO, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 97,
+      "type": "MarkdownNote",
+      "pos": [
+        7240.0,
+        4980.0
+      ],
+      "size": [
+        390,
+        379
+      ],
+      "flags": {},
+      "order": 96,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · TRIM GRID TAIL TO EXACT SOURCE DURATION · Node 47",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 47,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · TRIM GRID TAIL TO EXACT SOURCE DURATION · Node 47\n\n**Zweck:** Lädt, erzeugt oder verarbeitet Videodaten und deren Frames.\n\n**Einstellbare Werte**\n- `start_time` = `0.0` — Start time in seconds Höher setzt einen größeren numerischen Steuerwert; niedriger einen kleineren. Die genaue Einheit ergibt sich aus Parametername und Node-Beschreibung.\n- `duration` = `0.0` — Duration in seconds, or 0 for unlimited duration Höher erzeugt/verarbeitet mehr bzw. längeren Inhalt und steigert Zeit/VRAM; niedriger verkürzt ihn.\n- `strict_duration` = `True` — If True, when the specified duration is not possible, an error will be raised. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `video` (VIDEO, Link 60): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `start_time` (FLOAT, nicht verbunden): Start time in seconds\n- `duration` (FLOAT, Link 61): Duration in seconds, or 0 for unlimited duration\n- `strict_duration` (BOOLEAN, nicht verbunden): If True, when the specified duration is not possible, an error will be raised.\n\n**Ausgänge**\n- `VIDEO` (VIDEO, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 98,
+      "type": "MarkdownNote",
+      "pos": [
+        7720.0,
+        80.0
+      ],
+      "size": [
+        390,
+        345
+      ],
+      "flags": {},
+      "order": 97,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · MiniMax H3 Turbo · v4 Step-600 EMA · 8 Steps · Node 50",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 50,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · MiniMax H3 Turbo · v4 Step-600 EMA · 8 Steps · Node 50\n\n**Zweck:** This LoRAs loader is used to modify the diffusion model, altering the way in which latents are denoised such as applying styles. Multiple LoRA nodes can be linked together.\n\n**Einstellbare Werte**\n- `lora_name` = `MiniMax H3\\minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `strength_model` = `1.0` — Steuert diesen Parameter. Höher verstärkt den Einfluss bzw. die Veränderung; niedriger bewahrt Eingang/Grundmodell stärker.\n\n**Eingänge**\n- `model` (MODEL, Link 70): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `lora_name` (COMBO, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `strength_model` (FLOAT, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `MODEL` (MODEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 99,
+      "type": "MarkdownNote",
+      "pos": [
+        7720.0,
+        460.0
+      ],
+      "size": [
+        390,
+        294
+      ],
+      "flags": {},
+      "order": 98,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SCHALTER · TONSPUR · False = MiniMax H3 generiert Ton | True = Originalton aus Referenz-Video behalten · Node 51",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 51,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SCHALTER · TONSPUR · False = MiniMax H3 generiert Ton | True = Originalton aus Referenz-Video behalten · Node 51\n\n**Zweck:** Stellt einen direkt einstellbaren Wert für verbundene Nodes bereit.\n\n**Einstellbare Werte**\n- `value` = `False` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `value` (BOOLEAN, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `BOOLEAN` (BOOLEAN, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 100,
+      "type": "MarkdownNote",
+      "pos": [
+        7720.0,
+        800.0
+      ],
+      "size": [
+        390,
+        328
+      ],
+      "flags": {},
+      "order": 99,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · MODUS-WEICHE 1 · GEN-AUDIO / KEEP-SOUND · Node 52",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
@@ -2078,31 +4060,60 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · MiniMax H3 Turbo LoRA · Node 52\n\n**Zweck:** Lädt die empfohlene v4-Step-600-EMA-Turbo-LoRA für die pruned/curve-form MiniMax-H3-ComfyUI-Modelle und reduziert die Sampling-Konfiguration auf acht qualitätsorientierte Schritte.\n\n**Einstellbare Werte**\n- `lora_name` = `MiniMax H3\\minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors` — Kompatibilitätskonvertierung aus `drbaph/MiniMax-H3-Turbo-Lora-ComfyUI`.\n- `strength_model` = `1.0` — Empfohlener Ausgangswert des Autors; niedrigere Werte schwächen, höhere Werte verstärken den Turbo-Effekt.\n\n**Abgestimmte Samplingwerte**\n- 8 Schritte, Euler-Sampler, Beta-Scheduler\n- Video-Sigma-Shift 12, Audio-Sigma-Shift 4\n\n**Eingänge**\n- `model`: MiniMax-H3-Diffusionsmodell vom UNET-Loader.\n\n**Ausgänge**\n- `MODEL`: Mit der Turbo-LoRA gepatchtes Modell für Sigma-Shift, Spectrum und Sampling.\n"
+        "# Erklärung · MODUS-WEICHE 1 · GEN-AUDIO / KEEP-SOUND · Node 52\n\n**Zweck:** Wählt abhängig von der Einstellung einen von mehreren Daten- oder Verarbeitungspfaden aus.\n\n**Einstellbare Werte**\n- `switch` = `False` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `switch` (BOOLEAN, Link 71): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `on_false` (VIDEO, Link 72): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `on_true` (VIDEO, Link 73): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `output` (VIDEO, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 54,
+      "id": 101,
+      "type": "MarkdownNote",
+      "pos": [
+        7720.0,
+        1160.0
+      ],
+      "size": [
+        390,
+        396
+      ],
+      "flags": {},
+      "order": 100,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · AUSGABE · MiniMax H3 Video speichern · Node 53",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 53,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · AUSGABE · MiniMax H3 Video speichern · Node 53\n\n**Zweck:** Saves the input videos to your ComfyUI output directory.\n\n**Einstellbare Werte**\n- `filename_prefix` = `video/MiniMax_H3_Ref2VA` — The prefix for the file to save. This may include formatting information such as %date:yyyy-MM-dd% or %Empty Latent Image.width% to include values from nodes. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n- `format` = `auto` — Auto uses MOV for ProRes, WebM for AV1, and MP4 otherwise. Ändert die Verarbeitung dieses Nodes entsprechend dem angeschlossenen Datentyp.\n- `codec` = `auto` — The output video codec. Auto preserves a compatible source stream. H.264 and AV1 re-encoding support SDR, HDR (HLG), and HDR PQ. Ändert die Verarbeitung dieses Nodes entsprechend dem angeschlossenen Datentyp.\n- `codec` = `None` — The output video codec. Auto preserves a compatible source stream. H.264 and AV1 re-encoding support SDR, HDR (HLG), and HDR PQ. Ändert die Verarbeitung dieses Nodes entsprechend dem angeschlossenen Datentyp.\n\n**Eingänge**\n- `video` (VIDEO, Link 74): The video to save.\n- `filename_prefix` (STRING, nicht verbunden): The prefix for the file to save. This may include formatting information such as %date:yyyy-MM-dd% or %Empty Latent Image.width% to include values fr…\n- `format` (COMFY_DYNAMICCOMBO_V3, nicht verbunden): Auto uses MOV for ProRes, WebM for AV1, and MP4 otherwise.\n- `codec` (COMFY_DYNAMICCOMBO_V3, nicht verbunden): The output video codec. Auto preserves a compatible source stream. H.264 and AV1 re-encoding support SDR, HDR (HLG), and HDR PQ.\n\n**Ausgänge**\n- `video` (VIDEO, nicht verbunden): The input video, unchanged."
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 102,
       "type": "SelectCLIPDevice",
       "pos": [
-        1460.0,
-        600.0
+        2280.0,
+        320.0
       ],
       "size": [
         300,
         82
       ],
       "flags": {},
-      "order": 53,
+      "order": 101,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
-          "link": 41
+          "link": 75
         },
         {
           "localized_name": "device",
@@ -2111,7 +4122,7 @@
           "widget": {
             "name": "device"
           },
-          "link": 45
+          "link": 83
         }
       ],
       "outputs": [
@@ -2121,7 +4132,7 @@
           "type": "CLIP",
           "slot_index": 0,
           "links": [
-            17
+            13
           ]
         }
       ],
@@ -2137,25 +4148,25 @@
       "bgcolor": "#5a4322"
     },
     {
-      "id": 55,
+      "id": 103,
       "type": "SelectVAEDevice",
       "pos": [
-        2100.0,
-        80.0
+        2280.0,
+        440.0
       ],
       "size": [
         300,
         82
       ],
       "flags": {},
-      "order": 54,
+      "order": 102,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
-          "link": 42
+          "link": 76
         },
         {
           "localized_name": "device",
@@ -2164,7 +4175,7 @@
           "widget": {
             "name": "device"
           },
-          "link": 46
+          "link": 84
         }
       ],
       "outputs": [
@@ -2174,8 +4185,8 @@
           "type": "VAE",
           "slot_index": 0,
           "links": [
-            18,
-            24
+            14,
+            20
           ]
         }
       ],
@@ -2191,25 +4202,25 @@
       "bgcolor": "#5a4322"
     },
     {
-      "id": 56,
+      "id": 104,
       "type": "SelectVAEDevice",
       "pos": [
-        2100.0,
-        200.0
+        2280.0,
+        560.0
       ],
       "size": [
         300,
         82
       ],
       "flags": {},
-      "order": 55,
+      "order": 103,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
-          "link": 43
+          "link": 77
         },
         {
           "localized_name": "device",
@@ -2218,7 +4229,7 @@
           "widget": {
             "name": "device"
           },
-          "link": 47
+          "link": 85
         }
       ],
       "outputs": [
@@ -2228,8 +4239,8 @@
           "type": "VAE",
           "slot_index": 0,
           "links": [
-            19,
-            25
+            15,
+            21
           ]
         }
       ],
@@ -2245,25 +4256,25 @@
       "bgcolor": "#5a4322"
     },
     {
-      "id": 57,
+      "id": 105,
       "type": "SelectModelDevice",
       "pos": [
-        2100.0,
-        320.0
+        2280.0,
+        680.0
       ],
       "size": [
         300,
         82
       ],
       "flags": {},
-      "order": 56,
+      "order": 104,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 44
+          "link": 78
         },
         {
           "localized_name": "device",
@@ -2272,7 +4283,7 @@
           "widget": {
             "name": "device"
           },
-          "link": 48
+          "link": 86
         }
       ],
       "outputs": [
@@ -2282,7 +4293,7 @@
           "type": "MODEL",
           "slot_index": 0,
           "links": [
-            40
+            35
           ]
         }
       ],
@@ -2298,18 +4309,232 @@
       "bgcolor": "#1d4968"
     },
     {
-      "id": 58,
+      "id": 106,
+      "type": "SelectCLIPDevice",
+      "pos": [
+        2920.0,
+        80.0
+      ],
+      "size": [
+        300,
+        82
+      ],
+      "flags": {},
+      "order": 105,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 79
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": 87
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            49
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SelectCLIPDevice",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "gpu:0"
+      ],
+      "title": "SelectCLIPDevice · central control",
+      "color": "#3b2d18",
+      "bgcolor": "#5a4322"
+    },
+    {
+      "id": 107,
+      "type": "SelectVAEDevice",
+      "pos": [
+        2920.0,
+        200.0
+      ],
+      "size": [
+        300,
+        82
+      ],
+      "flags": {},
+      "order": 106,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 80
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": 88
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            50,
+            55
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SelectVAEDevice",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "gpu:0"
+      ],
+      "title": "SelectVAEDevice · central control",
+      "color": "#3b2d18",
+      "bgcolor": "#5a4322"
+    },
+    {
+      "id": 108,
+      "type": "SelectVAEDevice",
+      "pos": [
+        2920.0,
+        320.0
+      ],
+      "size": [
+        300,
+        82
+      ],
+      "flags": {},
+      "order": 107,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 81
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": 89
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            51,
+            57
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SelectVAEDevice",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "gpu:0"
+      ],
+      "title": "SelectVAEDevice · central control",
+      "color": "#3b2d18",
+      "bgcolor": "#5a4322"
+    },
+    {
+      "id": 109,
+      "type": "SelectModelDevice",
+      "pos": [
+        2920.0,
+        440.0
+      ],
+      "size": [
+        300,
+        82
+      ],
+      "flags": {},
+      "order": 108,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 82
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": 90
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            70
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SelectModelDevice",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "gpu:0"
+      ],
+      "title": "SelectModelDevice · central control",
+      "color": "#16334a",
+      "bgcolor": "#1d4968"
+    },
+    {
+      "id": 110,
       "type": "DaWMultiGPUDeviceControl",
       "pos": [
         40.0,
-        1060.0
+        620.0
       ],
       "size": [
         380,
         170
       ],
       "flags": {},
-      "order": 57,
+      "order": 109,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -2319,7 +4544,8 @@
           "type": "COMBO",
           "slot_index": 0,
           "links": [
-            48
+            86,
+            90
           ]
         },
         {
@@ -2328,7 +4554,8 @@
           "type": "COMBO",
           "slot_index": 1,
           "links": [
-            45
+            83,
+            87
           ]
         },
         {
@@ -2337,8 +4564,10 @@
           "type": "COMBO",
           "slot_index": 2,
           "links": [
-            46,
-            47
+            84,
+            85,
+            88,
+            89
           ]
         }
       ],
@@ -2355,146 +4584,262 @@
       "bgcolor": "#205845"
     },
     {
-      "id": 59,
+      "id": 111,
       "type": "MarkdownNote",
       "pos": [
-        6680.0,
-        920.0
+        7720.0,
+        1600.0
       ],
       "size": [
         390,
         311
       ],
       "flags": {},
-      "order": 58,
+      "order": 110,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · SelectCLIPDevice · central control · Node 54",
+      "title": "Erklärung · SelectCLIPDevice · central control · Node 102",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 54,
+        "dawasteh_note_for": 102,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SelectCLIPDevice · central control · Node 54\n\n**Zweck:** Platziert den CLIP- oder Textencoder auf einem bestimmten ComfyUI-GPU-Gerät.\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `clip` (CLIP, Link 41): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 45): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `CLIP` (CLIP, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · SelectCLIPDevice · central control · Node 102\n\n**Zweck:** Place the CLIP text encoder on a specific device (default / cpu / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"cpu\" pins both the load and offload device to CPU. ↵ - \"gpu:N\" pins the load device to the Nth available GPU. ↵  ↵ When the selected device does not exist on the current machine ↵…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `clip` (CLIP, Link 75): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 83): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `CLIP` (CLIP, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 60,
+      "id": 112,
       "type": "MarkdownNote",
       "pos": [
-        6680.0,
-        1280.0
+        7720.0,
+        1960.0
       ],
       "size": [
         390,
         311
       ],
       "flags": {},
-      "order": 59,
+      "order": 111,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · SelectVAEDevice · central control · Node 55",
+      "title": "Erklärung · SelectVAEDevice · central control · Node 103",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 55,
+        "dawasteh_note_for": 103,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SelectVAEDevice · central control · Node 55\n\n**Zweck:** Platziert den Bild-, Video- oder Audio-VAE auf einem bestimmten ComfyUI-GPU-Gerät.\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `vae` (VAE, Link 42): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 46): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `VAE` (VAE, 2 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · SelectVAEDevice · central control · Node 103\n\n**Zweck:** Place the VAE on a specific device (default / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   device is set to the standard VAE offload device. ↵  ↵ CPU is intentionally not exposed in the UI for the VAE; if a workflow ↵ su…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `vae` (VAE, Link 76): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 84): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `VAE` (VAE, 2 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 61,
+      "id": 113,
       "type": "MarkdownNote",
       "pos": [
-        6680.0,
-        1640.0
+        7720.0,
+        2320.0
       ],
       "size": [
         390,
         311
       ],
       "flags": {},
-      "order": 60,
+      "order": 112,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · SelectVAEDevice · central control · Node 56",
+      "title": "Erklärung · SelectVAEDevice · central control · Node 104",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 56,
+        "dawasteh_note_for": 104,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SelectVAEDevice · central control · Node 56\n\n**Zweck:** Platziert den Bild-, Video- oder Audio-VAE auf einem bestimmten ComfyUI-GPU-Gerät.\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `vae` (VAE, Link 43): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 47): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `VAE` (VAE, 2 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · SelectVAEDevice · central control · Node 104\n\n**Zweck:** Place the VAE on a specific device (default / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   device is set to the standard VAE offload device. ↵  ↵ CPU is intentionally not exposed in the UI for the VAE; if a workflow ↵ su…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `vae` (VAE, Link 77): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 85): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `VAE` (VAE, 2 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 62,
+      "id": 114,
       "type": "MarkdownNote",
       "pos": [
-        6680.0,
-        2000.0
+        7720.0,
+        2680.0
       ],
       "size": [
         390,
         311
       ],
       "flags": {},
-      "order": 61,
+      "order": 113,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · SelectModelDevice · central control · Node 57",
+      "title": "Erklärung · SelectModelDevice · central control · Node 105",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 57,
+        "dawasteh_note_for": 105,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SelectModelDevice · central control · Node 57\n\n**Zweck:** Platziert das Diffusionsmodell auf einem bestimmten ComfyUI-GPU-Gerät.\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `model` (MODEL, Link 44): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 48): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `MODEL` (MODEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · SelectModelDevice · central control · Node 105\n\n**Zweck:** Place the diffusion model on a specific device (default / cpu / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader (even after a ↵   prior Select Model Device call). ↵ - \"cpu\" pins both the load and offload device to CPU. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   devic…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `model` (MODEL, Link 78): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 86): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `MODEL` (MODEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
     },
     {
-      "id": 63,
+      "id": 115,
       "type": "MarkdownNote",
       "pos": [
-        6680.0,
-        2360.0
+        7720.0,
+        3040.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 114,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SelectCLIPDevice · central control · Node 106",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 106,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SelectCLIPDevice · central control · Node 106\n\n**Zweck:** Place the CLIP text encoder on a specific device (default / cpu / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"cpu\" pins both the load and offload device to CPU. ↵ - \"gpu:N\" pins the load device to the Nth available GPU. ↵  ↵ When the selected device does not exist on the current machine ↵…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `clip` (CLIP, Link 79): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 87): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `CLIP` (CLIP, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 116,
+      "type": "MarkdownNote",
+      "pos": [
+        7720.0,
+        3400.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 115,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SelectVAEDevice · central control · Node 107",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 107,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SelectVAEDevice · central control · Node 107\n\n**Zweck:** Place the VAE on a specific device (default / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   device is set to the standard VAE offload device. ↵  ↵ CPU is intentionally not exposed in the UI for the VAE; if a workflow ↵ su…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `vae` (VAE, Link 80): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 88): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `VAE` (VAE, 2 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 117,
+      "type": "MarkdownNote",
+      "pos": [
+        7720.0,
+        3760.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 116,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SelectVAEDevice · central control · Node 108",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 108,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SelectVAEDevice · central control · Node 108\n\n**Zweck:** Place the VAE on a specific device (default / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   device is set to the standard VAE offload device. ↵  ↵ CPU is intentionally not exposed in the UI for the VAE; if a workflow ↵ su…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `vae` (VAE, Link 81): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 89): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `VAE` (VAE, 2 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 118,
+      "type": "MarkdownNote",
+      "pos": [
+        7720.0,
+        4120.0
+      ],
+      "size": [
+        390,
+        311
+      ],
+      "flags": {},
+      "order": 117,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Erklärung · SelectModelDevice · central control · Node 109",
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "dawasteh_note_for": 109,
+        "dawasteh_generated_note": true
+      },
+      "widgets_values": [
+        "# Erklärung · SelectModelDevice · central control · Node 109\n\n**Zweck:** Place the diffusion model on a specific device (default / cpu / gpu:N). ↵  ↵ - \"default\" restores the device assigned by the loader (even after a ↵   prior Select Model Device call). ↵ - \"cpu\" pins both the load and offload device to CPU. ↵ - \"gpu:N\" pins the load device to the Nth available GPU; the offload ↵   devic…\n\n**Einstellbare Werte**\n- `device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl bestimmt das Rechen-Backend (z. B. GPU oder CPU) und damit Geschwindigkeit und Kompatibilität.\n\n**Eingänge**\n- `model` (MODEL, Link 82): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `device` (COMBO, Link 90): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `MODEL` (MODEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
+      ],
+      "color": "#1b2638",
+      "bgcolor": "#101722"
+    },
+    {
+      "id": 119,
+      "type": "MarkdownNote",
+      "pos": [
+        7720.0,
+        4480.0
       ],
       "size": [
         390,
         362
       ],
       "flags": {},
-      "order": 62,
+      "order": 118,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 58",
+      "title": "Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 110",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
-        "dawasteh_note_for": 58,
+        "dawasteh_note_for": 110,
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 58\n\n**Zweck:** Zentrale Dropdowns für die MODEL-, CLIP- und VAE-Geräte aller verbundenen offiziellen Selector-Nodes.\n\n**Einstellbare Werte**\n- `model_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `clip_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `vae_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `model_device` (COMBO, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `clip_device` (COMBO, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `vae_device` (COMBO, 2 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · Central GPU Control · MODEL / CLIP / VAE · Node 110\n\n**Zweck:** Provide one central set of dropdowns for MODEL, CLIP, and every VAE selector. ↵  ↵ Connect these COMBO outputs to the ``device`` input of ComfyUI's official ↵ Select Model Device, Select CLIP Device, and Select VAE Device nodes. The ↵ node chooses labels only; the official selectors remain responsible for ↵ validating…\n\n**Einstellbare Werte**\n- `model_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `clip_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n- `vae_device` = `gpu:0` — Steuert diesen Parameter. Die Auswahl wechselt die geladene Ressource und beeinflusst VRAM-Bedarf, Qualität und Kompatibilität.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `model_device` (COMBO, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `clip_device` (COMBO, 2 Verbindung(en)): Ergebnis dieses Nodes\n- `vae_device` (COMBO, 4 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
@@ -2503,353 +4848,721 @@
   "links": [
     [
       1,
-      52,
+      26,
       0,
-      10,
+      12,
       0,
       "MODEL"
     ],
     [
       2,
-      10,
+      12,
       0,
-      11,
+      13,
       0,
       "MODEL"
     ],
     [
       3,
-      11,
+      13,
+      0,
+      15,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      13,
       0,
       17,
       0,
       "MODEL"
     ],
     [
-      4,
-      11,
-      0,
-      19,
-      0,
-      "MODEL"
-    ],
-    [
       5,
-      16,
+      14,
       0,
-      20,
+      18,
       0,
       "NOISE"
     ],
     [
       6,
-      17,
+      15,
       0,
-      20,
+      18,
       1,
       "GUIDER"
     ],
     [
       7,
-      18,
+      16,
       0,
-      20,
+      18,
       2,
       "SAMPLER"
     ],
     [
       8,
-      19,
+      17,
       0,
-      20,
+      18,
       3,
       "SIGMAS"
     ],
     [
       9,
+      2,
+      0,
       3,
       0,
-      4,
-      0,
       "VIDEO"
+    ],
+    [
+      10,
+      3,
+      0,
+      19,
+      4,
+      "IMAGE"
     ],
     [
       11,
       4,
       0,
-      15,
-      4,
-      "IMAGE"
-    ],
-    [
-      12,
-      5,
-      0,
-      15,
+      19,
       7,
       "STRING"
     ],
     [
-      15,
-      7,
+      12,
+      6,
       0,
-      8,
+      7,
       0,
       "FLOAT,INT,BOOLEAN"
     ],
     [
-      17,
-      54,
+      13,
+      102,
       0,
-      15,
+      19,
       0,
       "CLIP"
     ],
     [
-      18,
-      55,
+      14,
+      103,
       0,
-      15,
+      19,
       1,
       "VAE"
     ],
     [
-      19,
-      56,
-      0,
       15,
+      104,
+      0,
+      19,
       2,
       "VAE"
     ],
     [
-      20,
-      15,
+      16,
+      19,
       0,
-      17,
+      15,
       1,
       "CONDITIONING"
     ],
     [
-      21,
-      15,
+      17,
+      19,
       1,
-      20,
+      18,
       4,
       "LATENT"
     ],
     [
-      22,
+      18,
+      18,
+      0,
       20,
+      0,
+      "LATENT"
+    ],
+    [
+      19,
+      18,
       0,
       21,
       0,
       "LATENT"
     ],
     [
-      23,
+      20,
+      103,
+      0,
+      20,
+      1,
+      "VAE"
+    ],
+    [
+      21,
+      104,
+      0,
+      21,
+      1,
+      "VAE"
+    ],
+    [
+      22,
       20,
       0,
       22,
-      0,
-      "LATENT"
-    ],
-    [
-      24,
-      55,
-      0,
-      21,
-      1,
-      "VAE"
-    ],
-    [
-      25,
-      56,
-      0,
-      22,
-      1,
-      "VAE"
-    ],
-    [
-      26,
-      21,
-      0,
-      23,
       0,
       "IMAGE"
     ],
     [
-      27,
-      22,
-      0,
       23,
+      21,
+      0,
+      22,
       1,
       "AUDIO"
     ],
     [
-      28,
+      24,
+      3,
+      2,
       23,
       0,
-      24,
-      0,
-      "VIDEO"
-    ],
-    [
-      29,
-      4,
-      2,
-      49,
-      0,
       "INT"
     ],
     [
-      30,
-      8,
+      25,
+      7,
       1,
-      49,
+      23,
       1,
       "INT"
     ],
     [
-      31,
-      49,
+      26,
+      23,
       0,
-      15,
+      19,
       10,
       "INT"
     ],
     [
-      32,
-      2,
+      27,
+      1,
       0,
-      50,
+      24,
       0,
       "IMAGE"
     ],
     [
-      33,
-      50,
+      28,
+      24,
       1,
-      51,
+      25,
       0,
       "INT"
     ],
     [
-      34,
-      50,
+      29,
+      24,
       2,
-      51,
+      25,
       1,
       "INT"
     ],
     [
-      35,
-      6,
+      30,
+      5,
       0,
-      51,
+      25,
       2,
       "INT"
     ],
     [
-      36,
-      6,
+      31,
+      5,
       1,
-      51,
+      25,
       3,
       "INT"
     ],
     [
-      37,
-      51,
+      32,
+      25,
       0,
-      15,
+      19,
       8,
       "INT"
     ],
     [
-      38,
-      51,
+      33,
+      25,
       1,
-      15,
+      19,
       9,
       "INT"
     ],
     [
-      39,
-      50,
+      34,
+      24,
       0,
-      15,
+      19,
       3,
       "IMAGE"
     ],
     [
-      40,
-      57,
+      35,
+      105,
       0,
-      52,
+      26,
       0,
       "MODEL"
     ],
     [
-      41,
-      12,
+      36,
+      50,
       0,
-      54,
+      36,
+      0,
+      "MODEL"
+    ],
+    [
+      37,
+      36,
+      0,
+      37,
+      0,
+      "MODEL"
+    ],
+    [
+      38,
+      37,
+      0,
+      39,
+      0,
+      "MODEL"
+    ],
+    [
+      39,
+      37,
+      0,
+      41,
+      0,
+      "MODEL"
+    ],
+    [
+      40,
+      38,
+      0,
+      43,
+      0,
+      "NOISE"
+    ],
+    [
+      41,
+      39,
+      0,
+      43,
+      1,
+      "GUIDER"
+    ],
+    [
+      42,
+      40,
+      0,
+      43,
+      2,
+      "SAMPLER"
+    ],
+    [
+      43,
+      41,
+      0,
+      43,
+      3,
+      "SIGMAS"
+    ],
+    [
+      44,
+      28,
+      0,
+      29,
+      0,
+      "VIDEO"
+    ],
+    [
+      45,
+      29,
+      0,
+      42,
+      4,
+      "IMAGE"
+    ],
+    [
+      46,
+      29,
+      1,
+      42,
+      5,
+      "AUDIO"
+    ],
+    [
+      47,
+      30,
+      0,
+      42,
+      7,
+      "STRING"
+    ],
+    [
+      48,
+      29,
+      2,
+      42,
+      10,
+      "INT"
+    ],
+    [
+      49,
+      106,
+      0,
+      42,
       0,
       "CLIP"
     ],
     [
+      50,
+      107,
+      0,
       42,
-      13,
-      0,
-      55,
-      0,
+      1,
       "VAE"
     ],
     [
+      51,
+      108,
+      0,
+      42,
+      2,
+      "VAE"
+    ],
+    [
+      52,
+      42,
+      0,
+      39,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      53,
+      42,
+      1,
       43,
-      14,
+      4,
+      "LATENT"
+    ],
+    [
+      54,
+      43,
       0,
-      56,
+      44,
       0,
+      "LATENT"
+    ],
+    [
+      55,
+      107,
+      0,
+      44,
+      1,
       "VAE"
     ],
     [
-      44,
-      9,
+      56,
+      43,
       0,
+      45,
+      0,
+      "LATENT"
+    ],
+    [
       57,
+      108,
+      0,
+      45,
+      1,
+      "VAE"
+    ],
+    [
+      58,
+      44,
+      0,
+      46,
+      0,
+      "IMAGE"
+    ],
+    [
+      59,
+      45,
+      0,
+      46,
+      1,
+      "AUDIO"
+    ],
+    [
+      60,
+      46,
+      0,
+      47,
+      0,
+      "VIDEO"
+    ],
+    [
+      61,
+      29,
+      3,
+      47,
+      2,
+      "FLOAT"
+    ],
+    [
+      62,
+      27,
+      0,
+      48,
+      0,
+      "IMAGE"
+    ],
+    [
+      63,
+      48,
+      1,
+      49,
+      0,
+      "INT"
+    ],
+    [
+      64,
+      48,
+      2,
+      49,
+      1,
+      "INT"
+    ],
+    [
+      65,
+      31,
+      0,
+      49,
+      2,
+      "INT"
+    ],
+    [
+      66,
+      31,
+      1,
+      49,
+      3,
+      "INT"
+    ],
+    [
+      67,
+      49,
+      0,
+      42,
+      8,
+      "INT"
+    ],
+    [
+      68,
+      49,
+      1,
+      42,
+      9,
+      "INT"
+    ],
+    [
+      69,
+      48,
+      0,
+      42,
+      3,
+      "IMAGE"
+    ],
+    [
+      70,
+      109,
+      0,
+      50,
       0,
       "MODEL"
     ],
     [
-      45,
-      58,
-      1,
-      54,
-      1,
-      "COMBO"
-    ],
-    [
-      46,
-      58,
-      2,
-      55,
-      1,
-      "COMBO"
-    ],
-    [
-      47,
-      58,
-      2,
-      56,
-      1,
-      "COMBO"
-    ],
-    [
-      48,
-      58,
+      71,
+      51,
       0,
-      57,
+      52,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      72,
+      22,
+      0,
+      52,
+      1,
+      "VIDEO"
+    ],
+    [
+      73,
+      47,
+      0,
+      52,
+      2,
+      "VIDEO"
+    ],
+    [
+      74,
+      52,
+      0,
+      53,
+      0,
+      "VIDEO"
+    ],
+    [
+      75,
+      8,
+      0,
+      102,
+      0,
+      "CLIP"
+    ],
+    [
+      76,
+      9,
+      0,
+      103,
+      0,
+      "VAE"
+    ],
+    [
+      77,
+      10,
+      0,
+      104,
+      0,
+      "VAE"
+    ],
+    [
+      78,
+      11,
+      0,
+      105,
+      0,
+      "MODEL"
+    ],
+    [
+      79,
+      32,
+      0,
+      106,
+      0,
+      "CLIP"
+    ],
+    [
+      80,
+      33,
+      0,
+      107,
+      0,
+      "VAE"
+    ],
+    [
+      81,
+      34,
+      0,
+      108,
+      0,
+      "VAE"
+    ],
+    [
+      82,
+      35,
+      0,
+      109,
+      0,
+      "MODEL"
+    ],
+    [
+      83,
+      110,
+      1,
+      102,
+      1,
+      "COMBO"
+    ],
+    [
+      84,
+      110,
+      2,
+      103,
+      1,
+      "COMBO"
+    ],
+    [
+      85,
+      110,
+      2,
+      104,
+      1,
+      "COMBO"
+    ],
+    [
+      86,
+      110,
+      0,
+      105,
+      1,
+      "COMBO"
+    ],
+    [
+      87,
+      110,
+      1,
+      106,
+      1,
+      "COMBO"
+    ],
+    [
+      88,
+      110,
+      2,
+      107,
+      1,
+      "COMBO"
+    ],
+    [
+      89,
+      110,
+      2,
+      108,
+      1,
+      "COMBO"
+    ],
+    [
+      90,
+      110,
+      0,
+      109,
       1,
       "COMBO"
     ]
@@ -2861,8 +5574,8 @@
       "bounding": [
         0.0,
         0.0,
-        640.0,
-        1280.0
+        760.0,
+        840.0
       ],
       "color": "#5B6472",
       "font_size": 24,
@@ -2872,10 +5585,10 @@
       "id": 2,
       "title": "O1 · ORIGIN INPUTS",
       "bounding": [
-        720.0,
+        840.0,
         0.0,
-        620.0,
-        1000.0
+        660.0,
+        2280.0
       ],
       "color": "#7C5CC4",
       "font_size": 24,
@@ -2885,10 +5598,10 @@
       "id": 3,
       "title": "D1 · DEPENDENCIES",
       "bounding": [
-        1420.0,
+        1580.0,
         0.0,
-        1380.0,
-        720.0
+        2060.0,
+        920.0
       ],
       "color": "#3F789E",
       "font_size": 24,
@@ -2898,10 +5611,10 @@
       "id": 4,
       "title": "E1 · ENCODE & CONDITION",
       "bounding": [
-        2880.0,
+        3720.0,
         0.0,
-        520.0,
-        1460.0
+        540.0,
+        2920.0
       ],
       "color": "#C68B31",
       "font_size": 24,
@@ -2911,10 +5624,10 @@
       "id": 5,
       "title": "N1 · NEURAL EXECUTION",
       "bounding": [
-        3480.0,
+        4340.0,
         0.0,
-        480.0,
-        1360.0
+        940.0,
+        1440.0
       ],
       "color": "#B85C5C",
       "font_size": 24,
@@ -2924,10 +5637,10 @@
       "id": 6,
       "title": "T1 · TRANSFORM & TERMINAL",
       "bounding": [
-        4040.0,
+        5360.0,
         0.0,
-        1080.0,
-        940.0
+        820.0,
+        1560.0
       ],
       "color": "#3F9E6D",
       "font_size": 24,
@@ -2937,10 +5650,10 @@
       "id": 7,
       "title": "R9 · PARAMETER REFERENCE",
       "bounding": [
-        5200.0,
+        6260.0,
         0.0,
-        2080.0,
-        2920.0
+        1900.0,
+        5520.0
       ],
       "color": "#5B6472",
       "font_size": 24,
@@ -2949,34 +5662,19 @@
   ],
   "config": {},
   "extra": {
-    "ds": {
-      "scale": 0.72,
-      "offset": [
-        1380.0,
-        410.0
-      ]
+    "dawasteh_v140": {
+      "version": 1,
+      "release": "v1.4.0",
+      "workflow": "Reference to Video/MiniMax_H3_Ref2VA_INT8-Image+Video-to-Video.json",
+      "consolidated": true
     },
     "dawasteh_workflow_refinement": {
       "version": 1,
-      "generated_notes": 28,
+      "generated_notes": 55,
       "x_scale": 1.0,
       "y_scale": 1.0,
       "gap": 40.0,
       "layout": "rodent-v1"
-    },
-    "dawasteh_h3_turbo_lora": {
-      "version": 1,
-      "lora_name": "MiniMax H3\\minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
-      "source": "https://huggingface.co/drbaph/MiniMax-H3-Turbo-Lora-ComfyUI",
-      "sha256": "7098acf3ee75028fd9fcd948f50fcc8d995057fabb76f86bd3ca2c0ffc58e409",
-      "sampling": {
-        "steps": 8,
-        "sampler": "res_multistep",
-        "scheduler": "simple",
-        "shift_video": 12.0,
-        "shift_audio": 3.0
-      },
-      "ref2va_status": "compatible graph integration; Turbo quality with full-reference conditioning remains community/experimental"
     },
     "dawasteh_dual_gpu": {
       "central_control": "DaWMultiGPUDeviceControl",
@@ -2997,7 +5695,7 @@
       "source": "workflows/Reference to Video/MiniMax_H3_Spectrum_Ref2VA_Picture_and_Video_to_Video_LOCAL.json",
       "server": "127.0.0.1:8188",
       "backend": "ROCm/HIP",
-      "selector_count": 4,
+      "selector_count": 8,
       "curated_split_default": false,
       "defaults": {
         "MODEL": "gpu:0",
@@ -3029,23 +5727,13 @@
         40
       ],
       "stage_gap": 120,
-      "topology_sha256": "adf6aedc4fd4186748e4b01ab141b410a32fb19c7253eafc8fbdb8b96fe98f62",
+      "topology_sha256": "1f28f18437489c0e948baffb4f43459e7e9214b339c7cf06d91126b88f2ea34b",
       "exceptions": []
-    },
-    "dawasteh_rdna4_v113": {
-      "version": 1
-    },
-    "dawasteh_optional_branches": {
-      "version": 1,
-      "mechanism": "none",
-      "reason": "Der Platzhalter-Loader speist Pflichteingaenge; es gibt keinen gueltigen Ersatzpfad. Die Datei muss bereitgestellt oder im Loader ausgewaehlt werden.",
-      "required_links": [
-        "4 -> 49.input_1 ist kein optionaler Eingang"
-      ]
-    },
-    "dawasteh_rdna4_v115": {
-      "version": 1
     }
   },
-  "version": 0.4
+  "version": 0.4,
+  "last_node_id": 119,
+  "last_link_id": 90,
+  "id": "a999bb1e-7372-57f8-afe3-3edb12afb02a",
+  "revision": 0
 }

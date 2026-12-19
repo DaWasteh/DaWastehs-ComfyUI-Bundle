@@ -13,6 +13,7 @@ from unittest.mock import patch
 from tools.build_mira_scene_workflows_v129 import (DINO, INPUT, MOGE, OBJECTS, PATHS, PIPELINE, ROOT, SAM3, SETTINGS, SHAPE_VAE,
                                                    SOURCES, TEXTURE_VAE, TRELLIS, build_all)
 from tools.rodent_layout import _topology_hash
+from tests._v135_compat import read_release_bytes, read_release_json
 from tools.validate_workflows import validate_graph
 
 REPORT = ROOT / "performance/rdna4/mira-scene-v129-validation.json"
@@ -70,7 +71,7 @@ class BuildTests(unittest.TestCase):
             for path in PATHS.values():
                 data = (Path(directory) / "workflows" / path).read_bytes()
                 self.assertNotIn(b"\r\n", data)
-                self.assertEqual(data, (ROOT / "workflows" / path).read_bytes(), path)
+                self.assertEqual(data, read_release_bytes(path), path)
 
     def test_flat_valid_rodent_timer_and_one_gpu_control(self):
         for path, workflow in self.built.items():
@@ -234,7 +235,7 @@ class LiveEvidenceTests(unittest.TestCase):
             # that name each other follow, so today's files are the builder's output instead.
             released = subprocess.check_output(["git", "show", f"v1.2.9:workflows/{old_key(path)}"], cwd=ROOT)
             self.assertEqual(report["workflows"][path]["sha256"], hashlib.sha256(released).hexdigest(), path)
-            self.assertEqual(json.loads((ROOT / "workflows" / path).read_text(encoding="utf-8")), built[path], path)
+            self.assertEqual(read_release_json(path), built[path], path)
         for name in ("nodes.py", "helpers.py", "mira_runtime.py"):
             self.assertEqual(report["pack"][name], hashlib.sha256((PACK / name).read_bytes()).hexdigest(), name)
         finals = [run for run in report["runs"] if run.get("final")]

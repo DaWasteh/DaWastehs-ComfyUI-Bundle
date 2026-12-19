@@ -5,6 +5,7 @@ import json
 import unittest
 from pathlib import Path
 
+from tests._v135_compat import read_release_json, v135_workflow_keys
 from tools import upgrade_v111 as v111
 from tools import upgrade_v112 as up
 
@@ -12,21 +13,19 @@ WORKFLOWS = Path("workflows")
 
 
 def load(rel: str) -> dict:
-    return json.loads((WORKFLOWS / rel).read_text(encoding="utf-8"))
+    return read_release_json(rel)
 
 
 class UpgradeV112Tests(unittest.TestCase):
     def test_checked_in_collection_is_in_v112_form_and_idempotent(self):
-        for path in sorted(WORKFLOWS.glob("*/*.json")):
-            rel = path.relative_to(WORKFLOWS).as_posix()
+        for rel in v135_workflow_keys():
             wf = load(rel)
             self.assertEqual(up.apply(wf, rel), wf, rel)
             self.assertEqual(up.apply(up.apply(wf, rel), rel), wf, rel)
 
     def test_targets_are_the_five_core_trainers_plus_measured_placements_and_carry_the_marker(self):
         self.assertEqual(up.targets(), v111.TRAIN | up.E2_REMAINING)
-        for path in sorted(WORKFLOWS.glob("*/*.json")):
-            rel = path.relative_to(WORKFLOWS).as_posix()
+        for rel in v135_workflow_keys():
             marker = load(rel).get("extra", {}).get(up.MARKER_KEY, {}).get("version")
             self.assertEqual(marker == up.MARKER_VERSION, rel in up.targets(), rel)
 

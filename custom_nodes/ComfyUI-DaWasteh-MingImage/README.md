@@ -1,17 +1,18 @@
 # DaWasteh MingImage
 
-ComfyUI-Nodes (`comfy_api.latest`) für die v1.2.9-Workflows mit **Ming Image 0.1 Design** und **Design-Layer**
-(inclusionAI, MIT). Das Sampling läuft über ComfyUIs native Ming-Unterstützung; das Paket ergänzt nur, was die
-offizielle Pipeline zusätzlich tut.
+ComfyUI-Nodes (`comfy_api.latest`) für die Workflows mit **Ming Image 0.2 Design** und **Design-Layer**
+(inclusionAI, MIT; rückwärtskompatibel zu 0.1). Das Sampling läuft über ComfyUIs native Ming-Unterstützung; das Paket
+ergänzt nur, was die offizielle Pipeline zusätzlich tut.
 
-- **DaWMingPromptWriter** (`DaW Ming Prompt Writer (Qwen3.8 GGUF)`): die beiden offiziellen Prompt-Rewriter von
-  inclusionAI. `design`/`transparent`: kurze Beschreibung → Figma-artiges JSON (Ebenen, Koordinaten, Farben, exakte
-  Texte), das echte Leinwandformat wird mitgegeben; `transparent` setzt den offiziellen RGBA-Präfix davor.
-  `layers`: grober Ebenenplan + Bild → genaue Ebenen-Spezifikation; Ausgang `layers` = Ebenenzahl für das Latent.
-  Läuft mit dem Qwen3.8-27B-GGUF aus dem Startprofil über `llm_backend.py` des Pakets ComfyUI-DaWasteh-H3-MusicVideo
-  (llama.cpp auf der RX 9070 XT, nur während des Schreibens). Ohne GGUF oder mit `enhance` aus wird der Text direkt
-  verwendet. Unbrauchbare Antworten (kein gültiges JSON, unvollständige Ebenenliste) werden einmal mit Seed + 1000
-  wiederholt, danach gilt der Originaltext.
+- **DaWMingPromptWriter** (`DaW Ming Prompt Writer (Qwen3.8 GGUF)`): die offiziellen Prompt-Rewriter von inclusionAI.
+  `design`/`transparent`: kurze Beschreibung → Figma-artiges JSON (Ebenen, Koordinaten, Farben, exakte Texte), das echte
+  Leinwandformat wird mitgegeben; `transparent` setzt den offiziellen RGBA-Präfix davor. `layers` / `rigging`: grober
+  Ebenenplan + Bild → genaue Ebenen-Spezifikation (`rigging` ergänzt 2D-Character-Rigging-Führung für okklusionsgeordnete
+  Körper- und Kleidungsteile); Ming-0.2-Bounding-Box-Angaben (`[x1, y1, x2, y2]` normiert) werden ohne Umschreiben direkt
+  durchgereicht. Ausgang `layers` = Ebenenzahl für das Latent. Läuft mit dem Qwen3.8-27B-GGUF aus dem Startprofil über
+  `llm_backend.py` des Pakets ComfyUI-DaWasteh-H3-MusicVideo (llama.cpp auf der RX 9070 XT, nur während des Schreibens).
+  Ohne GGUF oder mit `enhance` aus wird der Text direkt verwendet. Unbrauchbare Antworten (kein gültiges JSON,
+  unvollständige Ebenenliste) werden einmal mit Seed + 1000 wiederholt, danach gilt der Originaltext.
 - **DaWMingReferenceSize** (`DaW Ming Reference Size`): offizielle Arbeitsgröße eines Referenzbilds: Eintrag der
   1024er- (oder 512er-) Bucket-Tabelle mit dem nächstliegenden Seitenverhältnis, bilinear, ohne Beschnitt. Breite/Höhe
   gehen ins leere Latent.

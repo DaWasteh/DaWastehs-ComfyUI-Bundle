@@ -155,8 +155,10 @@ class SameSettingsAsTheStandaloneWorkflowsTests(unittest.TestCase):
             self.assertEqual(up.METHODS[method]["align"], v123.METHODS[method]["align"])
         self.assertEqual(up.METHODS[up.SEEDVR2]["align"], v123.METHODS["seedvr2"]["align"])
         shipped = {}
+        mig140 = json.loads((ROOT / "tools" / "workflow_migration_v140.json").read_text(encoding="utf-8"))
         for method, spec in v123.METHODS.items():
-            workflow = json.loads((ROOT / "workflows" / spec["path"]).read_text(encoding="utf-8"))
+            resolved = mig140["consolidated"].get(spec["path"], spec["path"])
+            workflow = json.loads((ROOT / "workflows" / resolved).read_text(encoding="utf-8"))
             shipped[method] = {n["type"]: n["widgets_values"] for n in workflow["nodes"] if (n.get("title") or "").startswith("LOOP")
                                or n["type"].startswith("MMH3")}
         s = up.METHODS[up.SEEDVR2]

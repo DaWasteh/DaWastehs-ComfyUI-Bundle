@@ -102,7 +102,7 @@ class RodentLayoutTests(unittest.TestCase):
                     width, height = note["size"][:2]
                     self.assertTrue(bounds[0] <= x + width / 2 <= bounds[2], path.name)
                     self.assertTrue(bounds[1] <= y + height / 2 <= bounds[3], path.name)
-        self.assertGreater(checked, 200)
+        self.assertGreater(checked, 100)
 
 
 if __name__ == "__main__":

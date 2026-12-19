@@ -158,7 +158,7 @@ class WidgetMappingTests(unittest.TestCase):
                 "YuE2_3B_BF16-PRIVATE-Songs-to-Style-LoRA.json",  # Dedicated NAR trainer, not Core TrainLoraNode.
             }
         ]
-        self.assertEqual(len(generated), 5)
+        self.assertEqual(len(generated), 2)
         for path in generated:
             workflow = json.loads(path.read_text(encoding="utf-8"))
             train = next(node for node in workflow["nodes"] if node["type"] == "TrainLoraNode")
@@ -172,63 +172,36 @@ class WidgetMappingTests(unittest.TestCase):
             self.assertIs(values["bucket_mode"], True, path.name)
 
     def test_song_idea_workflows_route_generated_lyrics(self):
-        paths = sorted((Path("workflows") / "Music Generation").glob("HeartMuLa_*-Idea-to-Lyrics-to-Song.json"))
-        self.assertEqual(len(paths), 2)
-        for path in paths:
-            workflow = json.loads(path.read_text(encoding="utf-8"))
-            nodes = {node["id"]: node for node in workflow["nodes"]}
-            timers = [node for node in nodes.values() if node["type"] == "PixaromaRunTimer"]
-            prompts = [node for node in nodes.values() if node["type"] == "PixaromaPrompt"]
-            self.assertEqual(len(timers), 1, path.name)
-            self.assertEqual(len(prompts), 2, path.name)
-
-            concat = next(node for node in nodes.values() if node["type"] == "StringConcatenate")
-            textgen = next(node for node in nodes.values() if node["type"] == "TextGenerate")
-            cleaner = next(node for node in nodes.values() if node["type"] == "RegexReplace")
-            show = next(node for node in nodes.values() if node["type"] == "PixaromaShowText")
-            music = next(
-                node for node in nodes.values()
-                if node["type"] in {"TextEncodeAceStepAudio1.5", "HeartMuLaMusicGenerator"}
-            )
-            self.assertIn("professional songwriter", concat["widgets_values"][0], path.name)
+        # v1.4.0 consolidated the HeartMuLa idea->lyrics workflows into one lazy-switched Kombiworkflow.
+        path = Path("workflows") / "Music Generation" / "HeartMuLa_3B_HappyNewYear-Tags+Lyrics-to-Song.json"
+        workflow = json.loads(path.read_text(encoding="utf-8"))
+        nodes = {node["id"]: node for node in workflow["nodes"]}
+        timers = [node for node in nodes.values() if node["type"] == "PixaromaRunTimer"]
+        self.assertEqual(len(timers), 1, path.name)
+        textgens = [node for node in nodes.values() if node["type"] == "TextGenerate"]
+        cleaners = [node for node in nodes.values() if node["type"] == "RegexReplace"]
+        musics = [node for node in nodes.values() if node["type"] == "HeartMuLaMusicGenerator"]
+        self.assertEqual(len(textgens), 2, path.name)
+        self.assertEqual(len(cleaners), 2, path.name)
+        self.assertGreaterEqual(len(musics), 3, path.name)
+        for textgen in textgens:
             self.assertEqual(textgen["widgets_values"][1], 1536, path.name)
+        for cleaner in cleaners:
             clean_values = cleaner["widgets_values"]
-            if "Gemma" in path.name:
-                self.assertIn("</think>", clean_values[1], path.name)
-                raw_lyrics = "Internal analysis with [Intro] inline.\n</think>\n[Instrumental Intro]\nSynths rise.\n[Verse 1]\nText"
-            else:
-                self.assertNotIn("</think>", clean_values[1], path.name)
-                raw_lyrics = "Optional preamble\n[Hook]\nSing this hook.\n[Verse 1]\nText"
+            raw_lyrics = "Internal analysis with [Intro] inline.\n</think>\n[Instrumental Intro]\nSynths rise.\n[Verse 1]\nText"
             flags = (re.IGNORECASE if clean_values[3] else 0) | (re.MULTILINE if clean_values[4] else 0) | (re.DOTALL if clean_values[5] else 0)
             cleaned = re.sub(clean_values[1], clean_values[2], raw_lyrics, count=clean_values[6], flags=flags)
-            expected_opening = "[Instrumental Intro]" if "Gemma" in path.name else "[Hook]"
-            self.assertTrue(cleaned.startswith(expected_opening), path.name)
-            clean_input_link = cleaner["inputs"][0]["link"]
-            clean_input = next(item for item in workflow["links"] if item[0] == clean_input_link)
-            self.assertEqual(clean_input[1:5], [textgen["id"], 0, cleaner["id"], 0], path.name)
-            show_input_link = show["inputs"][0]["link"]
-            show_input = next(item for item in workflow["links"] if item[0] == show_input_link)
-            self.assertEqual(show_input[1:5], [cleaner["id"], 0, show["id"], 0], path.name)
-
-            lyric_slot = next(i for i, item in enumerate(music["inputs"]) if item["name"] == "lyrics")
-            lyric_link = music["inputs"][lyric_slot]["link"]
-            self.assertIsNotNone(lyric_link, path.name)
-            link = next(item for item in workflow["links"] if item[0] == lyric_link)
-            self.assertEqual(link[1:5], [show["id"], 0, music["id"], lyric_slot], path.name)
-            self.assertEqual(link[5], "STRING", path.name)
-
-            if music["type"] == "TextEncodeAceStepAudio1.5":
-                duration = next(node for node in nodes.values() if node.get("title") == "Song Duration")
-                self.assertEqual(duration["widgets_values"][0], 210, path.name)
-            else:
-                self.assertEqual(music["widgets_values"][2], 210, path.name)
+            self.assertTrue(cleaned.startswith("[Instrumental Intro]"), path.name)
+        # Every RegexReplace feeds a HeartMuLaMusicGenerator lyrics input directly (passthrough ShowText removed for lazy switch safety).
+        for cleaner in cleaners:
+            out_links = [item for item in workflow["links"] if item[1] == cleaner["id"] and item[2] == 0]
+            self.assertTrue(any(nodes[item[3]]["type"] == "HeartMuLaMusicGenerator" for item in out_links), path.name)
 
     def test_live_avatar_workflows_use_rdna4_safe_stack(self):
         paths = sorted((Path("workflows") / "Live Avatar").glob("*.json"))
         self.assertEqual(
             [path.name for path in paths],
             [
-                "LiveAvatar-01-SDXL-Avatar-Generation.json",
                 "LiveAvatar-02-RMBG-Transparency.json",
                 "LiveAvatar-03-LivePortrait-Webcam-Spout-OBS.json",
                 "LiveAvatar-04-LivePortrait-Webcam-Spout-OBS+Qwen3TTS-Voice-LoRA.json",
@@ -237,7 +210,6 @@ class WidgetMappingTests(unittest.TestCase):
                 "LiveAvatar-07-AI-Webcam-Character-Swap-Experimental.json",
                 "LiveAvatar-08-Local-VRM-Texture-Creator-Realistic+Stylized.json",
                 "LiveAvatar-09-Meshy-AutoRig-to-VRM-Candidate-Optional-Cloud.json",
-                "LiveAvatar-10-Realistic-Adult-Character-Reference-Prompt+Image.json",
                 "LiveAvatar-11-AI-Webcam-Character-Swap-Cached-OpenPose.json",
                 "LiveAvatar-12-I-DirectML-Face-Clone-Bakeoff.json",
                 "LiveAvatar-12-II-LivePortrait-Quality-Mode.json",
@@ -271,15 +243,12 @@ class WidgetMappingTests(unittest.TestCase):
                     for link_id in item.get("links") or []:
                         self.assertEqual(links_by_id[link_id][1:3], [node["id"], output_slot], path.name)
 
-        generation = {node["type"]: node for node in workflows[0]["nodes"]}
-        self.assertEqual(generation["CheckpointLoaderSimple"]["widgets_values"], ["SDXL\\RealVisXL_V4.0.safetensors"])
-        self.assertEqual(generation["EmptyLatentImage"]["widgets_values"], [1024, 1024, 1])
-
-        transparency = {node["type"]: node for node in workflows[1]["nodes"]}
+        by_name = {path.name: workflow for path, workflow in zip(paths, workflows)}
+        transparency = {node["type"]: node for node in by_name["LiveAvatar-02-RMBG-Transparency.json"]["nodes"]}
         self.assertEqual(transparency["RMBG"]["widgets_values"][0], "RMBG-2.0")
         self.assertEqual(transparency["RMBG"]["widgets_values"][7], "Alpha")
 
-        live_workflow = workflows[2]
+        live_workflow = by_name["LiveAvatar-03-LivePortrait-Webcam-Spout-OBS.json"]
         live = {node["type"]: node for node in live_workflow["nodes"]}
         required_types = {
             "DownloadAndLoadLivePortraitModels", "LivePortraitLoadFaceAlignmentCropper",
@@ -305,7 +274,7 @@ class WidgetMappingTests(unittest.TestCase):
         self.assertEqual(alpha_link[1:5], [load_image["id"], 1, join_alpha["id"], 1])
         self.assertNotIn("cudaexecutionprovider", json.dumps(live_workflow).lower())
 
-        continuous = workflows[4]
+        continuous = by_name["LiveAvatar-05-LivePortrait-Continuous-Spout-OBS.json"]
         continuous_nodes = {node["type"]: node for node in continuous["nodes"]}
         self.assertIn("DaWastehContinuousLiveAvatar", continuous_nodes)
         for legacy_type in ("WebcamCaptureCV2", "LivePortraitProcess", "LivePortraitComposite", "PreviewImage"):
@@ -316,7 +285,7 @@ class WidgetMappingTests(unittest.TestCase):
             "ComfyLiveAvatarFast", 30, 1, 960, 540,
         ])
 
-        vrm_workflow = workflows[5]
+        vrm_workflow = by_name["LiveAvatar-06-VRM-Full-Body-Hand-Face+Live-Mic.json"]
         vrm_nodes = {node["type"]: node for node in vrm_workflow["nodes"]}
         self.assertIn("DaWastehVRMLiveAvatarLauncher", vrm_nodes)
         self.assertEqual(vrm_nodes["DaWastehVRMLiveAvatarLauncher"]["widgets_values"], [
@@ -324,7 +293,7 @@ class WidgetMappingTests(unittest.TestCase):
         ])
         self.assertIn("nicht</em> Qwen-TTS/Voice-LoRA", json.dumps(vrm_workflow))
 
-        ai = workflows[6]
+        ai = by_name["LiveAvatar-07-AI-Webcam-Character-Swap-Experimental.json"]
         ai_nodes = {node["type"]: node for node in ai["nodes"]}
         required_ai = {"WebcamCaptureCV2", "OpenposePreprocessor", "CheckpointLoaderSimple", "LoraLoader", "ControlNetLoader", "ControlNetApplyAdvanced", "VAEEncode", "IPAdapterModelLoader", "IPAdapterAdvanced", "CLIPVisionLoader", "KSampler", "VAEDecode", "DaWastehPersistentSpout"}
         self.assertTrue(required_ai.issubset(ai_nodes), required_ai - set(ai_nodes))
@@ -342,7 +311,7 @@ class WidgetMappingTests(unittest.TestCase):
         for token in ("user interface", "malformed hands", "fused fingers", "brand mark", "keine</b> zusage"):
             self.assertIn(token, prompt_text)
 
-        optimized_ai = workflows[10]
+        optimized_ai = by_name["LiveAvatar-11-AI-Webcam-Character-Swap-Cached-OpenPose.json"]
         optimized_nodes = {node["type"]: node for node in optimized_ai["nodes"]}
         self.assertIn("DaWastehCachedOpenPose", optimized_nodes)
         self.assertNotIn("OpenposePreprocessor", optimized_nodes)
@@ -363,7 +332,7 @@ class WidgetMappingTests(unittest.TestCase):
         for token in ("cached openpose", "0,21 s", "directshow", "384×384"):
             self.assertIn(token, optimized_text)
 
-        combined_workflow = workflows[3]
+        combined_workflow = by_name["LiveAvatar-04-LivePortrait-Webcam-Spout-OBS+Qwen3TTS-Voice-LoRA.json"]
         combined = {node["type"]: node for node in combined_workflow["nodes"]}
         self.assertTrue(required_types.issubset(combined), required_types - set(combined))
         self.assertIn("DaWastehQwen3TTSLoRAInference", combined)

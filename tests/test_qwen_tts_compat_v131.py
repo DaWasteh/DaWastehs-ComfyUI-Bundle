@@ -128,6 +128,28 @@ class QwenTTSCompatTests(unittest.TestCase):
         self.assertIn("from .qwen_tts_compat import install as install_qwen_tts_compat", init)
         self.assertIn("never block node registration", init.split("from .qwen_tts_compat import")[1])
 
+    def test_install_returns_false_when_prompt_server_has_no_instance(self):
+        shim = compat()
+        fake_server = types.ModuleType("server")
+        fake_server.PromptServer = type("PromptServer", (), {})
+        fake_nodes = types.ModuleType("nodes")
+        fake_nodes.NODE_CLASS_MAPPINGS = {}
+        saved_server = sys.modules.get("server")
+        saved_nodes = sys.modules.get("nodes")
+        sys.modules["server"] = fake_server
+        sys.modules["nodes"] = fake_nodes
+        try:
+            self.assertFalse(shim.install())
+        finally:
+            if saved_server is None:
+                sys.modules.pop("server", None)
+            else:
+                sys.modules["server"] = saved_server
+            if saved_nodes is None:
+                sys.modules.pop("nodes", None)
+            else:
+                sys.modules["nodes"] = saved_nodes
+
 
 if __name__ == "__main__":
     unittest.main()

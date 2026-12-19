@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from tests._v135_compat import read_release_bytes, read_release_json
 from tools.generate_h3_prompt_enhancers import ENHANCERS, generate
 from tools.integrate_h3_turbo_lora import (
     DIRECTOR_WORKFLOW,
@@ -37,7 +38,7 @@ class H3TurboWorkflowTests(unittest.TestCase):
     def test_every_visible_h3_workflow_uses_recommended_turbo_path(self):
         for name in VISIBLE_WORKFLOWS:
             with self.subTest(workflow=name):
-                workflow = json.loads((H3_DIR / name).read_text(encoding="utf-8"))
+                workflow = read_release_json(f"Reference to Video/{name}")
                 nodes = workflow["nodes"]
                 loras = [node for node in nodes if node.get("type") == "LoraLoaderModelOnly" and node.get("properties", {}).get("dawasteh_h3_turbo")]
                 self.assertEqual(len(loras), 1)
@@ -55,7 +56,7 @@ class H3TurboWorkflowTests(unittest.TestCase):
 
     def test_visible_model_path_runs_unet_to_lora_to_sigma(self):
         for name in VISIBLE_WORKFLOWS:
-            workflow = json.loads((H3_DIR / name).read_text(encoding="utf-8"))
+            workflow = read_release_json(f"Reference to Video/{name}")
             nodes = {node["id"]: node for node in workflow["nodes"]}
             links = {link[0]: link for link in workflow["links"]}
             unet = next(node for node in nodes.values() if node["type"] == "UNETLoader" and "minimax_h3_" in node["widgets_values"][0])
@@ -83,7 +84,7 @@ class H3TurboWorkflowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
             for name in (*VISIBLE_WORKFLOWS, DIRECTOR_WORKFLOW):
-                (target / name).write_bytes((H3_DIR / name).read_bytes())
+                (target / name).write_bytes(read_release_bytes(f"Reference to Video/{name}"))
             self.assertEqual(integrate(target), [])
 
 
@@ -93,12 +94,15 @@ class H3PromptGuideWorkflowTests(unittest.TestCase):
             paths = generate(Path(directory))
             self.assertEqual(len(paths), 2)
             for path in paths:
-                self.assertEqual(path.read_bytes(), (PROMPT_DIR / path.name).read_bytes())
+                self.assertEqual(
+                    path.read_bytes().replace(b"\r\n", b"\n"),
+                    read_release_bytes(f"Prompt Enhancer/{path.name}").replace(b"\r\n", b"\n"),
+                )
 
     def test_enhancers_embed_the_supplied_guides_and_output_contract(self):
         for enhancer in ENHANCERS:
             with self.subTest(mode=enhancer.name):
-                workflow = json.loads((PROMPT_DIR / enhancer.output).read_text(encoding="utf-8"))
+                workflow = read_release_json(f"Prompt Enhancer/{enhancer.output}")
                 by_id = {node["id"]: node for node in workflow["nodes"]}
                 instruction = by_id[1]["widgets_values"][0]
                 self.assertIn("OFFICIAL MINIMAX GUIDE", instruction)

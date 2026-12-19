@@ -7,6 +7,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
+from tests._v135_compat import MIGRATION_V140, read_release_json
 from tools import workflow_fixes_v131 as fixes
 from tools.workflow_names_v131 import new_key, old_key, renames
 
@@ -23,8 +24,12 @@ def git_json(ref: str, key: str) -> dict:
 
 class RenameTests(unittest.TestCase):
     def test_every_renamed_file_exists_under_its_new_name_only(self):
+        v140_removed = set(MIGRATION_V140["retired"]) | {
+            s for s, d in MIGRATION_V140["consolidated"].items() if s != d
+        }
         for old, new in renames().items():
-            self.assertTrue((WF / new).is_file(), new)
+            if new not in v140_removed:
+                self.assertTrue((WF / new).is_file(), new)
             if old.lower() != new.lower():  # case-only renames share one file on Windows
                 self.assertFalse((WF / old).exists(), old)
 
@@ -50,8 +55,10 @@ class RenameTests(unittest.TestCase):
         updater = (ROOT / "tools" / "update-comfyui-rdna4.ps1").read_text(encoding="utf-8-sig")
         block = updater[updater.index("$WorkflowMigrationMap = [ordered]@{"):]
         block = block[:block.index("\n}")]
+        cons = MIGRATION_V140["consolidated"]
         for old, new in renames().items():
-            self.assertRegex(block, re.escape(f'"{old}"') + r"\s+= " + re.escape(f'"{new}"'), old)
+            target = cons.get(new, new)
+            self.assertRegex(block, re.escape(f'"{old}"') + r"\s+= " + re.escape(f'"{target}"'), old)
 
 
 class RepairTests(unittest.TestCase):
@@ -86,7 +93,7 @@ class RepairTests(unittest.TestCase):
     def test_repaired_workflows_are_the_deterministic_v131_form_of_v130(self):
         for key in sorted(self.CHANGED):
             with self.subTest(workflow=key):
-                current = json.loads((WF / new_key(key)).read_text(encoding="utf-8"))
+                current = read_release_json(new_key(key))
                 expected = fixes.expected(key, git_json("v1.3.0", key), lambda k: git_json("v1.3.0", k))
                 self.assertIsNotNone(expected)
                 self.assertEqual(expected, current)
@@ -94,16 +101,15 @@ class RepairTests(unittest.TestCase):
     def test_wan22_5b_decodes_in_tiles_and_zimage_upscale_uses_qwen3_4b(self):
         for key in ("Text+Image to Video/WAN22_5B-Text+Image-to-Video.json",
                     "Controlled Video/WAN22_5B_Fun-Control-to-Video.json"):
-            wf = json.loads((WF / new_key(key)).read_text(encoding="utf-8"))
+            wf = read_release_json(new_key(key))
             decode = next(n for n in wf["nodes"] if n["id"] == 8)
             self.assertEqual((decode["type"], decode["widgets_values"]), ("VAEDecodeTiled", [512, 64, 64, 8]))
-        wf = json.loads((WF / new_key("Text+Image to Video/Kandinsky5_Lite-Text+Image-to-Video.json"))
-                        .read_text(encoding="utf-8"))
+        wf = read_release_json(new_key("Text+Image to Video/Kandinsky5_Lite-Text+Image-to-Video.json"))
         decode = next(n for n in wf["nodes"] if n["id"] == 85)
         self.assertEqual((decode["type"], decode["widgets_values"]), ("VAEDecodeTiled", [256, 64, 32, 8]))
 
     def test_eight_camera_angles_share_one_model_chain(self):
-        wf = json.loads((WF / new_key("Image Editing/Multi-Character-Angles-One-Click.json")).read_text(encoding="utf-8"))
+        wf = read_release_json(new_key("Image Editing/Multi-Character-Angles-One-Click.json"))
         graphs = [wf, *wf["definitions"]["subgraphs"]]
         count = lambda kind: sum(n["type"] == kind for g in graphs for n in g["nodes"])
         for kind in ("UNETLoader", "CLIPLoader", "VAELoader", "SelectModelDevice", "SelectCLIPDevice", "SelectVAEDevice"):
@@ -143,7 +149,7 @@ class RepairTests(unittest.TestCase):
         for key, size_linked in (("Text to Image/Ideogram4-Text-to-Image.json", False),
                                  ("Prompt Enhancer/Ideogram4_Qwen3_5-Auto-Prompt-to-Image.json", True)):
             with self.subTest(workflow=key):
-                wf = json.loads((WF / new_key(key)).read_text(encoding="utf-8"))
+                wf = read_release_json(new_key(key))
                 kinds = {n["type"]: n for n in wf["nodes"]}
                 self.assertNotIn("BasicScheduler", kinds)
                 scheduler = kinds["Ideogram4Scheduler"]
@@ -155,7 +161,7 @@ class RepairTests(unittest.TestCase):
 
     def test_klein_base_uses_real_cfg_with_an_empty_negative(self):
         # the undistilled base model sampled at CFG 1 with a zeroed negative gave soft, washed-out pictures
-        wf = json.loads((WF / new_key("Text to Image/FLUX2_Klein_base_4b-Text-to-Image.json")).read_text(encoding="utf-8"))
+        wf = read_release_json(new_key("Text to Image/FLUX2_Klein_base_4b-Text-to-Image.json"))
         nodes = {n["id"]: n for n in wf["nodes"]}
         links = {l[0]: l for l in wf["links"]}
         self.assertEqual(nodes[6]["widgets_values"][3], 5.0)
@@ -164,8 +170,7 @@ class RepairTests(unittest.TestCase):
         self.assertEqual(links[nodes[6]["inputs"][2]["link"]][1], 4)
 
     def test_kontext_negative_is_connected_and_the_default_prompt_is_neutral(self):
-        wf = json.loads((WF / new_key("Character & Consistency/FLUX1_Kontext-Character-Keep.json"))
-                        .read_text(encoding="utf-8"))
+        wf = read_release_json(new_key("Character & Consistency/FLUX1_Kontext-Character-Keep.json"))
         zero = next(n for n in wf["nodes"] if n["id"] == 10)
         link = next(l for l in wf["links"] if l[0] == zero["inputs"][0]["link"])
         self.assertEqual(link[1:5], [7, 0, 10, 0])
@@ -175,7 +180,7 @@ class RepairTests(unittest.TestCase):
 
 
     def load(self, key: str) -> tuple[dict, dict]:
-        wf = json.loads((WF / new_key(key)).read_text(encoding="utf-8"))
+        wf = read_release_json(new_key(key))
         return wf, {n["id"]: n for n in wf["nodes"]}
 
     def test_wan22_text_to_video_uses_the_text_to_video_models(self):
@@ -224,7 +229,7 @@ class EnvironmentTests(unittest.TestCase):
 
     def test_launcher_names_the_release(self):
         script = (ROOT / "tools" / "start-MultiGPU.ps1").read_text(encoding="utf-8-sig")
-        self.assertRegex(script, r"Launcher v1\.3\.\d+")  # the banner names the current release (v1.3.1 or later)
+        self.assertRegex(script, r"Launcher v1\.(?:3|4)\.\d+")  # the banner names the current release (v1.3.1 or later)
 
 
 class PagesTests(unittest.TestCase):

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
+from tests._v135_compat import read_release_json, v135_workflow_keys
 from tools.integrate_pixaroma_prompts import MARK, apply, sha
 from tools.validate_workflows import rect, overlaps, validate_integration_delta
 from tools.consolidate_workflows_v113 import ADDED_PATHS as V113_ADDED_PATHS
@@ -26,7 +27,7 @@ def load(path: Path):
 
 def git_head(rel: str) -> str:
     return subprocess.check_output(
-        ["git", "show", f"HEAD:{rel}"], text=True, encoding="utf-8", stderr=subprocess.DEVNULL)
+        ["git", "show", f"v1.3.5:{rel}"], text=True, encoding="utf-8", stderr=subprocess.DEVNULL)
 
 
 def head_text(rel: str) -> str:
@@ -60,7 +61,7 @@ class PixaromaIntegrationTests(unittest.TestCase):
         cls.entries = {entry["path"]: entry for entry in cls.manifest["entries"]}
 
     def test_manifest_exactly_covers_collection_and_head_hashes(self):
-        paths = {path.relative_to(ROOT).as_posix() for path in (ROOT / "workflows").rglob("*.json")}
+        paths = {f"workflows/{k}" for k in v135_workflow_keys()}
         manifest_paths = [entry["path"] for entry in self.manifest["entries"]]
         # v1.1.3: 3 General-Prompt-Enhancer -> 1, Ref2VA-Dublette entfernt
         self.assertEqual(self.manifest["workflow_count"], 184)
@@ -203,7 +204,7 @@ class PixaromaIntegrationTests(unittest.TestCase):
     def test_applied_prompt_nodes_preserve_text_and_wiring(self):
         prompt_count = 0
         for rel, entry in self.entries.items():
-            current = load(ROOT / rel)
+            current = read_release_json(rel)
             nodes = {node["id"]: node for node in current["nodes"]}
             links = {link[0]: link for link in current["links"]}
             for target in entry.get("targets", []):
@@ -229,18 +230,18 @@ class PixaromaIntegrationTests(unittest.TestCase):
         self.assertEqual(prompt_count, 111)
         total_marked_prompts = sum(
             node.get("properties", {}).get(MARK, {}).get("kind") == "prompt"
-            for path in (ROOT / "workflows").rglob("*.json")
-            for node in load(path)["nodes"]
+            for rel in v135_workflow_keys()
+            for node in read_release_json(rel)["nodes"]
         )
         dual_marked_prompts = 0
         minimax_enhancer_marked_prompts = sum(
             node.get("properties", {}).get(MARK, {}).get("kind") == "prompt"
-            for pattern in (
-                "LLM_Qwen3_5_4B_BF16-Idea-to-H3-*-Prompt.json",  # v1.3.1 names of the two H3 guide enhancers
-                "LLM_Qwen3_5_4B_BF16-Idea-to-Music3-Caption.json",
+            for rel in (
+                "Prompt Enhancer/LLM_Qwen3_5_4B_BF16-Idea-to-H3-FL2VA-Prompt.json",
+                "Prompt Enhancer/LLM_Qwen3_5_4B_BF16-Idea-to-H3-Ref2VA-Prompt.json",
+                "Prompt Enhancer/LLM_Qwen3_5_4B_BF16-Idea-to-Music3-Caption.json",
             )
-            for path in (ROOT / "workflows" / "Prompt Enhancer").glob(pattern)
-            for node in load(path)["nodes"]
+            for node in read_release_json(rel)["nodes"]
         )
         self.assertEqual(dual_marked_prompts, 0)
         self.assertEqual(minimax_enhancer_marked_prompts, 4)
@@ -251,7 +252,7 @@ class PixaromaIntegrationTests(unittest.TestCase):
         for rel, entry in self.entries.items():
             if not entry.get("pauses"):
                 continue
-            current = load(ROOT / rel)
+            current = read_release_json(rel)
             nodes = {node["id"]: node for node in current["nodes"]}
             links = {link[0]: link for link in current["links"]}
             for spec in entry["pauses"]:

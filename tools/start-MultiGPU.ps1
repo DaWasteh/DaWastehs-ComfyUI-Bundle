@@ -4,9 +4,9 @@
 # venv: L:\ComfyUI\.venv
 # HIP order: gpu:0 = R9700, gpu:1 = RX 9070 XT
 #
-# Profile v0.9.8 (2026-09-05), re-verified on ComfyUI 0.47.0 (2026-12-02),
-# PyTorch 2.13.0+rocm10.1 (HIP 7.16), comfy-kitchen 0.2.42 (HIP/WMMA backend
-# active on gfx1201), comfy-aimdo 0.6.0, frontend 1.60.3:
+# Profile v0.9.8 (2026-09-05), re-verified on ComfyUI 0.49.0 (2026-12-19),
+# PyTorch 2.13.0+rocm10.1 (HIP 7.16), comfy-kitchen 0.2.44 (HIP/WMMA backend
+# active on gfx1201), comfy-aimdo 0.6.2, frontend 1.62.3:
 #
 # - hipBLASLt: 100-122 TFLOPS on transformer-sized GEMMs vs. 60-95 TFLOPS
 #   with classic hipBLAS. The earlier HIPBLAS_STATUS_NOT_SUPPORTED warning
@@ -171,7 +171,7 @@ if ((Test-Path -LiteralPath $PromptLlmGguf) -and (Test-Path -LiteralPath $LlamaS
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor DarkCyan
-Write-Host "ComfyUI Dual-GPU Launcher v1.3.5 (performance profile v0.9.8)" -ForegroundColor Cyan
+Write-Host "ComfyUI Dual-GPU Launcher v1.4.0 (performance profile v0.9.8)" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor DarkCyan
 Write-Host "ComfyUI: $ComfyPath"
 Write-Host "Port:    $Port"

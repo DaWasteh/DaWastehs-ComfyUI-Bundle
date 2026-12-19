@@ -185,9 +185,11 @@ class LlamaServer:
         env = dict(os.environ, HIP_VISIBLE_DEVICES=str(self.device), CUDA_VISIBLE_DEVICES=str(self.device))
         for mtp in (True, False):
             self.port = _free_port()
-            self._log = open(self.log_path, "w", encoding="utf-8", errors="replace")
             flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-            self.process = subprocess.Popen(self._args(mtp), stdout=self._log, stderr=subprocess.STDOUT, env=env, creationflags=flags)
+            with open(self.log_path, "w", encoding="utf-8", errors="replace") as log_file:
+                self.process = subprocess.Popen(
+                    self._args(mtp), stdout=log_file, stderr=subprocess.STDOUT, env=env, creationflags=flags
+                )
             self._release_job = _kill_with_parent(self.process)
             deadline = time.time() + 600
             while time.time() < deadline and self.process.poll() is None:
@@ -245,6 +247,14 @@ class LlamaServer:
         if self._log is not None:
             self._log.close()
             self._log = None
+        if os.name == "nt" and self.log_path.is_file():
+            # Wait briefly for Windows kernel handle rundown after process/job termination so callers can clean up log_dir.
+            for _ in range(10):
+                try:
+                    with open(self.log_path, "r+", encoding="utf-8", errors="replace"):
+                        break
+                except PermissionError:
+                    time.sleep(0.05)
 
     def __enter__(self):
         return self.start()

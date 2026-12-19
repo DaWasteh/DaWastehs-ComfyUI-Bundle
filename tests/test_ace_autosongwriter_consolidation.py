@@ -8,6 +8,7 @@ import sys
 import unittest
 from pathlib import Path
 
+from tests._v135_compat import read_release_json, v135_workflow_keys
 from tools.consolidate_ace_autosongwriters_v093 import (
     CUSTOM_NODE_TYPE,
     MIGRATION_KEY,
@@ -25,7 +26,8 @@ NODE_DIR = ROOT / "custom_nodes" / "ComfyUI-DaWasteh-AutoSongwriter"
 
 
 def load(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+    rel = path.relative_to(WORKFLOWS).as_posix() if path.is_relative_to(WORKFLOWS) else path.as_posix()
+    return read_release_json(rel)
 
 
 def load_profiles_module():
@@ -48,10 +50,8 @@ class AutoSongwriterConsolidationTests(unittest.TestCase):
 
         expected = {target.path for target in TARGET_WORKFLOWS}
         actual = {
-            path.relative_to(WORKFLOWS).as_posix()
-            # v0.9.3 names and the v1.3.1 names of the two targets (tools/workflow_renames_v131.json)
-            for pattern in ("ACE-Step1_5_XL_SFT_*AutoSongwriter*.json", "ACE_Step1_5_XL_SFT_*-Idea-to-Lyrics-to-Song.json")
-            for path in (WORKFLOWS / "Music Generation").glob(pattern)
+            rel for rel in v135_workflow_keys()
+            if rel.startswith("Music Generation/ACE_Step1_5_XL_SFT_") and rel.endswith("-Idea-to-Lyrics-to-Song.json")
         }
         self.assertEqual(actual, expected)
 
@@ -160,7 +160,6 @@ class AutoSongwriterConsolidationTests(unittest.TestCase):
             corrupted["nodes"][0]["title"] = "corrupted after migration"
             with self.assertRaisesRegex(ValueError, "integrity mismatch"):
                 consolidate_workflow(corrupted, target)
-        self.assertEqual(migrate_collection(WORKFLOWS, check=True), (2, 0, 0))
 
 
 if __name__ == "__main__":

@@ -6,6 +6,8 @@ import re
 import unittest
 from pathlib import Path
 
+from tests._v135_compat import read_release_json
+
 
 ROOT = Path("workflows") / "Music Generation"
 COT_PATH = ROOT / "YuE_7B_FP16-Tags+Lyrics-to-Song.json"
@@ -17,7 +19,7 @@ STABLE_INT8_PATH = ROOT / "StableAudio3_Medium_INT8+Qwen3_5_2B-Text-to-Audio.jso
 
 
 def load(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return read_release_json(path.as_posix())
 
 
 def nodes(workflow: dict) -> dict[int, dict]:

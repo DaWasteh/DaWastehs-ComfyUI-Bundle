@@ -5,6 +5,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
+from tests._v135_compat import read_release_json
 from tools.migrate_workflows_v092 import migrate_workflow
 from tools.upgrade_v098 import REMOVED_PACK, REPLACEMENTS, TARGET_PATHS, UPGRADE_KEY, UPGRADE_VERSION, upgrade_workflow
 from tools.workflow_names_v131 import old_key
@@ -15,7 +16,7 @@ WORKFLOWS = ROOT / "workflows"
 
 
 def load(path_key: str) -> dict:
-    return json.loads((WORKFLOWS / Path(path_key)).read_text(encoding="utf-8"))
+    return read_release_json(path_key)
 
 
 def by_id(workflow: dict) -> dict[int, dict]:

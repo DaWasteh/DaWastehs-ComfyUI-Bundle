@@ -10,6 +10,8 @@ from pathlib import Path
 
 import numpy as np
 
+from tests._v135_compat import read_release_bytes, read_release_json, read_release_text
+
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "custom_nodes" / "ComfyUI-DaWasteh-H3-MusicVideo"
 spec = importlib.util.spec_from_file_location("dawasteh_mv2_upscale_test", PACK / "mv2.py")
@@ -108,7 +110,7 @@ class WorkflowTests(unittest.TestCase):
     def setUpClass(cls):
         from tools.build_video_upscale_v123 import build_all
         cls.built = build_all()
-        cls.shipped = {key: json.loads((ROOT / "workflows" / key).read_text(encoding="utf-8")) for key in METHOD_FILES.values()}
+        cls.shipped = {key: read_release_json(key) for key in METHOD_FILES.values()}
         cls.models = json.loads((ROOT / "tools/workflow_templates/v123/models.json").read_text(encoding="utf-8"))
 
     def nodes(self, method: str, kind: str) -> list[dict]:
@@ -187,7 +189,7 @@ class WorkflowTests(unittest.TestCase):
 
     def test_no_private_test_media_is_shipped(self):
         for key in METHOD_FILES.values():
-            raw = (ROOT / "workflows" / key).read_text(encoding="utf-8")
+            raw = read_release_text(key)
             for token in ("mvg_test", "Outro", "DaWasteh-Girl", "DaWasteh_Girl"):
                 self.assertNotIn(token, raw, key)
 
@@ -198,7 +200,7 @@ class LiveEvidenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import hashlib
-        cls.sha = staticmethod(lambda p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest())
+        cls.sha = staticmethod(lambda p: hashlib.sha256(read_release_bytes(p) if p.startswith("workflows/") else (ROOT / p).read_bytes()).hexdigest())
         cls.report = json.loads((ROOT / "performance/rdna4/video-upscale-v123-validation.json").read_text(encoding="utf-8"))
 
     def test_report_pins_shipped_workflows_sources_and_models(self):
