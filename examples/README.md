@@ -2,7 +2,7 @@
 
 Interaktive Übersicht mit Suche, Zoom, Vergleichen und Kopier-Buttons: **<https://dawasteh.github.io/DaWastehs-ComfyUI-Bundle/>** (lokal: `examples/index.html` öffnen).
 
-Stand **v1.4.1** (114 Workflows in 28 Kategorien, konsolidiert als übersichtliche RODENT-Kombiworkflows mit Lazy-Schaltern).
+Stand **v1.4.2** (114 Workflows in 28 Kategorien, konsolidiert als übersichtliche RODENT-Kombiworkflows mit Lazy-Schaltern).
 
 ## Text to Image
 

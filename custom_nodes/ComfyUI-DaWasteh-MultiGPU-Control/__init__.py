@@ -46,6 +46,20 @@ try:
 except Exception as exc:  # never block node registration because of the patch
     logging.warning("[DaWasteh SeedVR2 ROCm] not applied: %s", exc)
 
+try:
+    from . import comfy_kitchen_rocm
+
+    comfy_kitchen_rocm.apply()
+except Exception as exc:  # never block node registration because of the patch
+    logging.warning("[DaWasteh comfy-kitchen ROCm] not applied: %s", exc)
+
+try:
+    from . import clip_multigpu
+
+    clip_multigpu.apply()
+except Exception as exc:  # never block node registration because of the patch
+    logging.warning("[DaWasteh CLIP Multi-GPU] not applied: %s", exc)
+
 WEB_DIRECTORY = "./web"
 
 __all__ = ["comfy_entrypoint", "WEB_DIRECTORY"]

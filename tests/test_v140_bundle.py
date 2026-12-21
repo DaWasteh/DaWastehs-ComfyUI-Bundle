@@ -151,7 +151,7 @@ class V140CollectionTests(unittest.TestCase):
     def test_gallery_matches_114_workflows_and_v140_metadata(self) -> None:
         raw = GALLERY_JS.read_text(encoding="utf-8")
         data = json.loads(raw[raw.index("=") + 1:].strip().rstrip(";"))
-        self.assertEqual(data["version"], "v1.4.1")
+        self.assertEqual(data["version"], "v1.4.2")
         self.assertEqual(data["system"]["ComfyUI"], "0.49.0")
         self.assertEqual(data["system"]["Frontend"], "1.62.3")
         self.assertEqual(len(data["workflows"]), 114)

@@ -599,7 +599,7 @@ def build_bg_remover(schemas: dict) -> dict[str, Any]:
         "- **SCHALTER 2 (nur RMBG 3.0):** `True` lässt Qwen3-VL-4B deinen Motiv-Hinweis gezielt in die Matte-Anweisung einbauen.\n"
         "- **Lazy-Weiche:** Im BiRefNet-v2-Modus wird RMBG 3.0 gar nicht erst geladen.",
     )
-    g.note("DOWNLOADS · Modelle / Zielordner", _model_notes(["bg_removal", "bg_removal_shared"]))
+    g.note("DOWNLOADS · Modelle / Zielordner", _model_notes(["bg_removal", "bg_removal_shared", "flux2_vae_shared"]))
     return _finish(g, "bg_remover", devices=("gpu:0", "gpu:1", "gpu:0"))
 
 
@@ -685,7 +685,7 @@ def build_ideogram46_t2i(schemas: dict) -> dict[str, Any]:
         "- **Profil:** 12 Schritte, `euler`, `Ideogram4Scheduler (mu=1.25, sigma=2.25, alpha=0.25)`.\n"
         "- **Lizenz:** Ideogram 4.6 Dev Non-Commercial License.",
     )
-    g.note("DOWNLOADS · Modelle / Zielordner", _model_notes(["ideogram46", "ideogram46_shared", "bg_removal_shared"]))
+    g.note("DOWNLOADS · Modelle / Zielordner", _model_notes(["ideogram46", "ideogram46_shared", "flux2_vae_shared"]))
     return _finish(g, "ideogram46_t2i", devices=("gpu:0", "gpu:1", "gpu:0"))
 
 
@@ -793,7 +793,7 @@ def build_ideogram46_edit(schemas: dict) -> dict[str, Any]:
         "- **Multi-Referenz:** Für ein zweites Referenzbild (z. B. Kleidungsstück/Objekt aus Bild 2) den stummgeschalteten Loader "
         "`OPTIONAL · REFERENZBILD 2` markieren und mit **Strg+M** einschalten.",
     )
-    g.note("DOWNLOADS · Modelle / Zielordner", _model_notes(["ideogram46", "ideogram46_shared", "bg_removal_shared"]))
+    g.note("DOWNLOADS · Modelle / Zielordner", _model_notes(["ideogram46", "ideogram46_shared", "flux2_vae_shared"]))
     return _finish(g, "ideogram46_edit", devices=("gpu:0", "gpu:1", "gpu:0"))
 
 

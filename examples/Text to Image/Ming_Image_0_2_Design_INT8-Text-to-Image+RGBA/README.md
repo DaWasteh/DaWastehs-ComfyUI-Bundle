@@ -13,4 +13,4 @@ Upgrade auf Ming Image 0.2 Design (Ling Mini 2.0): vereint normales Grafikdesign
 - `ming_image_0.2_ling_mini_2.0_layer_int8_convrot.safetensors` (Text-Encoder / LLM, INT8, 18.17 GiB)
 - `ming_image_vae_bf16.safetensors` (VAE, BF16, 0.24 GiB)
 
-> Neu in v1.4.0 / live verifiziert in v1.4.1 auf R9700 + RX 9070 XT (ComfyUI 0.49.0).
+> Neu in v1.4.0 / live verifiziert in v1.4.2 auf R9700 + RX 9070 XT (ComfyUI 0.49.0).

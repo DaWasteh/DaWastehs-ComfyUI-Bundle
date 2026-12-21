@@ -55,7 +55,7 @@ NEW_WORKFLOW_META: dict[str, dict[str, Any]] = {
         "inputs": ["Bild", "Text"],
         "outputs": ["Bild (RGBA)"],
         "quant": "INT8",
-        "families": ["bg_removal", "bg_removal_shared"],
+        "families": ["bg_removal", "bg_removal_shared", "flux2_vae_shared"],
     },
     "Text to Image/Ideogram_4_6_INT8-Text-to-Image.json": {
         "title": "Ideogram 4.6 Dev (INT8) · Text → Bild + Magic Prompt",
@@ -63,7 +63,7 @@ NEW_WORKFLOW_META: dict[str, dict[str, Any]] = {
         "inputs": ["Text"],
         "outputs": ["Bild"],
         "quant": "INT8",
-        "families": ["ideogram46", "ideogram46_shared", "bg_removal_shared"],
+        "families": ["ideogram46", "ideogram46_shared", "flux2_vae_shared"],
     },
     "Image Editing/Ideogram_4_6_INT8-Image-Edit.json": {
         "title": "Ideogram 4.6 Dev (INT8) · Bildbearbeitung + Snapback & 2. Referenz",
@@ -71,7 +71,7 @@ NEW_WORKFLOW_META: dict[str, dict[str, Any]] = {
         "inputs": ["Bild", "Text"],
         "outputs": ["Bild"],
         "quant": "INT8",
-        "families": ["ideogram46", "ideogram46_shared", "bg_removal_shared"],
+        "families": ["ideogram46", "ideogram46_shared", "flux2_vae_shared"],
     },
     "Text to Image/Ming_Image_0_2_Design_INT8-Text-to-Image+RGBA.json": {
         "title": "Ming Image 0.2 Design (INT8) · Text → Design & Transparentes RGBA (Kombi)",
@@ -419,7 +419,7 @@ def main() -> int:
                 "summary": meta["summary"],
                 "inputs": meta["inputs"],
                 "outputs": meta["outputs"],
-                "note": "Neu in v1.4.0 / live verifiziert in v1.4.1 auf R9700 + RX 9070 XT (ComfyUI 0.49.0).",
+                "note": "Neu in v1.4.0 / live verifiziert in v1.4.2 auf R9700 + RX 9070 XT (ComfyUI 0.49.0).",
                 "models": _models_for_families(meta["families"], models_manifest),
                 "quant": meta["quant"],
                 "examples": [],
@@ -508,12 +508,12 @@ def main() -> int:
             fc["members"] = members
             new_families.append(fc)
 
-    data["version"] = "v1.4.1"
+    data["version"] = "v1.4.2"
     data["generated"] = "2026-12-21"
     data["system"]["ComfyUI"] = "0.49.0"
     data["system"]["Frontend"] = "1.62.3"
     data["system"]["profile"] = (
-        "Example gallery (v1.4.1): 114 consolidated RODENT workflows across 28 categories — all 114 live-verified "
+        "Example gallery (v1.4.2): 114 consolidated RODENT workflows across 28 categories — all 114 live-verified "
         "on ComfyUI 0.49.0 / Frontend 1.62.3 (start-MultiGPU.ps1 R9700 + RX 9070 XT profile)."
     )
     data["categories"] = new_categories

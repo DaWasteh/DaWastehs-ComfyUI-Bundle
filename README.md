@@ -1,10 +1,10 @@
-# DaWastehs ComfyUI-Bundle · v1.4.1
+# DaWastehs ComfyUI-Bundle · v1.4.2
 
 Kuratierte, lokal getestete ComfyUI-Workflows, Custom Nodes und RDNA4-Start-/Update-Skripte für Windows 11 mit **AMD Radeon AI PRO R9700 (32 GB)** und **AMD Radeon RX 9070 XT (16 GB)** unter PyTorch/ROCm.
 
 **Beispielgalerie (GitHub Pages):** <https://dawasteh.github.io/DaWastehs-ComfyUI-Bundle/> — Quellen unter [`examples/`](examples/README.md) (114 konsolidierte RODENT-Workflows in 28 Kategorien mit Beispielen, kopierbaren Prompts, Laufzeiten und RAM-/VRAM-Werten).
 
-## Geprüfter Stand · v1.4.1
+## Geprüfter Stand · v1.4.2
 
 - **ComfyUI Core:** `0.49.0` (Commit `677c36e22`, lokaler RDNA4-`comfy/samplers.py`-Patch intakt)
 - **Stack:** Python `3.13.13`, PyTorch `2.13.0+rocm10.1.0a20260822` (HIP `7.16.26332`), `comfy-kitchen 0.2.44`, `comfy-aimdo 0.6.2`, Frontend `1.62.3`, `comfyui-workflow-templates 0.11.142`, `comfyui-manager 4.6`
@@ -23,7 +23,7 @@ Kuratierte, lokal getestete ComfyUI-Workflows, Custom Nodes und RDNA4-Start-/Upd
   - `tools/update_cnr_nodes.py` aktualisiert Comfy-Registry-Packs (CNR) inkl. Backup und automatischem Re-Patching (`ComfyUI-KJNodes`); in `tools/update-comfyui-rdna4.ps1` integriert.
   - `ComfyUI-VideoHelperSuite` auf **`1.7.11`** aktualisiert (V3 `Unbatch(IO.ComfyNode)` mit `IO.MatchType.Template` — behebt die Frontend-Warnung *„Update ComfyUI-VideoHelperSuite“*).
   - Eigene Fixes in `ComfyUI-DaWasteh-Qwen3TTS-LoRA` (Headless-`PromptServer.instance`-Guard), `ComfyUI-DaWasteh-H3-MusicVideo` (Windows-Logfile-Handle-Cleanup gegen `WinError 32`) und `ComfyUI-DaWasteh-MingImage` (Ming 0.2 `xyxy` + `rigging`).
-- **Release Notes & Audit:** [`docs/RELEASE_V141.md`](docs/RELEASE_V141.md) · [`docs/RELEASE_V140.md`](docs/RELEASE_V140.md) · [`docs/COMPATIBILITY_AUDIT.md`](docs/COMPATIBILITY_AUDIT.md).
+- **Release Notes & Audit:** [`docs/RELEASE_V142.md`](docs/RELEASE_V142.md) · [`docs/RELEASE_V141.md`](docs/RELEASE_V141.md) · [`docs/RELEASE_V140.md`](docs/RELEASE_V140.md) · [`docs/COMPATIBILITY_AUDIT.md`](docs/COMPATIBILITY_AUDIT.md).
 
 ## Start & Update (`L:\ComfyUI`)
 
@@ -59,7 +59,7 @@ Vor echten Updates alle ComfyUI-Instanzen sauber beenden (`Strg+C` oder `stop-R9
 
 | Paket | Zweck | Dokumentation |
 |---|---|---|
-| `ComfyUI-DaWasteh-MultiGPU-Control` | Zentrale GPU-Dropdowns (`DaWMultiGPUDeviceControl`), Adaptive Load Image/Video sowie 6 RDNA4-/Core-Laufzeit-Fixes (VRAM-Guard, Read-only-Safetensors, `SelectModelDevice`-Compute-Dtype [#16682](https://github.com/Comfy-Org/ComfyUI/issues/16682), SAM3-Reload [#16675](https://github.com/Comfy-Org/ComfyUI/issues/16675), Render-Splat-Chunking, SeedVR2-VAE-ROCm-Fix) | [README](custom_nodes/ComfyUI-DaWasteh-MultiGPU-Control/README.md) |
+| `ComfyUI-DaWasteh-MultiGPU-Control` | Zentrale GPU-Dropdowns (`DaWMultiGPUDeviceControl`), Adaptive Load Image/Video sowie 8 RDNA4-/Core-Laufzeit-Fixes (VRAM-Guard, Read-only-Safetensors, `SelectModelDevice`-Compute-Dtype [#16682](https://github.com/Comfy-Org/ComfyUI/issues/16682), SAM3-Reload [#16675](https://github.com/Comfy-Org/ComfyUI/issues/16675), Render-Splat-Chunking, SeedVR2-VAE-ROCm-Fix, `comfy-kitchen` Cross-GPU-HIP-Gerätekontext, `SelectCLIPDevice`-Sync & Leak-Fix) | [README](custom_nodes/ComfyUI-DaWasteh-MultiGPU-Control/README.md) |
 | `ComfyUI-DaWasteh-H3-MusicVideo` | FastH3 Song → Musikvideo (Planer, Whisper-Timing, Qwen3.8-Prompt-Writer, Szenen-Prüfung MV 5b, optionaler Upscale MV 5c) + Video-Upscaling-Rahmen (VU 1–4, MultiDiffusion-Kacheln, Read-only-Loader) | [README](custom_nodes/ComfyUI-DaWasteh-H3-MusicVideo/README.md) |
 | `ComfyUI-DaWasteh-H3-AutoLength` | Audio-/Referenzvideo-Längenberechnung auf das MiniMax-H3-Raster (`17k+5`) und verlustfreies Original-Audio-Muxing | [README](custom_nodes/ComfyUI-DaWasteh-H3-AutoLength/README.md) |
 | `ComfyUI-DaWasteh-LiveAvatar` | Browser-VRM-Full-Body-Avatar, DirectML-Live-Face-/Person-Swap (Spout/OBS), Cached OpenPose, RVC-Live-Voice-Launcher, VRM-Texture-Creator | [README](custom_nodes/ComfyUI-DaWasteh-LiveAvatar/README.md) · [Anleitung](LIVE_AVATAR_ANLEITUNG.md) |

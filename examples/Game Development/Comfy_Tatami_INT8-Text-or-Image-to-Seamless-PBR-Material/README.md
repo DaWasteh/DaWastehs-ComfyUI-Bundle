@@ -23,4 +23,4 @@ Erzeugt 5 nahtlos kachelbare PBR-Maps (Albedo, Normal, Roughness, Height, AO) wa
 - `minimax_h3_image_vae_fp16.safetensors` (VAE, FP16, 1.09 GiB)
 - `qwen3vl_32b_minimax_h3_int8_convrot.safetensors` (Text-Encoder / LLM, INT8, 25.28 GiB)
 
-> Neu in v1.4.0 / live verifiziert in v1.4.1 auf R9700 + RX 9070 XT (ComfyUI 0.49.0).
+> Neu in v1.4.0 / live verifiziert in v1.4.2 auf R9700 + RX 9070 XT (ComfyUI 0.49.0).

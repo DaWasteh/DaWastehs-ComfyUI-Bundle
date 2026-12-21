@@ -15,4 +15,4 @@ Kombiworkflow für die beiden neuen 2026-Freisteller: schaltet per ComfySwitchNo
 - `qwen3vl_4b_int8_convrot.safetensors` (Text-Encoder / LLM, INT8, 4.52 GiB)
 - `flux2-vae.safetensors` (VAE, BF16, 0.31 GiB)
 
-> Neu in v1.4.0 / live verifiziert in v1.4.1 auf R9700 + RX 9070 XT (ComfyUI 0.49.0).
+> Neu in v1.4.0 / live verifiziert in v1.4.2 auf R9700 + RX 9070 XT (ComfyUI 0.49.0).

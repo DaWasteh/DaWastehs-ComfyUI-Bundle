@@ -6,6 +6,8 @@ Alle thematischen Guides, Kompatibilitätsprüfungen und technischen Referenzen 
 
 | Dokument | Inhalt |
 |---|---|
+| [`RELEASE_V142.md`](RELEASE_V142.md) | Release Notes `v1.4.2`: `comfy-kitchen` Cross-GPU-HIP-Gerätekontext (`comfy_kitchen_rocm.py`), `SelectCLIPDevice`-Sync & Leak-Fix (`clip_multigpu.py`) für Ideogram 4.6 und bereinigte Modell-Hinweise |
+| [`RELEASE_V141.md`](RELEASE_V141.md) | Release Notes `v1.4.1`: vollständige Live-Verifikation aller 114 Workflows auf ComfyUI `0.49.0` sowie Frontend-`1.62.3`-, CNR- & SeedVR2-ROCm-Fixes |
 | [`RELEASE_V140.md`](RELEASE_V140.md) | Release Notes `v1.4.0`: 6 neue 2026-Modellsuiten, 269 → 114 RODENT-Kombiworkflows, ~915 GiB Modell-Entmüllung & `VideoHelperSuite 1.7.11`-Fix |
 | [`COMPATIBILITY_AUDIT.md`](COMPATIBILITY_AUDIT.md) | Aktuelle Kompatibilitäts- und Skriptprüfung gegen ComfyUI `0.49.0` (`v1.4.0`): 11 eigene + 8 aktualisierte CNR-Node-Packs, 114 Workflows |
 | [`DUAL_GPU_WORKFLOWS.md`](DUAL_GPU_WORKFLOWS.md) | Optionale Dual-GPU-Platzierung (`DaWMultiGPUDeviceControl`), RDNA4-Startprofil und Laufzeit-Patches |

@@ -1,0 +1,20 @@
+# Release v1.4.2 – Ideogram 4.6 Dual-GPU ROCm- & `SelectCLIPDevice`-Fixes
+
+Dieses Wartungs-Release behebt den `BufferError` beim Ausführen der neuen **Ideogram 4.6 Dev INT8**-Workflows (`Ideogram46MagicPrompt`) auf dem realen Dual-GPU-Profil (`start-MultiGPU.ps1` mit `--default-device 0 --disable-dynamic-vram`) sowie zwei eng damit zusammenhängende Multi-GPU-Bugs in ComfyUI `0.49.0` / `comfy-kitchen 0.2.44`.
+
+## Behobene Fehler
+
+1. **Cross-GPU-DLPack-`BufferError` & `amdhip64_7.dll`-Crash in `comfy-kitchen 0.2.44` (`comfy_kitchen_rocm.py`):**
+   53 der 65 HIP-Kernel-Wrapper in `comfy_kitchen.backends.hip` (u. a. `dequantize_int8_convrot_weight_dtype`, `dequantize_int8_simple_dtype`, `*_fp8`, `int8_linear`, `_wmma_fp16_conv3d`, `_rope`, `flash_decode`, `sage_int8_*`) sowie `int8_decode` und `sage_attention._prepare_attn_mask` exportierten DLPack-Kapseln und starteten `_C.<kernel>(...)` ohne aktiven `torch.cuda.device(operand.device)`-Kontext. Sobald `SelectCLIPDevice` den INT8-ConvRot-Textencoder (`qwen3vl_8b_int8_convrot.safetensors`) samt Magic-Prompt-LoRA auf `gpu:1` (`cuda:1`) lud, während `current_device()` auf `0` stand, brach `ModelPatcher.patch_weight_to_device` mit `BufferError: Can't export tensors on a different CUDA device index. Expected: 1. Current device: 0.` ab (und ein Kernel-Launch ohne Gerätekontext führt in `amdhip64_7.dll` zu `0xC0000005`).
+   - Das neue Startup-Modul `custom_nodes/ComfyUI-DaWasteh-MultiGPU-Control/comfy_kitchen_rocm.py` (abschaltbar via `DAWASTEH_CK_ROCM_DEVICE_FIX=0`) umschließt die Cross-GPU-Aufrufe in `comfy_kitchen` sowie `ModelPatcher.{load,patch_weight_to_device}` mit `torch.cuda.device(dev)` (Null-Overhead auf dem aktiven Standardgerät).
+2. **`SelectCLIPDevice` `cond_stage_model`-Desync & doppelter `cuda:0`-Load / Leak-Warnung (`clip_multigpu.py`):**
+   - Im Gegensatz zu `SelectVAEDevice` aktualisierte `SelectCLIPDeviceNode.execute` in ComfyUI `0.49.0` beim Deepclone auf `gpu:1` zwar `clip.patcher`, ließ `clip.cond_stage_model` aber auf dem alten `cuda:0`/`cpu`-Modell stehen — wodurch `LoraLoader` und `Ideogram46MagicPrompt` (`CLIP.generate`) bzw. `CLIPTextEncode` nach dem `BufferError` auf das falsche/ungepatchte Modell trafen.
+   - Zusätzlich lud `ModelPatcher.deepclone_multigpu` unter `--disable-dynamic-vram` beim CLIP-Reload erst eine überflüssige 8,9-GiB-Kopie auf `cuda:0` und hinterließ einen verwaisten `LoadedModel`-Eintrag (`WARNING, memory leak with model Ideogram4Qwen3VLTEModel_` + wiederkehrende `gc.collect()`-Pausen).
+   - Das neue Startup-Modul `custom_nodes/ComfyUI-DaWasteh-MultiGPU-Control/clip_multigpu.py` (abschaltbar via `DAWASTEH_CLIP_MULTIGPU_FIX=0`) hält `CLIP.cond_stage_model` beim Neuzuweisen von `clip.patcher` automatisch synchron (auch hinter V3-`LockedMeta`) und lässt CLIP-Deepclones direkt mit `initial_device=offload_device` (`cpu`) sowie sauberem `LoadedModel`-Cleanup laufen.
+3. **Bereinigte Ideogram-4.6-Download-Hinweise & Galerie-Metadaten:**
+   `flux2-vae.safetensors` nutzt im Manifest `tools/workflow_templates/v140/models.json` nun die eigene Gruppe `flux2_vae_shared`, sodass `Ideogram_4_6_INT8-Text-to-Image.json`, `Ideogram_4_6_INT8-Image-Edit.json` und ihre Galerie-READMEs nicht mehr fälschlich das nur für RMBG 3.0 benötigte `qwen3vl_4b_int8_convrot.safetensors` (4,52 GiB) auflisten.
+
+## Live-Verifikation (`start-MultiGPU.ps1`, R9700 + RX 9070 XT)
+
+- `Text to Image/Ideogram_4_6_INT8-Text-to-Image.json` (`SCHALTER · MAGIC PROMPT = True`: **`90,72 s`**, `False`: **`17,99 s`**) sowie `Image Editing/Ideogram_4_6_INT8-Image-Edit.json` (`SCHALTER 1 · MAGIC PROMPT = True`, `SCHALTER 2 · SNAPBACK = True`: **`31,08 s`**) wurden mit dem kuratierten Dual-GPU-Split (`MODEL=gpu:0`, `CLIP=gpu:1`, `VAE=gpu:0`) live im Frontend `1.62.3` auf dem echten `start-MultiGPU.ps1`-Server (`ComfyUI 0.49.0`, `--disable-dynamic-vram`) ohne `BufferError`, ohne `RuntimeError` und ohne `WARNING, memory leak` ausgeführt und visuell geprüft.
+- Neue Regressionstests in `tests/test_ideogram_multigpu_v142.py`, vollständige Workflow-Validierung (`114/114`), `pytest` (`683 passed`) und `fallow` (`0,0 %` Dead Code, `0` Duplikate, MI `88,0`) grün.
