@@ -151,12 +151,66 @@ class V140CollectionTests(unittest.TestCase):
     def test_gallery_matches_114_workflows_and_v140_metadata(self) -> None:
         raw = GALLERY_JS.read_text(encoding="utf-8")
         data = json.loads(raw[raw.index("=") + 1:].strip().rstrip(";"))
-        self.assertEqual(data["version"], "v1.4.0")
+        self.assertEqual(data["version"], "v1.4.1")
         self.assertEqual(data["system"]["ComfyUI"], "0.49.0")
         self.assertEqual(data["system"]["Frontend"], "1.62.3")
         self.assertEqual(len(data["workflows"]), 114)
         self.assertEqual(len(data["categories"]), 28)
         self.assertEqual({w["file"] for w in data["workflows"]}, set(self.disk_files))
+
+    def test_no_stale_widgets_values_named_anywhere(self) -> None:
+        offenders: list[str] = []
+        for rel in self.disk_files:
+            wf = json.loads((ROOT / "workflows" / rel).read_text(encoding="utf-8"))
+            for n in wf.get("nodes", []):
+                if "widgets_values_named" in n:
+                    offenders.append(f"{rel}#{n.get('id')}")
+            for sg in (wf.get("definitions") or {}).get("subgraphs") or []:
+                for n in sg.get("nodes", []):
+                    if "widgets_values_named" in n:
+                        offenders.append(f"{rel}#sg:{n.get('id')}")
+        self.assertEqual(offenders, [], "ComfyUI Frontend 1.62+ prefers stale widgets_values_named over widgets_values")
+
+    def test_cnr_widget_schemas_and_clean_speaker_defaults(self) -> None:
+        for rel in self.disk_files:
+            wf = json.loads((ROOT / "workflows" / rel).read_text(encoding="utf-8"))
+            for n in wf.get("nodes", []):
+                nt = n.get("type")
+                wv = n.get("widgets_values")
+                if nt == "RMBG":
+                    self.assertEqual(len(wv), 10, f"{rel}#{n['id']} RMBG must have 10 widgets (comfyui-rmbg 3.6.0)")
+                    self.assertIsInstance(wv[7], bool, f"{rel}#{n['id']} RMBG[7] must be unload_model bool")
+                    self.assertIn(wv[8], ("Alpha", "Color"), f"{rel}#{n['id']} RMBG[8] must be background mode")
+                elif nt == "FB_Qwen3TTSVoiceClone":
+                    self.assertEqual(len(wv), 18, f"{rel}#{n['id']} VoiceClone must have 18 widgets (qwen3-tts 1.1.0)")
+                    self.assertIn(wv[15], ("auto", "sage_attn", "flash_attn", "sdpa", "eager"), f"{rel}#{n['id']} attention slot")
+                elif nt == "FB_Qwen3TTSLoadSpeaker":
+                    self.assertNotIn("Basti_Ref_Audio", str(wv), f"{rel}#{n['id']} must not reference personal audio")
+            if rel == "Image Editing/Qwen_Image_2_1_BF16+AnyAngle-Image-to-Camera-Angle.json":
+                studio = next(n for n in wf["nodes"] if n.get("type") == "AnyAngleStudioT8")
+                self.assertEqual(studio.get("mode"), 2, "AnyAngleStudioT8 must be muted by default so Guide-LoRA validates")
+
+    def test_v141_rocm_oom_and_seedvr_fixes(self) -> None:
+        import importlib.util
+        import types
+
+        # 1. WAN22_I2V_14B uses VAEDecodeTiled so 1280x720x81 fits under R9700 VRAM guard
+        wan = json.loads((ROOT / "workflows/Text+Image to Video/WAN22_I2V_14B_FP8+LightX2V-Text+Image-to-Video.json").read_text(encoding="utf-8"))
+        dec = next(n for n in wan["nodes"] if n.get("id") == 15)
+        self.assertEqual((dec["type"], dec["widgets_values"]), ("VAEDecodeTiled", [512, 64, 64, 8]))
+
+        # 2. seedvr_rocm.apply() idempotently disables CUDA-only _ck_eligible on HIP
+        spec = importlib.util.spec_from_file_location(
+            "dawasteh_seedvr_rocm_test",
+            ROOT / "custom_nodes/ComfyUI-DaWasteh-MultiGPU-Control/seedvr_rocm.py",
+        )
+        assert spec is not None and spec.loader is not None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        dummy = types.SimpleNamespace(_ck_eligible=lambda x: True)
+        self.assertTrue(mod.apply(target_module=dummy, force_rocm=True))
+        self.assertFalse(dummy._ck_eligible(object()))
+        self.assertFalse(mod.apply(target_module=dummy, force_rocm=True))
 
 
 if __name__ == "__main__":

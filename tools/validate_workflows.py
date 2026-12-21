@@ -1154,7 +1154,9 @@ def main() -> int:
     # consolidates same-family workflows into lazy-switched RODENT Kombiworkflows, upgrades LiveAvatar-13 to INT8, and
     # adds 6 new 2026 model suites (ACE Music V1 Flash, RelayVSR 2x/4x, BiRefNet v2 + RMBG 3.0, Ideogram 4.6, Ming 0.2,
     # Comfy Tatami): 114 workflows across 28 categories (97 with PixaromaRunTimer, 17 timer-free Live Avatar roots).
-    expected = {"files": 114, "graphs": 135, "nodes": 6443, "notes": 2961, "links": 4643, "timers": 97}
+    # v1.4.1 wires the missing mosstts_model link on MossTTSContinueSpeech in the MOSS-TTS Kombiworkflow (+1 link)
+    # and fixes Frontend 1.62+ widgets_values_named, comfyui-rmbg 3.6.0, qwen3-tts-comfyui 1.1.0, and AnyAngle defaults.
+    expected = {"files": 114, "graphs": 135, "nodes": 6443, "notes": 2961, "links": 4644, "timers": 97}
     actual = {"files": len(paths), **{k: totals[k] for k in ("graphs", "nodes", "notes", "links", "timers")}}
     if not args.skip_collection_totals:
         for key, value in expected.items():

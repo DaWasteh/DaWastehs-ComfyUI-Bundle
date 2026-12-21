@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schemas/config.schema.json",
+  "entry": [
+    "custom_nodes/*/web/*.js",
+    "custom_nodes/ComfyUI-DaWasteh-LiveAvatar/frontend/index.html",
+    "custom_nodes/ComfyUI-DaWasteh-LiveAvatar/frontend/src/main.js",
+    "custom_nodes/ComfyUI-DaWasteh-LiveAvatar/frontend/src/**/*.test.js",
+    "custom_nodes/ComfyUI-DaWasteh-LiveAvatar/frontend/build.mjs",
+    "custom_nodes/ComfyUI-DaWasteh-LiveAvatar/frontend/vite.config.js",
+    "examples/index.html",
+    "examples/assets/app.js"
+  ],
+  "ignorePatterns": [
+    "custom_nodes/ComfyUI-DaWasteh-LiveAvatar/web/vrm-app/**",
+    "examples/assets/vendor/**",
+    "examples/assets/gallery-data.js"
+  ],
+  "ignoreUnresolvedImports": [
+    "/scripts/app.js",
+    "/scripts/api.js",
+    "./mediapipe/holistic.js"
+  ]
+}

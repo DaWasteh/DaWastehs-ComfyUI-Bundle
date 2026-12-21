@@ -40,6 +40,10 @@ class V097GameDevelopmentTests(unittest.TestCase):
             with self.subTest(path=path_key):
                 expected = migrate_workflow(build_addition(addition), path_key)
                 current = load(path_key)
+                # v1.4.1 strips stale widgets_values_named in migrate_workflow (ComfyUI Frontend 1.62+);
+                # historical v1.3.5 snapshots read via _v135_compat still carry it.
+                for node in current.get("nodes", []):
+                    node.pop("widgets_values_named", None)
                 self.assertEqual(expected, current)
                 self.assertEqual(migrate_workflow(current, path_key), current)
 

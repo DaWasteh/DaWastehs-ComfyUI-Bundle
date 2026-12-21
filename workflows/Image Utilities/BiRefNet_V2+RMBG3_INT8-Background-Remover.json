@@ -286,9 +286,6 @@
       "widgets_values": [
         "birefnet_v2_dis5k_bf16.safetensors"
       ],
-      "widgets_values_named": {
-        "bg_removal_name": "birefnet_v2_dis5k_bf16.safetensors"
-      },
       "title": "BIREFNET V2 · Modell (DIS5K / HRSOD / COD / Lite)"
     },
     {
@@ -335,9 +332,6 @@
       "widgets_values": [
         1024
       ],
-      "widgets_values_named": {
-        "resolution": 1024
-      },
       "title": "BIREFNET V2 · Freistellen (1024 px)"
     },
     {
@@ -380,10 +374,6 @@
         0,
         true
       ],
-      "widgets_values_named": {
-        "expand": 0,
-        "tapered_corners": true
-      },
       "title": "BIREFNET V2 · Maske erweitern/schrumpfen"
     },
     {
@@ -513,10 +503,6 @@
         "RMBG3\\rmbg3_int8_convrot.safetensors",
         "default"
       ],
-      "widgets_values_named": {
-        "unet_name": "rmbg3_int8_convrot.safetensors",
-        "weight_dtype": "default"
-      },
       "title": "RMBG 3.0 · UNET INT8 ConvRot (lädt nur bei SCHALTER 1 = True)"
     },
     {
@@ -567,11 +553,6 @@
         "fibo2",
         "default"
       ],
-      "widgets_values_named": {
-        "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
-        "type": "fibo2",
-        "device": "default"
-      },
       "title": "RMBG 3.0 · Text-Encoder Qwen3-VL 4B (fibo2)"
     },
     {
@@ -620,9 +601,6 @@
       "widgets_values": [
         "FLUX2\\flux2-vae.safetensors"
       ],
-      "widgets_values_named": {
-        "vae_name": "flux2-vae.safetensors"
-      },
       "title": "RMBG 3.0 · VAE (flux2-vae)"
     },
     {
@@ -673,11 +651,6 @@
         "stable_diffusion",
         "default"
       ],
-      "widgets_values_named": {
-        "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
-        "type": "stable_diffusion",
-        "device": "default"
-      },
       "title": "RMBG 3.0 · VLM für Motiv-Hinweis (Qwen3-VL 4B)"
     },
     {
@@ -711,10 +684,7 @@
       },
       "widgets_values": [
         "You are the prompt writer for an image matting model (RMBG 3.0). You receive a photo and, optionally, a short note from the user about what the subject is or what material it is made of.\n\nAlways answer with ONE paragraph (max 90 words) that instructs the image model to render a grayscale transparency map of the main subject:\n- pure black background;\n- near-white for every opaque part of the subject, naming them as they appear in this image;\n- middle gray for see-through parts (glass, tulle, sheer fabric, liquid, smoke, mesh), dark gray only for the thinnest of them;\n- the entire subject must stay present and opaque parts must not be turned transparent;\n- keep continuous gray gradients inside the shape, and exclude the backdrop and any reflection or shadow on the ground.\n\nRules that override any other reading:\n- A part the note calls transparent, translucent or glass maps to middle gray (dark gray where it is thinnest) - NEVER to near-white.\n- Colour never implies opacity: coloured glass, coloured liquid and coloured mesh are still see-through and get gray, never white.\n- Only parts that are solid in the note and in the photo (skin, fabric, petals, stems, metal, wood) get near-white.\n\nIf the note is empty, decide the opaque / see-through split from the image alone. If the note names a material or what the thing is, treat it as authoritative and let it override what you would otherwise guess.\n\nReply with the instruction only."
-      ],
-      "widgets_values_named": {
-        "value": "You are the prompt writer for an image matting model (RMBG 3.0). You receive a photo and, optionally, a short note from the user about what the subject is or what material it is made of.\n\nAlways answer with ONE paragraph (max 90 words) that instructs the image model to render a grayscale transparency map of the main subject:\n- pure black background;\n- near-white for every opaque part of the subject, naming them as they appear in this image;\n- middle gray for see-through parts (glass, tulle, sheer fabric, liquid, smoke, mesh), dark gray only for the thinnest of them;\n- the entire subject must stay present and opaque parts must not be turned transparent;\n- keep continuous gray gradients inside the shape, and exclude the backdrop and any reflection or shadow on the ground.\n\nRules that override any other reading:\n- A part the note calls transparent, translucent or glass maps to middle gray (dark gray where it is thinnest) - NEVER to near-white.\n- Colour never implies opacity: coloured glass, coloured liquid and coloured mesh are still see-through and get gray, never white.\n- Only parts that are solid in the note and in the photo (skin, fabric, petals, stems, metal, wood) get near-white.\n\nIf the note is empty, decide the opaque / see-through split from the image alone. If the note names a material or what the thing is, treat it as authoritative and let it override what you would otherwise guess.\n\nReply with the instruction only."
-      }
+      ]
     },
     {
       "id": 16,
@@ -747,10 +717,7 @@
       },
       "widgets_values": [
         "{\"edit_instruction\": \"Generate a detailed grayscale alpha matte. Map the opaque foreground to white and the background to black. Produce soft, anti-aliased grayscale gradients at the edges of the subject to represent fine details and transparency.\"}"
-      ],
-      "widgets_values_named": {
-        "value": "{\"edit_instruction\": \"Generate a detailed grayscale alpha matte. Map the opaque foreground to white and the background to black. Produce soft, anti-aliased grayscale gradients at the edges of the subject to represent fine details and transparency.\"}"
-      }
+      ]
     },
     {
       "id": 17,
@@ -800,9 +767,6 @@
       "widgets_values": [
         "Write the matte instruction for this image.\n\nUser note about the subject (authoritative when present, may be empty): {a}"
       ],
-      "widgets_values_named": {
-        "f_string": "Write the matte instruction for this image.\n\nUser note about the subject (authoritative when present, may be empty): {a}"
-      },
       "title": "RMBG 3.0 · Motiv-Hinweis formatieren"
     },
     {
@@ -919,21 +883,6 @@
         true,
         "auto"
       ],
-      "widgets_values_named": {
-        "prompt": "",
-        "max_length": 512,
-        "sampling_mode": "on",
-        "sampling_mode.temperature": 0.7,
-        "sampling_mode.top_k": 64,
-        "sampling_mode.top_p": 0.95,
-        "sampling_mode.min_p": 0.05,
-        "sampling_mode.repetition_penalty": 1.05,
-        "sampling_mode.presence_penalty": 0,
-        "sampling_mode.seed": 0,
-        "thinking": true,
-        "use_default_template": true,
-        "mtp": "auto"
-      },
       "title": "RMBG 3.0 · VLM Matte-Anweisung schreiben (lazy)"
     },
     {
@@ -1147,13 +1096,6 @@
         0,
         1
       ],
-      "widgets_values_named": {
-        "prompt": "",
-        "negative_prompt": "",
-        "width": 0,
-        "height": 0,
-        "batch_size": 1
-      },
       "color": "#322",
       "bgcolor": "#533",
       "title": "RMBG 3.0 · TextEncodeFibo2"
@@ -1260,15 +1202,6 @@
         "simple",
         1.0
       ],
-      "widgets_values_named": {
-        "seed": 42,
-        "control_after_generate": "fixed",
-        "steps": 4,
-        "cfg": 1,
-        "sampler_name": "euler",
-        "scheduler": "simple",
-        "denoise": 1
-      },
       "title": "RMBG 3.0 · Sampler (4 Schritte / CFG 1 / Euler)"
     },
     {
@@ -1376,9 +1309,6 @@
       "widgets_values": [
         1.0
       ],
-      "widgets_values_named": {
-        "factor": 1
-      },
       "title": "RMBG 3.0 · Helligkeit (Matte-Feintuning)"
     },
     {
@@ -1419,9 +1349,6 @@
       "widgets_values": [
         1.0
       ],
-      "widgets_values_named": {
-        "factor": 1
-      },
       "title": "RMBG 3.0 · Kontrast (Matte-Feintuning)"
     },
     {
@@ -1463,9 +1390,6 @@
       "widgets_values": [
         "red"
       ],
-      "widgets_values_named": {
-        "channel": "red"
-      },
       "title": "RMBG 3.0 · Graustufen-Bild → Alpha-Maske"
     },
     {
@@ -1506,9 +1430,6 @@
       "widgets_values": [
         0.5
       ],
-      "widgets_values_named": {
-        "value": 0.5
-      },
       "title": "RMBG 3.0 · Optionaler Schwellenwert"
     },
     {
@@ -1605,10 +1526,6 @@
         0,
         true
       ],
-      "widgets_values_named": {
-        "expand": 1,
-        "tapered_corners": true
-      },
       "title": "RMBG 3.0 · Maske erweitern/schrumpfen"
     },
     {

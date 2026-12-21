@@ -39,6 +39,13 @@ try:
 except Exception as exc:  # never block node registration because of the patch
     logging.warning("[DaWasteh splat linalg] not applied: %s", exc)
 
+try:
+    from . import seedvr_rocm
+
+    seedvr_rocm.apply()
+except Exception as exc:  # never block node registration because of the patch
+    logging.warning("[DaWasteh SeedVR2 ROCm] not applied: %s", exc)
+
 WEB_DIRECTORY = "./web"
 
 __all__ = ["comfy_entrypoint", "WEB_DIRECTORY"]

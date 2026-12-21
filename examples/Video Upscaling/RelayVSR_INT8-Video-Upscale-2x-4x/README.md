@@ -12,4 +12,4 @@ Neuer nativer Video-Super-Resolution-Kombiworkflow (ComfyUI 0.49.0): schaltet fa
 - `relayvsr_flash_vae_x2_fp32.safetensors` (VAE, FP32, 0.12 GiB)
 - `relayvsr_flash_vae_x4_fp32.safetensors` (VAE, FP32, 0.12 GiB)
 
-> Neu in v1.4.0 – Live-Beispiel-Generierungen folgen nach Abschluss des laufenden GPU-Benchmarks.
+> Neu in v1.4.0 / live verifiziert in v1.4.1 auf R9700 + RX 9070 XT (ComfyUI 0.49.0).

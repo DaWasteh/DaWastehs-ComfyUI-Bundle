@@ -316,6 +316,42 @@
     `;
     if (!groups.length) return;
     const exview = app.querySelector("#exview");
+    const renderInputItem = i => {
+      let body;
+      if (i.kind === "image") body = `<img src="${src(wf, i.src)}" alt="" data-zoom="${src(wf, i.src)}" data-title="${esc(i.caption || "Eingabe")}">`;
+      else if (i.kind === "video") body = `<video src="${src(wf, i.src)}" controls preload="metadata"></video>`;
+      else if (i.kind === "audio") body = `<audio src="${src(wf, i.src)}" controls preload="none"></audio>`;
+      else body = `<pre class="text-out">${esc(i.text || "")}</pre>`;
+      return `<div class="in">${body}<div class="cap">${esc(i.caption || "")}</div></div>`;
+    };
+    const renderVariants = (items, cur, outs, outSel) => {
+      if (items.length > 1) {
+        return items.map((e, i) => {
+          const t = (e.outputs || [])[0];
+          const thumb = t && t.thumb ? `<img src="${src(wf, t.thumb)}" alt="">` : "";
+          return `<button class="variant" data-v="${i}" aria-current="${i === cur}">${thumb}<div>${esc(e.variant || e.key)}</div></button>`;
+        }).join("");
+      }
+      if (outs.length > 1) {
+        return outs.map((x, i) => {
+          const thumb = x.thumb ? `<img src="${src(wf, x.thumb)}" alt="">` : `<div style="padding:18px 10px">${KIND_ICON[x.kind] || ""}</div>`;
+          return `<button class="variant" data-o="${i}" aria-current="${i === outSel}">${thumb}<div>${esc(x.caption || x.kind)}</div></button>`;
+        }).join("");
+      }
+      return "";
+    };
+    const renderTextBox = t => `<div class="box"><h3>${esc(t.title)} <button class="btn small" data-copy="${esc(t.text)}">Kopieren</button></h3><pre class="text-out">${esc(t.text)}</pre></div>`;
+    const renderSide = (ex, textStage) => {
+      const promptBox = ex.params && ex.params.prompt
+        ? `<div class="box"><h3>Prompt <button class="btn small" data-copy="${esc(ex.params.prompt)}" data-msg="Prompt kopiert">Kopieren</button></h3><pre class="prompt">${esc(ex.params.prompt)}</pre>${ex.params.negative ? `<p class="faint" style="font-size:.8rem;margin:.6em 0 .2em">Negativ</p><pre class="prompt">${esc(ex.params.negative)}</pre>` : ""}</div>`
+        : "";
+      const pTable = paramsTable(ex);
+      const settingsBox = pTable
+        ? `<div class="box"><h3>Einstellungen <button class="btn small" data-copy="${esc(JSON.stringify(ex.params, null, 2))}" data-msg="Einstellungen kopiert">Kopieren</button></h3>${pTable}${ex.changes ? `<p class="faint" style="font-size:.8rem;margin:.6em 0 0">${esc(ex.changes)}</p>` : ""}</div>`
+        : "";
+      const texts = textStage ? "" : (ex.texts || []).map(renderTextBox).join("");
+      return `<div class="side">${promptBox}${settingsBox}${measureBox(ex)}${texts}</div>`;
+    };
     const showGroup = (g, key) => {
       const items = g.items;
       let cur = Math.max(0, items.findIndex(e => e.key === key));
@@ -325,33 +361,27 @@
         const outs = ex.outputs || [];
         const o = outs[outSel] || outs[0];
         const multiEx = items.length > 1, multiOut = !multiEx && outs.length > 1;
-        const variants = multiEx
-          ? items.map((e, i) => { const t = (e.outputs || [])[0]; return `<button class="variant" data-v="${i}" aria-current="${i === cur}">${t && t.thumb ? `<img src="${src(wf, t.thumb)}" alt="">` : ""}<div>${esc(e.variant || e.key)}</div></button>`; }).join("")
-          : multiOut ? outs.map((x, i) => `<button class="variant" data-o="${i}" aria-current="${i === outSel}">${x.thumb ? `<img src="${src(wf, x.thumb)}" alt="">` : `<div style="padding:18px 10px">${KIND_ICON[x.kind] || ""}</div>`}<div>${esc(x.caption || x.kind)}</div></button>`).join("") : "";
+        const variants = renderVariants(items, cur, outs, outSel);
         const canCompare = (multiEx && items.every(e => (e.outputs || [])[0] && e.outputs[0].kind === "image")) ||
           (multiOut && outs.filter(x => x.kind === "image").length > 1);
-        const inputs = (ex.inputs || []).map(i => `<div class="in">${i.kind === "image" ? `<img src="${src(wf, i.src)}" alt="" data-zoom="${src(wf, i.src)}" data-title="${esc(i.caption || "Eingabe")}">` : i.kind === "video" ? `<video src="${src(wf, i.src)}" controls preload="metadata"></video>` : i.kind === "audio" ? `<audio src="${src(wf, i.src)}" controls preload="none"></audio>` : `<pre class="text-out">${esc(i.text || "")}</pre>`}<div class="cap">${esc(i.caption || "")}</div></div>`).join("");
+        const inputs = (ex.inputs || []).map(renderInputItem).join("");
         // Text-only workflows (prompt writers, LLM tools): their texts are the result and go into the stage
         const textStage = !o && (ex.texts || []).length > 0;
-        const textBox = t => `<div class="box"><h3>${esc(t.title)} <button class="btn small" data-copy="${esc(t.text)}">Kopieren</button></h3><pre class="text-out">${esc(t.text)}</pre></div>`;
-        const texts = textStage ? "" : (ex.texts || []).map(textBox).join("");
         const downloads = outs.filter(x => x.original).map(x => `<a class="btn small" href="${src(wf, x.original)}" download>${esc(x.original_label || "Original")}</a>`).join(" ");
+        const stageMedia = o
+          ? mediaHtml(wf, o, `${wf.title} · ${ex.title}${ex.variant ? " · " + ex.variant : ""}`)
+          : textStage ? `<div class="text-results">${ex.texts.map(renderTextBox).join("")}</div>` : `<p class="faint">Keine Ausgabe.</p>`;
         exview.innerHTML = `
           <div class="example">
             <div class="stage">
               ${inputs ? `<div class="io-strip"><h4>Eingabe</h4><div class="inputs">${inputs}</div></div>` : ""}
               <div class="io-strip"><h4>Ausgabe${o && o.caption ? ` · ${esc(o.caption)}` : ""}</h4>
-                <div class="media">${o ? mediaHtml(wf, o, `${wf.title} · ${ex.title}${ex.variant ? " · " + ex.variant : ""}`) : textStage ? `<div class="text-results">${ex.texts.map(textBox).join("")}</div>` : `<p class="faint">Keine Ausgabe.</p>`}</div></div>
+                <div class="media">${stageMedia}</div></div>
               ${variants ? `<div class="variants">${variants}</div>` : ""}
               ${canCompare ? `<div class="row"><button class="btn small" id="cmpbtn">${multiEx ? "Größen" : "Ausgaben"} nebeneinander vergleichen</button></div><div id="cmp"></div>` : ""}
               ${downloads ? `<div class="row">${downloads}</div>` : ""}
             </div>
-            <div class="side">
-              ${ex.params && ex.params.prompt ? `<div class="box"><h3>Prompt <button class="btn small" data-copy="${esc(ex.params.prompt)}" data-msg="Prompt kopiert">Kopieren</button></h3><pre class="prompt">${esc(ex.params.prompt)}</pre>${ex.params.negative ? `<p class="faint" style="font-size:.8rem;margin:.6em 0 .2em">Negativ</p><pre class="prompt">${esc(ex.params.negative)}</pre>` : ""}</div>` : ""}
-              ${paramsTable(ex) ? `<div class="box"><h3>Einstellungen <button class="btn small" data-copy="${esc(JSON.stringify(ex.params, null, 2))}" data-msg="Einstellungen kopiert">Kopieren</button></h3>${paramsTable(ex)}${ex.changes ? `<p class="faint" style="font-size:.8rem;margin:.6em 0 0">${esc(ex.changes)}</p>` : ""}</div>` : ""}
-              ${measureBox(ex)}
-              ${texts}
-            </div>
+            ${renderSide(ex, textStage)}
           </div>`;
         exview.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => { cur = +b.dataset.v; outSel = 0; draw(); }));
         exview.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => { outSel = +b.dataset.o; draw(); }));

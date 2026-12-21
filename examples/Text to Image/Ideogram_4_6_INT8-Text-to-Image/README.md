@@ -13,4 +13,4 @@ Nachfolger von Ideogram 4.0 mit schärferer Typografie, präziser Layout-Kontrol
 - `ideogram_4.6_int8_convrot.safetensors` (Diffusionsmodell, INT8, 8.93 GiB)
 - `qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors` (LoRA, BF16, 0.78 GiB)
 
-> Neu in v1.4.0 – Live-Beispiel-Generierungen folgen nach Abschluss des laufenden GPU-Benchmarks.
+> Neu in v1.4.0 / live verifiziert in v1.4.1 auf R9700 + RX 9070 XT (ComfyUI 0.49.0).

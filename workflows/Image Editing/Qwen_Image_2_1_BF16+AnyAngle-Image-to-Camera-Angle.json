@@ -311,7 +311,7 @@
     {
       "id": 7,
       "type": "AnyAngleStudioT8",
-      "title": "2 · ANYANGLE STUDIO · öffnen → 3D rekonstruieren → Kamera setzen → Apply to node",
+      "title": "STUDIO-T8 · AnyAngle Studio (Strg+M aktivieren → Open Studio → Apply)",
       "pos": [
         3820.0,
         740.0
@@ -322,7 +322,7 @@
       ],
       "flags": {},
       "order": 7,
-      "mode": 0,
+      "mode": 2,
       "inputs": [
         {
           "name": "snapshot",
@@ -1483,7 +1483,7 @@
         "Node name for S&R": "PrimitiveBoolean"
       },
       "widgets_values": [
-        false
+        true
       ]
     },
     {
@@ -1595,7 +1595,7 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "### Kombiworkflow: AnyAngle Studio T8 (interaktiv) & AnyAngle LoRA + Guide-Bild\n- **SCHALTER (`False`)**: Interaktives **AnyAngle Studio T8** mit 3D-Kamera-Gizmo.\n- **SCHALTER (`True`)**: Manuelles **AnyAngle LoRA + Guide-Bild** für exakte Winkelvorgaben."
+        "### Kombiworkflow: AnyAngle LoRA + Guide-Bild & Interaktives Studio T8\n- **Standard (`SCHALTER = True`)**: Sofort lauffähiges **AnyAngle LoRA + Kamera-Guide-Bild** für exakte Winkelvorgaben.\n- **Interaktives 3D-Studio (`SCHALTER = False`)**: Zuerst den stummgeschalteten Node `AnyAngleStudioT8` per **`Strg+M`** aktivieren, dort **Open AnyAngle Studio → Kamera einstellen → Apply** klicken und dann `SCHALTER = False` setzen."
       ]
     },
     {
@@ -1821,7 +1821,7 @@
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · 2 · ANYANGLE STUDIO · öffnen → 3D rekonstruieren → Kamera setzen → Apply to node · Node 7",
+      "title": "Erklärung · STUDIO-T8 · AnyAngle Studio (Strg+M aktivieren → Open Studio → Apply) · Node 7",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
@@ -1829,7 +1829,7 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · 2 · ANYANGLE STUDIO · öffnen → 3D rekonstruieren → Kamera setzen → Apply to node · Node 7\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `AnyAngleStudioT8` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- `value` = `` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- `snapshot` (STRING, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `reference_image` (IMAGE, Link 3): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `structure_image` (IMAGE, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `guide_image_2` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `prompt` (STRING, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `scene_json` (STRING, nicht verbunden): Ergebnis dieses Nodes\n- `anyangle_lora_strength` (FLOAT, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · STUDIO-T8 · AnyAngle Studio (Strg+M aktivieren → Open Studio → Apply) · Node 7\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `AnyAngleStudioT8` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- `value` = `` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- `snapshot` (STRING, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `reference_image` (IMAGE, Link 3): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `structure_image` (IMAGE, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `guide_image_2` (IMAGE, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `prompt` (STRING, 1 Verbindung(en)): Ergebnis dieses Nodes\n- `scene_json` (STRING, nicht verbunden): Ergebnis dieses Nodes\n- `anyangle_lora_strength` (FLOAT, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
@@ -2235,7 +2235,7 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · SCHALTER · ANYANGLE · False = Interaktives Studio T8 | True = LoRA + Kamera-Guide-Bild · Node 25\n\n**Zweck:** Stellt einen direkt einstellbaren Wert für verbundene Nodes bereit.\n\n**Einstellbare Werte**\n- `value` = `False` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `value` (BOOLEAN, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `BOOLEAN` (BOOLEAN, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · SCHALTER · ANYANGLE · False = Interaktives Studio T8 | True = LoRA + Kamera-Guide-Bild · Node 25\n\n**Zweck:** Stellt einen direkt einstellbaren Wert für verbundene Nodes bereit.\n\n**Einstellbare Werte**\n- `value` = `True` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `value` (BOOLEAN, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `BOOLEAN` (BOOLEAN, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
@@ -3385,7 +3385,7 @@
         40
       ],
       "stage_gap": 120,
-      "topology_sha256": "d25b1ea094868b04477019cf4f0c448efd12065c736bd382c8bac757f05cc77f",
+      "topology_sha256": "57afc292a3f5197131f22d4e5111d8b5604b30d5415f04bcb38853e9850188cb",
       "exceptions": []
     }
   },

@@ -626,6 +626,31 @@ def _force_large_clip_gpu0(w: dict[str, Any]) -> None:
                     wv[1] = "gpu:0"
 
 
+def normalize_cnr_widget_schemas(w: dict[str, Any]) -> None:
+    """Keep CNR node widgets_values aligned with updated upstream schemas (v1.4.1 live audit).
+
+    - comfyui-rmbg 3.6.0 inserted ``unload_model`` (BOOLEAN) at index 7 before ``background``.
+    - qwen3-tts-comfyui 1.1.0 inserted ``instruct`` (STRING) at index 14 before ``attention``.
+    - FB_Qwen3TTSLoadSpeaker must never ship personal ``Basti_Ref_Audio.wav`` references.
+    """
+    def _fix(nodes_list: list[dict[str, Any]]) -> None:
+        for n in nodes_list:
+            t = n.get("type")
+            wv = n.get("widgets_values")
+            if not isinstance(wv, list):
+                continue
+            if t == "RMBG" and len(wv) == 9 and wv[7] in ("Alpha", "Color"):
+                wv.insert(7, False)
+            elif t == "FB_Qwen3TTSVoiceClone" and len(wv) == 17 and wv[14] in ("auto", "sage_attn", "flash_attn", "sdpa", "eager"):
+                wv.insert(14, "")
+            elif t == "FB_Qwen3TTSLoadSpeaker" and wv and wv[0] == "Basti_Ref_Audio.wav":
+                wv[0] = "Male.wav" if n.get("id") == 26 else "Female.wav"
+
+    _fix(w.get("nodes", []))
+    for sg in (w.get("definitions") or {}).get("subgraphs") or []:
+        _fix(sg.get("nodes", []))
+
+
 def finalize_workflow(
     w: dict[str, Any],
     rel: str,
@@ -638,6 +663,13 @@ def finalize_workflow(
 ) -> dict[str, Any]:
     """Run standard RODENT + Dual-GPU + Refine + Timer pipeline on a built workflow."""
     sc = schemas if schemas is not None else json.loads(SCHEMAS_PATH.read_text(encoding="utf-8"))
+    # ComfyUI Frontend 1.62+ prefers stale widgets_values_named over widgets_values when loading; drop it everywhere.
+    for n in w.get("nodes", []):
+        n.pop("widgets_values_named", None)
+    for sg in (w.get("definitions") or {}).get("subgraphs") or []:
+        for n in sg.get("nodes", []):
+            n.pop("widgets_values_named", None)
+    normalize_cnr_widget_schemas(w)
     normalize_active_inputs(w)
     _rebuild_link_references(w)
 
@@ -710,6 +742,7 @@ def switch_merge_variants(
     model_replacements: dict[str, str] | None = None,
     force_all_gpu0: bool = False,
     switch_type_override: str | None = None,
+    post_merge_hook: Any | None = None,
 ) -> dict[str, Any]:
     """Generic lazy-switched N-way merger for variants producing the same primary output type.
 
@@ -780,6 +813,9 @@ def switch_merge_variants(
             out["links"] = []
         base["nodes"].append(out_n)
         add_link(base, current[0], current[1], out_n["id"], 0, current[2])
+
+    if post_merge_hook is not None:
+        post_merge_hook(base)
 
     return finalize_workflow(base, rel, banner_title, banner_md, force_all_gpu0=force_all_gpu0)
 
@@ -1052,20 +1088,30 @@ def build_05_flux2_klein_9b_pixaroma_canvas(sc: dict[str, Any]) -> dict[str, Any
 
 def build_06_qwen21_anyangle(sc: dict[str, Any]) -> dict[str, Any]:
     rel = "Image Editing/Qwen_Image_2_1_BF16+AnyAngle-Image-to-Camera-Angle.json"
+
+    def _mute_studio(w: dict[str, Any]) -> None:
+        # AnyAngleStudioT8.VALIDATE_INPUTS rejects an empty snapshot even when behind an inactive ComfySwitchNode;
+        # mute it by default so Guide-LoRA runs out of the box and Studio T8 is one Ctrl+M + Apply away.
+        for n in w.get("nodes", []):
+            if n.get("type") == "AnyAngleStudioT8":
+                n["mode"] = 2
+                n["title"] = "STUDIO-T8 · AnyAngle Studio (Strg+M aktivieren → Open Studio → Apply)"
+
     return switch_merge_variants(
         rel, sc,
         variants=[
             ("STUDIO-T8", "Image Editing/Qwen_Image_2_1_BF16+AnyAngle_Studio_T8-Image-to-Camera-Angle.json", ("PixaromaSaveImage", "SaveImage")),
             ("GUIDE-LORA", "Image Editing/Qwen_Image_2_1_BF16+AnyAngle_LoRA-Image+Guide-to-Camera-Angle.json", ("PixaromaSaveImage", "SaveImage")),
         ],
-        switch_titles=[("SCHALTER · ANYANGLE · False = Interaktives Studio T8 | True = LoRA + Kamera-Guide-Bild", False)],
+        switch_titles=[("SCHALTER · ANYANGLE · False = Interaktives Studio T8 | True = LoRA + Kamera-Guide-Bild", True)],
         banner_title="Qwen Image 2.1 · AnyAngle Kamera-Perspektive (Kombi)",
-        banner_md="### Kombiworkflow: AnyAngle Studio T8 (interaktiv) & AnyAngle LoRA + Guide-Bild\n"
-                  "- **SCHALTER (`False`)**: Interaktives **AnyAngle Studio T8** mit 3D-Kamera-Gizmo.\n"
-                  "- **SCHALTER (`True`)**: Manuelles **AnyAngle LoRA + Guide-Bild** für exakte Winkelvorgaben.",
+        banner_md="### Kombiworkflow: AnyAngle LoRA + Guide-Bild & Interaktives Studio T8\n"
+                  "- **Standard (`SCHALTER = True`)**: Sofort lauffähiges **AnyAngle LoRA + Kamera-Guide-Bild** für exakte Winkelvorgaben.\n"
+                  "- **Interaktives 3D-Studio (`SCHALTER = False`)**: Zuerst den stummgeschalteten Node `AnyAngleStudioT8` per **`Strg+M`** aktivieren, dort **Open AnyAngle Studio → Kamera einstellen → Apply** klicken und dann `SCHALTER = False` setzen.",
         out_node_type="PixaromaSaveImage",
         out_node_title="AUSGABE · Kamera-Ansicht speichern",
         out_node_kwargs={"filename_prefix": "Qwen21_AnyAngle"},
+        post_merge_hook=_mute_studio,
     )
 
 
@@ -1763,7 +1809,7 @@ def build_31_moss_tts(sc: dict[str, Any]) -> dict[str, Any]:
     w["nodes"].append(cont_n)
     # Match input connections from clone_n
     for i, inp in enumerate(cont_n["inputs"]):
-        if inp["type"] in ("MOSS_TTS_MODEL", "MODEL"):
+        if inp["type"] in ("MOSSTTS_MODEL", "MOSS_TTS_MODEL", "MODEL"):
             add_link(w, 1, 0, cont_n["id"], i, inp["type"])
         elif inp["type"] == "AUDIO":
             add_link(w, 2, 0, cont_n["id"], i, "AUDIO")

@@ -419,7 +419,7 @@ def main() -> int:
                 "summary": meta["summary"],
                 "inputs": meta["inputs"],
                 "outputs": meta["outputs"],
-                "note": "Neu in v1.4.0 – Live-Beispiel-Generierungen folgen nach Abschluss des laufenden GPU-Benchmarks.",
+                "note": "Neu in v1.4.0 / live verifiziert in v1.4.1 auf R9700 + RX 9070 XT (ComfyUI 0.49.0).",
                 "models": _models_for_families(meta["families"], models_manifest),
                 "quant": meta["quant"],
                 "examples": [],
@@ -508,13 +508,13 @@ def main() -> int:
             fc["members"] = members
             new_families.append(fc)
 
-    data["version"] = "v1.4.0"
-    data["generated"] = "2026-12-19"
+    data["version"] = "v1.4.1"
+    data["generated"] = "2026-12-21"
     data["system"]["ComfyUI"] = "0.49.0"
     data["system"]["Frontend"] = "1.62.3"
     data["system"]["profile"] = (
-        "Example gallery (v1.4.0): 114 consolidated RODENT workflows across 28 categories "
-        "(start-MultiGPU.ps1 R9700 + RX 9070 XT profile, ComfyUI 0.49.0, Frontend 1.62.3)."
+        "Example gallery (v1.4.1): 114 consolidated RODENT workflows across 28 categories — all 114 live-verified "
+        "on ComfyUI 0.49.0 / Frontend 1.62.3 (start-MultiGPU.ps1 R9700 + RX 9070 XT profile)."
     )
     data["categories"] = new_categories
     data["io_inputs"] = sorted({i for w in new_workflows for i in (w.get("inputs") or [])})

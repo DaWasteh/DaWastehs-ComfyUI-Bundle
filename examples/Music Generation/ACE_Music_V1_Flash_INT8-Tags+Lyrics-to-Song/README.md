@@ -9,4 +9,4 @@ Neues ACE-Music-V1-Flash-Kompaktmodell mit integriertem ABC-Partitur- & Plan-Gen
 
 - `ace_music_v1_flash_int8_convrot.safetensors` (Checkpoint, INT8, 6.44 GiB)
 
-> Neu in v1.4.0 – Live-Beispiel-Generierungen folgen nach Abschluss des laufenden GPU-Benchmarks.
+> Neu in v1.4.0 / live verifiziert in v1.4.1 auf R9700 + RX 9070 XT (ComfyUI 0.49.0).

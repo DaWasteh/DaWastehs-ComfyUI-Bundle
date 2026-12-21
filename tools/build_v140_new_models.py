@@ -109,11 +109,13 @@ def _official_node(template_name: str, node_id: int, subgraph_index: int | None 
         out["links"] = []
     node["pos"] = [0, 0]
     node["mode"] = 0
+    node.pop("widgets_values_named", None)
     return node
 
 
 def _add_proto(g: Graph, proto: dict[str, Any], title: str | None = None, widgets: list | None = None) -> dict[str, Any]:
     node = copy.deepcopy(proto)
+    node.pop("widgets_values_named", None)
     nid = max([0] + [int(n["id"]) for n in g.w["nodes"]]) + 1
     node["id"] = nid
     node["order"] = nid

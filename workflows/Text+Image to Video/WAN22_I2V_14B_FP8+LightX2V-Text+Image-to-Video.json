@@ -1043,14 +1043,14 @@
     },
     {
       "id": 15,
-      "type": "VAEDecode",
+      "type": "VAEDecodeTiled",
       "pos": [
         3300.0,
         480.0
       ],
       "size": [
-        225,
-        72
+        270,
+        150
       ],
       "flags": {},
       "order": 17,
@@ -1081,18 +1081,23 @@
         }
       ],
       "properties": {
-        "Node name for S&R": "VAEDecode",
+        "Node name for S&R": "VAEDecodeTiled",
         "cnr_id": "comfy-core",
-        "ver": "0.3.68"
+        "ver": "0.13.0"
       },
-      "widgets_values": []
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
     },
     {
       "id": 16,
       "type": "CreateVideo",
       "pos": [
         3300.0,
-        600.0
+        680.0
       ],
       "size": [
         225,
@@ -1162,7 +1167,7 @@
       "type": "SaveVideo",
       "pos": [
         3300.0,
-        780.0
+        860.0
       ],
       "size": [
         380,
@@ -1739,7 +1744,7 @@
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Erklärung · VAE Decode · Node 15",
+      "title": "Erklärung · VAE Decode (Tiled) · Node 15",
       "properties": {
         "Node name for S&R": "MarkdownNote",
         "cnr_id": "comfy-core",
@@ -1747,7 +1752,7 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · VAE Decode · Node 15\n\n**Zweck:** Decodes latent images back into pixel space images.\n\n**Einstellbare Werte**\n- Keine direkt einstellbaren Widgets; die Wirkung wird über Verbindungen bestimmt.\n\n**Eingänge**\n- `samples` (LATENT, Link 17): The latent to be decoded.\n- `vae` (VAE, Link 18): The VAE model used for decoding the latent.\n\n**Ausgänge**\n- `IMAGE` (IMAGE, 1 Verbindung(en)): The decoded image."
+        "# Erklärung · VAE Decode (Tiled) · Node 15\n\n**Zweck:** Dekodiert das Video-Latent in Kacheln (räumlich 512 px, zeitlich 64 Frames) zu Bildern. Seit v1.3.1 statt VAE Decode: ein 5-Sekunden-Clip in 1280×704 brauchte ungekachelt über 18 GiB in einer einzigen Faltung und scheiterte auch auf der R9700 (32 GB).\n\n**Einstellbare Werte**\n- `tile_size` = `512` — Kachelgröße in Pixeln. Kleiner spart VRAM (z. B. 256 auf 16-GB-Karten), größer ist etwas schneller.\n- `overlap` = `64` — Überlappung der Kacheln; verhindert sichtbare Nähte.\n- `temporal_size` = `64` — Frames je Durchgang. Kleiner spart VRAM bei langen Clips.\n- `temporal_overlap` = `8` — Überlappung zwischen den Frame-Blöcken.\n\n**Eingänge**\n- `samples` (LATENT, Link 17): das fertige Video-Latent aus dem Sampler\n- `vae` (VAE, Link 18): Wan-2.2-VAE\n\n**Ausgänge**\n- `IMAGE` (IMAGE, 1 Verbindung(en)): die Einzelbilder für das Video"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
@@ -2936,7 +2941,7 @@
         3260.0,
         0.0,
         460.0,
-        1180.0
+        1260.0
       ],
       "color": "#3F9E6D",
       "font_size": 24,
@@ -3048,7 +3053,7 @@
         40
       ],
       "stage_gap": 120,
-      "topology_sha256": "9e49828d5c8a7ace9ca39649a5024fa4eebf9f24fb0171de3de8c3ecc79762cf",
+      "topology_sha256": "4413810d45def5e7ee46c824b8e7517292170ae89aa0d764f7d7d00ff76fbff2",
       "exceptions": []
     },
     "dawasteh_rdna4_v111": {

@@ -2,7 +2,7 @@
   "id": "046b0525-ffaf-5cb2-9024-4b5a134ecc6d",
   "revision": 0,
   "last_node_id": 21,
-  "last_link_id": 8,
+  "last_link_id": 9,
   "nodes": [
     {
       "id": 1,
@@ -24,7 +24,8 @@
           "name": "mosstts_model",
           "type": "MOSSTTS_MODEL",
           "links": [
-            1
+            1,
+            4
           ]
         }
       ],
@@ -67,7 +68,7 @@
           "type": "AUDIO",
           "links": [
             2,
-            4
+            5
           ]
         }
       ],
@@ -119,7 +120,7 @@
           "name": "audio",
           "type": "AUDIO",
           "links": [
-            6
+            7
           ]
         }
       ],
@@ -173,7 +174,7 @@
         {
           "name": "audio",
           "type": "AUDIO",
-          "link": 8
+          "link": 9
         }
       ],
       "outputs": [],
@@ -211,12 +212,12 @@
         {
           "name": "mosstts_model",
           "type": "MOSSTTS_MODEL",
-          "link": null
+          "link": 4
         },
         {
           "name": "prefix_audio",
           "type": "AUDIO",
-          "link": 4
+          "link": 5
         }
       ],
       "outputs": [
@@ -224,7 +225,7 @@
           "name": "audio",
           "type": "AUDIO",
           "links": [
-            7
+            8
           ]
         }
       ],
@@ -292,7 +293,7 @@
           "name": "BOOLEAN",
           "type": "BOOLEAN",
           "links": [
-            5
+            6
           ]
         }
       ],
@@ -322,7 +323,7 @@
         {
           "name": "switch",
           "type": "BOOLEAN",
-          "link": 5,
+          "link": 6,
           "widget": {
             "name": "switch"
           }
@@ -330,13 +331,13 @@
         {
           "name": "on_false",
           "type": "AUDIO",
-          "link": 6,
+          "link": 7,
           "shape": 7
         },
         {
           "name": "on_true",
           "type": "AUDIO",
-          "link": 7,
+          "link": 8,
           "shape": 7
         }
       ],
@@ -345,7 +346,7 @@
           "name": "output",
           "type": "AUDIO",
           "links": [
-            8
+            9
           ]
         }
       ],
@@ -437,7 +438,7 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · 1 · MOSS-TTS Local v1.5 laden · Node 1\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `value` = `MOSS-TTS Local Transformer v1.5 BF16 - OpenMOSS-Team (auto-download)` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `mosstts_model` (MOSSTTS_MODEL, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · 1 · MOSS-TTS Local v1.5 laden · Node 1\n\n**Zweck:** Lädt die angegebene Ressource und stellt sie für nachfolgende Verarbeitungsschritte bereit.\n\n**Einstellbare Werte**\n- `value` = `MOSS-TTS Local Transformer v1.5 BF16 - OpenMOSS-Team (auto-download)` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- Keine Eingänge.\n\n**Ausgänge**\n- `mosstts_model` (MOSSTTS_MODEL, 2 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
@@ -524,7 +525,7 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · 4 · 48-kHz-Stereo-Audio speichern · Node 4\n\n**Zweck:** Saves the input audio to your ComfyUI output directory.\n\n**Einstellbare Werte**\n- `filename_prefix` = `audio/MOSS-TTS-v1.5/voice-clone` — The prefix for the file to save. May include formatting tokens such as %date:yyyy-MM-dd%. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n- `format` = `flac` — The file format in which to save the audio. Ändert die Verarbeitung dieses Nodes entsprechend dem angeschlossenen Datentyp.\n\n**Eingänge**\n- `audio` (AUDIO, Link 8): The audio to save.\n\n**Ausgänge**\n- Keine Ausgänge."
+        "# Erklärung · 4 · 48-kHz-Stereo-Audio speichern · Node 4\n\n**Zweck:** Saves the input audio to your ComfyUI output directory.\n\n**Einstellbare Werte**\n- `filename_prefix` = `audio/MOSS-TTS-v1.5/voice-clone` — The prefix for the file to save. May include formatting tokens such as %date:yyyy-MM-dd%. Legt Quelle/Ziel oder Dateibenennung fest; ein anderer Wert ändert den verwendeten Speicherort.\n- `format` = `flac` — The file format in which to save the audio. Ändert die Verarbeitung dieses Nodes entsprechend dem angeschlossenen Datentyp.\n\n**Eingänge**\n- `audio` (AUDIO, Link 9): The audio to save.\n\n**Ausgänge**\n- Keine Ausgänge."
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
@@ -553,7 +554,7 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · 3 · Audio + Transkript + neuen Text fortsetzen · Node 5\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `MossTTSContinueSpeech` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- `value` = `Dies ist der exakte Wortlaut der Audio-Stimmenvorlage.` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- `mosstts_model` (MOSSTTS_MODEL, nicht verbunden): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `prefix_audio` (AUDIO, Link 4): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `audio` (AUDIO, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · 3 · Audio + Transkript + neuen Text fortsetzen · Node 5\n\n**Zweck:** Verarbeitet die Ein- und Ausgaben des Node-Typs `MossTTSContinueSpeech` gemäß seiner Workflow-Funktion.\n\n**Einstellbare Werte**\n- `value` = `Dies ist der exakte Wortlaut der Audio-Stimmenvorlage.` — Direkter Primitive-Wert für verbundene Nodes. Höher gibt einen größeren Zahlenwert an verbundene Nodes weiter; niedriger einen kleineren, ohne eigene Zusatzwirkung.\n\n**Eingänge**\n- `mosstts_model` (MOSSTTS_MODEL, Link 4): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `prefix_audio` (AUDIO, Link 5): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `audio` (AUDIO, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
@@ -611,7 +612,7 @@
         "dawasteh_generated_note": true
       },
       "widgets_values": [
-        "# Erklärung · WEICHE · Voice Clone / Continuation · Node 7\n\n**Zweck:** Wählt abhängig von der Einstellung einen von mehreren Daten- oder Verarbeitungspfaden aus.\n\n**Einstellbare Werte**\n- `switch` = `False` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `switch` (BOOLEAN, Link 5): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `on_false` (AUDIO, Link 6): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `on_true` (AUDIO, Link 7): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `output` (AUDIO, 1 Verbindung(en)): Ergebnis dieses Nodes"
+        "# Erklärung · WEICHE · Voice Clone / Continuation · Node 7\n\n**Zweck:** Wählt abhängig von der Einstellung einen von mehreren Daten- oder Verarbeitungspfaden aus.\n\n**Einstellbare Werte**\n- `switch` = `False` — Steuert diesen Parameter. AN aktiviert die Funktion; AUS deaktiviert sie bzw. verwendet den Standardpfad.\n\n**Eingänge**\n- `switch` (BOOLEAN, Link 6): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `on_false` (AUDIO, Link 7): liefert Eingabedaten für diesen Verarbeitungsschritt\n- `on_true` (AUDIO, Link 8): liefert Eingabedaten für diesen Verarbeitungsschritt\n\n**Ausgänge**\n- `output` (AUDIO, 1 Verbindung(en)): Ergebnis dieses Nodes"
       ],
       "color": "#1b2638",
       "bgcolor": "#101722"
@@ -715,6 +716,14 @@
     ],
     [
       4,
+      1,
+      0,
+      5,
+      0,
+      "MOSSTTS_MODEL"
+    ],
+    [
+      5,
       2,
       0,
       5,
@@ -722,7 +731,7 @@
       "AUDIO"
     ],
     [
-      5,
+      6,
       6,
       0,
       7,
@@ -730,7 +739,7 @@
       "BOOLEAN"
     ],
     [
-      6,
+      7,
       3,
       0,
       7,
@@ -738,7 +747,7 @@
       "AUDIO"
     ],
     [
-      7,
+      8,
       5,
       0,
       7,
@@ -746,7 +755,7 @@
       "AUDIO"
     ],
     [
-      8,
+      9,
       7,
       0,
       4,
@@ -888,7 +897,7 @@
         40
       ],
       "stage_gap": 120,
-      "topology_sha256": "9c14a59f1dcbd39d82ff7f750dcd9d1a2af699ff043629475dec4e35ee98cafc",
+      "topology_sha256": "04f4ee967a5ce78df3b4c0ec3267489524b8768075efa349602d3439b8380001",
       "exceptions": []
     }
   },

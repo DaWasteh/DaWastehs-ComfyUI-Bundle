@@ -14,7 +14,7 @@ vae_device   = gpu:1  # AMD Radeon RX 9070 XT · 16 GB
 
 ## Startup Runtime Patches (Windows / ROCm)
 
-All five patches activate automatically on startup and can be disabled individually via environment variables:
+All six patches activate automatically on startup and can be disabled individually via environment variables:
 
 | Module | What it fixes | Disable / Tune |
 |---|---|---|
@@ -23,6 +23,7 @@ All five patches activate automatically on startup and can be disabled individua
 | `compute_dtype.py` | Keeps a model's `supported_inference_dtypes` after `Select Model Device` instead of forcing FP16 on FP8 models like Qwen Image Edit ([ComfyUI #16682](https://github.com/Comfy-Org/ComfyUI/issues/16682)). | `DAWASTEH_COMPUTE_DTYPE_FIX=0` |
 | `sam3_reload.py` | Collects SAM3/SAM 3.1 text-encoder weights from the checkpoint during `Select CLIP Device` reloads ([ComfyUI #16675](https://github.com/Comfy-Org/ComfyUI/issues/16675)). | `DAWASTEH_SAM3_RELOAD_FIX=0` |
 | `splat_inverse.py` | Chunks batched `torch.linalg.inv`/`eigh`/`det` in ComfyUI's gaussian-splat nodes (`RenderSplat`, `SplatToMesh`, `TransformSplat`) into batches of 32 768 on ROCm (avoids `hipErrorInvalidConfiguration` above 65 535 matrices). | `DAWASTEH_SPLAT_LINALG_FIX=0`, `DAWASTEH_SPLAT_LINALG_CHUNK` |
+| `seedvr_rocm.py` | Disables ComfyUI 0.49+ SeedVR2 VAE's CUDA/cuDNN-only `channels_last_3d` `_ck_eligible` path on ROCm/HIP so `VAEDecodeTiled` uses `memory_limit_conv` chunking instead of unchunked MIOpen 3D convs (~18.8 GiB OOM). | `DAWASTEH_SEEDVR_ROCM_FIX=0` |
 
 ## Adaptive Load Image / Load Video
 

@@ -246,7 +246,8 @@ class WidgetMappingTests(unittest.TestCase):
         by_name = {path.name: workflow for path, workflow in zip(paths, workflows)}
         transparency = {node["type"]: node for node in by_name["LiveAvatar-02-RMBG-Transparency.json"]["nodes"]}
         self.assertEqual(transparency["RMBG"]["widgets_values"][0], "RMBG-2.0")
-        self.assertEqual(transparency["RMBG"]["widgets_values"][7], "Alpha")
+        self.assertEqual(transparency["RMBG"]["widgets_values"][7], False)
+        self.assertEqual(transparency["RMBG"]["widgets_values"][8], "Alpha")
 
         live_workflow = by_name["LiveAvatar-03-LivePortrait-Webcam-Spout-OBS.json"]
         live = {node["type"]: node for node in live_workflow["nodes"]}

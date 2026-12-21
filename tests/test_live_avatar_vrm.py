@@ -33,7 +33,7 @@ class VRMTests(unittest.TestCase):
   self.assertEqual((ROOT/'workflows/Live Avatar'/name).read_bytes(),template)
   nodes={n['id']:n for n in workflow['nodes']};self.assertEqual(nodes[6]['type'],'Hunyuan3Dv2Conditioning');self.assertEqual(nodes[4]['widgets_values'][0],4096);self.assertEqual(nodes[8]['widgets_values'][1],512);self.assertIn('singleview',nodes[10]['widgets_values'][0])
   self.assertEqual(nodes[2]['type'],'LoadImage');self.assertEqual([i['name'] for i in nodes[2]['inputs']],['image','upload']);self.assertEqual(len(nodes[2]['outputs']),2)
-  self.assertEqual(nodes[45]['type'],'RMBG');self.assertEqual(nodes[45]['widgets_values'][0],'RMBG-2.0');self.assertEqual(nodes[45]['widgets_values'][2],1024);self.assertEqual(nodes[45]['widgets_values'][7],'Alpha')
+  self.assertEqual(nodes[45]['type'],'RMBG');self.assertEqual(nodes[45]['widgets_values'][0],'RMBG-2.0');self.assertEqual(nodes[45]['widgets_values'][2],1024);self.assertEqual(nodes[45]['widgets_values'][7],False);self.assertEqual(nodes[45]['widgets_values'][8],'Alpha')
   self.assertIn([15,2,0,45,0,'IMAGE'],workflow['links']);self.assertIn([16,45,0,5,1,'IMAGE'],workflow['links'])
   self.assertNotIn('Hunyuan3Dv2ConditioningMultiView',[n['type'] for n in workflow['nodes']])
   self.assertIn('Workflow 15',nodes[11]['title'])

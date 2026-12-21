@@ -378,6 +378,32 @@ def _rebuild_presentation(workflow: dict[str, Any], path_key: str) -> None:
 def migrate_workflow(workflow: dict[str, Any], path_key: str) -> dict[str, Any]:
     """Return a deterministically migrated copy of one canonical workflow."""
     migrated = copy.deepcopy(workflow)
+    # ComfyUI Frontend 1.62+ prefers stale widgets_values_named over widgets_values; strip it deterministically.
+    # Also normalize CNR widget schema shifts (comfyui-rmbg 3.6.0 & qwen3-tts-comfyui 1.1.0).
+    def _clean_nodes(nodes_list: list[dict[str, Any]]) -> None:
+        for node in nodes_list:
+            node.pop("widgets_values_named", None)
+            wv = node.get("widgets_values")
+            if not isinstance(wv, list):
+                continue
+            nt = node.get("type")
+            if nt == "RMBG" and len(wv) == 9 and wv[7] in ("Alpha", "Color"):
+                wv.insert(7, False)
+            elif nt == "FB_Qwen3TTSVoiceClone" and len(wv) == 17 and wv[14] in ("auto", "sage_attn", "flash_attn", "sdpa", "eager"):
+                wv.insert(14, "")
+            elif nt == "FB_Qwen3TTSLoadSpeaker" and wv and wv[0] == "Basti_Ref_Audio.wav":
+                wv[0] = "Male.wav" if node.get("id") == 26 else "Female.wav"
+
+    _clean_nodes(migrated.get("nodes", []))
+    for sg in (migrated.get("definitions") or {}).get("subgraphs") or []:
+        _clean_nodes(sg.get("nodes", []))
+    # v1.4.1: WAN 2.2 I2V 14B (1280x720x81) OOMs in untiled VAEDecode[15] alongside the 14B UNET under VRAM guard.
+    if path_key == "Text+Image to Video/WAN22_I2V_14B_FP8+LightX2V-Text+Image-to-Video.json":
+        try:
+            from tools.fix_gallery_findings_v131 import tile_decode
+        except ModuleNotFoundError:
+            from fix_gallery_findings_v131 import tile_decode
+        tile_decode(migrated, 15)
     marker = migrated.get("extra", {}).get(MIGRATION_KEY, {})
     if marker.get("version") == MIGRATION_VERSION:
         migrated, duration_changed = integrate_duration_seconds(migrated, path_key)
